@@ -4,15 +4,15 @@
 !.env.example
 *storage*state*.json
 *.pem
-id_*
+id_rsa*
+id_ed25519*
+id_ecdsa*
 # large / forbidden artefacts
 hidden_eval/
 **/weights/
 *.pt
 *.safetensors
-adapter*/
 *.tar.gz
-datasets/
 # build
 node_modules/
 .next/
