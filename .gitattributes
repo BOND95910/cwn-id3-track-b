@@ -1,0 +1,2 @@
+# byte-exact: results/ sha256 must match heartbeat; shell scripts must stay LF in containers
+* -text

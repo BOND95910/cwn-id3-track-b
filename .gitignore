@@ -1,0 +1,21 @@
+# secrets - never commit (README: -10 points)
+.env
+.env.*
+!.env.example
+*storage*state*.json
+*.pem
+id_*
+# large / forbidden artefacts
+hidden_eval/
+**/weights/
+*.pt
+*.safetensors
+adapter*/
+*.tar.gz
+datasets/
+# build
+node_modules/
+.next/
+__pycache__/
+test-results/
+playwright-report/
