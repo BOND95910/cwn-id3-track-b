@@ -14,7 +14,7 @@
 # Env: VAST_STATE (C:/src/cwn-secrets/vast-state.json · must be outside every git repository · never commit it)
 #      DASH_URL (http://127.0.0.1:3431/ through the SSH tunnel) · INTERVAL (20) · MAX_FRAMES (180)
 #      SSH_TARGET (root@host · empty = no copy) · SSH_PORT (22) · NONCE (x8waladvy29q)
-#      VAST_REMOTE (~/hw/dashboard/vast.jpg · start dashboard/server.py with VAST_IMAGE=$HOME/hw/dashboard/vast.jpg)
+#      VAST_REMOTE (~/hw/dashboard/vast.jpg · where dashboard/server.py reads VAST_IMAGE on the rented machine)
 #      VAST_INSTANCES_URL · VAST_BILLING_URL · BLUR_SELECTORS (extra CSS selectors, comma separated)
 #      BACKCHECK_BILLING_S (25) · BACKCHECK_INSTANCES_S (15)
 set -u
@@ -100,9 +100,10 @@ probe)
   [ $rc = 0 ] && echo "check the blur by eye: $PWD/probe-instances.png $PWD/probe-billing.png" || die "probe failed" ;;
 run)
   P="${2:-train}"; D="${3:-frames}"; mkdir -p "$D"
-  need_state; state_outside_git; vast_open vastrun
+  need_state; state_outside_git
+  trap '"${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1' EXIT
+  vast_open vastrun
   "${PW[@]}" -s=dashrun open >/dev/null && "${PW[@]}" -s=dashrun resize 1280 720 >/dev/null || die "cannot open dashboard session"
-  trap '"${PW[@]}" -s=vastrun close >/dev/null; "${PW[@]}" -s=dashrun close >/dev/null' EXIT
   tmp="$(mktemp -d)"; n=$(ls "$D"/${P}_*.jpg 2>/dev/null | wc -l)
   while [ "$n" -lt "$MAX" ]; do
     t0=$(date +%s)

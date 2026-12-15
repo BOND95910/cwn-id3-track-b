@@ -3,35 +3,11 @@
  * Shows STUDENT_TAG · AI_MODE · short commit · server UTC time (ticking, anchored to server time)
  * · Vast.ai instance id when AI_MODE=gpu. No secrets are read here.
  */
-import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { readGitHead } from '../lib/git';
 import UtcClock from './UtcClock';
 
 let commitCache: string | null = null;
-
-// The web image has no git binary: read HEAD from the .git folder that docker-compose mounts read-only at /app/.git.
-function readGitHead(dir: string): string | null {
-  try {
-    const gitDir = path.join(dir, '.git');
-    if (!existsSync(gitDir)) return null;
-    const head = readFileSync(path.join(gitDir, 'HEAD'), 'utf8').trim();
-    if (/^[0-9a-f]{7,40}$/i.test(head)) return head;
-    const m = /^ref:\s*(.+)$/.exec(head);
-    if (!m) return null;
-    const refFile = path.join(gitDir, m[1]);
-    if (existsSync(refFile)) return readFileSync(refFile, 'utf8').trim();
-    const packed = path.join(gitDir, 'packed-refs');
-    if (existsSync(packed)) {
-      for (const line of readFileSync(packed, 'utf8').split('\n')) {
-        const [sha, ref] = line.trim().split(' ');
-        if (ref === m[1] && sha) return sha;
-      }
-    }
-  } catch {
-    /* not a git checkout */
-  }
-  return null;
-}
 
 function shortCommit(): string {
   if (commitCache) return commitCache;

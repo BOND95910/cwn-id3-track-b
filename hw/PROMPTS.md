@@ -49,9 +49,9 @@ dagplan.py plan cwn-b-whatif-nocyolo --blocks /workspace/plans/cwn-b-receiptrush
 dagplan.py export cwn-b-receiptrush
 ~~~~
 
-### B3 · พรอมต์ของแต่ละบล็อก (export แล้ว · ยังไม่รัน agent-team)
+### B3 · พรอมต์ของแต่ละบล็อก ที่ agent-team รันจริง
 
-สร้างโดย `dagplan.py export cwn-b-receiptrush` จาก `plan/blocks.json`
+สร้างโดย `dagplan.py export cwn-b-receiptrush` จาก `plan/blocks.json` · รันด้วย `team.py run graph.json --workers yolo1,yolo2,cyolo1 --worker-token-budget cyolo1=600000,yolo2=1500000`
 
 #### B01
 

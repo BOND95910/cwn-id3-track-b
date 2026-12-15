@@ -18,7 +18,7 @@ EVID = Path(os.environ.get("EVIDENCE_REPO", H / "evidence"))
 PHASE_FILE = Path(os.environ.get("PHASE_FILE", H / "hw/PHASE"))
 NONCE = os.environ.get("NONCE", "x8waladvy29q")
 TAG = os.environ.get("TAG", "hw-3b-x8wala")
-VAST_IMAGE = os.environ.get("VAST_IMAGE", str(Path(__file__).parent / "vast_instances.png"))
+VAST_IMAGE = os.environ.get("VAST_IMAGE", str(H / "hw/dashboard/vast.jpg"))  # capture.sh copies it here
 
 
 def sh(cmd, timeout=4):
