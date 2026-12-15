@@ -29,7 +29,7 @@ max_pixels 1048576 (min 65536) · LoRA r16/alpha32/dropout0.05 · lr 1e-4 cosine
 Writes to ``--results-dir`` (env RESULTS_DIR, default ~/hw/results/train):
   train-log.csv  tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb   (1 line per optimizer step, flushed live)
   val-log.csv    tag,ts_utc,epoch,step,val_loss,val_metric        (1 line per epoch)
-  curves.png · train-config.json · model-card.json · adapter/ · adapter.tar.gz (Release asset)
+  curves.png · train-config.json · model-card.json · adapter/ · weights/adapter.tar.gz (Release asset)
 and per-epoch checkpoints + validation predictions to ``--output-dir`` (env RUN_DIR, default ~/hw/runs/train).
 
 Do NOT set HF_HUB_OFFLINE=1 for this script (README) — download the base model in phase `setup`
@@ -796,7 +796,8 @@ def main(argv: list[str] | None = None) -> int:
             shutil.rmtree(adapter_dir)
         shutil.copytree(out_dir / "checkpoints" / best["checkpoint"], adapter_dir)
         (adapter_dir / "README.md").unlink(missing_ok=True)  # PEFT boilerplate, not needed by vLLM
-        tar_path = results_dir / "adapter.tar.gz"
+        tar_path = results_dir / "weights" / "adapter.tar.gz"  # README K5: Release weights under results/train/weights/
+        tar_path.parent.mkdir(parents=True, exist_ok=True)
         deterministic_targz(adapter_dir, tar_path)
         shutil.copyfile(out_dir / "val_epochs" / f"{best['checkpoint']}.jsonl",
                         out_dir / "val_predictions_selected_hf.jsonl")

@@ -33,7 +33,8 @@ services:
       MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
       STUDENT_TAG: ${STUDENT_TAG:-hw-3b-x8wala}
       IMAGE_SIZE: ${IMAGE_SIZE:-1024}
-      AI_UPSTREAMS: ${AI_UPSTREAMS:-mock-ai-0:8001,mock-ai-1:8002}
+      AI_UPSTREAMS: ${AI_UPSTREAMS:-}   # empty = telemetry.ts default by AI_MODE (mock-ai-0/1 or 127.0.0.1:8001/8002)
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}   # build-stamp in GPU mode (README step 6)
       GIT_COMMIT: ${GIT_COMMIT:-}
       TZ: Asia/Bangkok
     volumes:

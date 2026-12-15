@@ -13,7 +13,7 @@ export RESULTS_DIR=~/hw/results/train DATA_DIR=~/hw/data/cord-v2     # defaults
 python ai/train/prepare_data.py --prefetch-model
 # train  (<= 60 min phase; the script keeps TIME_BUDGET_MIN, default 50, from process start)
 TIME_BUDGET_MIN=50 torchrun --standalone --nproc_per_node 2 ai/train/train_lora.py \
-    --image-size 1024 --lora-r 16 --learning-rate 2e-4 --epochs 2 --batch-size 8 --warmup-steps 10
+    --image-size 1024   # other values = script defaults = DECISION.md (lr 1e-4 · 3 epochs · global batch 16 · LoRA r 16)
 # eval   (vLLM serves the base + --lora-modules receiptrush-vlm=$RESULTS_DIR/adapter behind NGINX)
 AI_API_KEY=... python ai/train/eval_val.py --url http://127.0.0.1:8080
 # CPU smoke tests (no GPU, no download)
@@ -26,7 +26,7 @@ python ai/train/eval_val.py --dry-run
 `train_lora.py` outputs (`$RESULTS_DIR`): `train-log.csv` (`tag,ts_utc,step,epoch,train_loss,lr,gpu_mem_mb`, one line per
 optimizer step, flushed live for the dashboard) · `val-log.csv` (`tag,ts_utc,epoch,step,val_loss,val_metric`, one line per
 epoch, `val_metric` = validation `total_exact_pct`) · `curves.png` · `train-config.json` (`gpus` = number of DDP ranks) ·
-`model-card.json` (sha256 of `adapter.tar.gz`, the Release asset) · `adapter/` (selected checkpoint).
+`model-card.json` (sha256 of `weights/adapter.tar.gz`, the Release asset; README K5 wants it under `results/train/weights/`) · `adapter/` (selected checkpoint).
 Per-epoch adapters and validation predictions go to `$RUN_DIR` (default `~/hw/runs/train`).
 
 Notes

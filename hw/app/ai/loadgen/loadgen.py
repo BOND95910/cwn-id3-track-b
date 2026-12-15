@@ -418,7 +418,8 @@ def to_row(rec: dict[str, Any], *, config: str, n: int, run: int, user: int, j: 
     if (warmup_s, measure_s) != (WARMUP_S, MEASURE_S):
         row["warmup_s"], row["measure_s"] = warmup_s, measure_s
     m = _row_metrics(row)
-    row["ttft_ms"], row["speed_tps"] = m["ttft_ms"], m["speed_tps"]
+    row["ttft_ms"] = m["ttft_ms"]
+    row["speed_tps"] = None if m["speed_tps"] is None else round(m["speed_tps"], 3)
     return row
 
 
@@ -485,7 +486,7 @@ def _row_metrics(row: dict) -> dict[str, Any]:
     speed = None
     ct = row.get("completion_tokens")
     if tf is not None and te is not None and ct is not None:
-        speed = round((ct - 1) / max((te - tf) / 1000.0, 0.001), 3)
+        speed = (ct - 1) / max((te - tf) / 1000.0, 0.001)  # unrounded: the SLO compares this to 15.0
     return {"ts": ts, "ttft_ms": ttft, "speed_tps": speed}
 
 
@@ -525,7 +526,7 @@ def summarize_level(rows: list[dict]) -> dict[str, Any]:
             "requests": len(counted), "ok": len(ok), "errors": errors,
             "error_rate_pct": round(err_pct, 4),
             "throughput_rps": round(len(ok) / secs, 4),
-            "ttft_p95_ms": p95, "speed_p5_tps": p5,
+            "ttft_p95_ms": p95, "speed_p5_tps": None if p5 is None else round(p5, 3),
             "tokens_per_s": round(tokens / secs, 3),
             "pass": passed,
             "sent_total": len(rows),

@@ -19,6 +19,7 @@ import shutil
 import sys
 import tempfile
 import threading
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
@@ -43,6 +44,18 @@ def hidden_rows(hidden: Path) -> list[dict]:
     return [{"id": i, "image": paths[i], "truth": None} for i in lg.make_order(paths)]
 
 
+def check_served(url: str, key: str | None, want: list[str]) -> None:
+    """Stop before the first item if a model is not served: there is one attempt per item (README)."""
+    req = urllib.request.Request(url.rstrip("/") + "/v1/models", headers={"Authorization": f"Bearer {key}"} if key else {})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            have = {m["id"] for m in json.load(resp)["data"]}
+    except Exception as e:  # any failure here means do not start
+        raise SystemExit(f"GET {url}/v1/models failed ({e}); nothing was sent") from e
+    if missing := [m for m in want if m not in have]:
+        raise SystemExit(f"not served: {missing} (served: {sorted(have)}); nothing was sent - check `serve.sh up c3`")
+
+
 def run(argv: list[str] | None = None) -> dict[str, Path]:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--hidden-dir", default=str(Path.home() / "hw" / "hidden_eval"))
@@ -63,12 +76,17 @@ def run(argv: list[str] | None = None) -> dict[str, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(hidden / "manifest.csv", out_dir / "manifest.csv")  # committed copy + dashboard panel 4 total
     key = os.environ.get("AI_API_KEY") or os.environ.get("VLLM_API_KEY")
+    labels = args.models.split(",")
+    served_of = {"baseline": args.baseline_model, "trained": args.trained_model}
+    for label in labels:  # refuse before sending anything, not half-way through
+        out = out_dir / OUT_NAME[label]
+        if out.exists() and out.stat().st_size and not a.overwrite:
+            raise SystemExit(f"{out} already exists; README forbids re-sending items (--overwrite for a rehearsal)")
+    check_served(args.url, key, [served_of[label] for label in labels])
     written = {}
-    for label in args.models.split(","):
-        served = args.baseline_model if label == "baseline" else args.trained_model
+    for label in labels:
+        served = served_of[label]
         written[label] = out_dir / OUT_NAME[label]
-        if written[label].exists() and written[label].stat().st_size and not a.overwrite:
-            raise SystemExit(f"{written[label]} already exists; README forbids re-sending items (--overwrite for a rehearsal)")
         lock, errs = threading.Lock(), [0]
         # one line per finished request, flushed at once so dashboard panel 4 shows progress during `eval`
         with open(written[label], "w", encoding="utf-8") as f:
@@ -106,6 +124,14 @@ def dry_run() -> None:
         def log_message(self, *_):
             pass
 
+        def do_GET(self):
+            ids = [rc.BASE_MODEL] + ([] if self.server.no_lora else [rc.SERVED_MODEL_NAME])
+            out = json.dumps({"object": "list", "data": [{"id": i} for i in ids]}).encode()
+            self.send_response(200 if self.path == "/v1/models" else 404)
+            self.send_header("Content-Length", str(len(out)))
+            self.end_headers()
+            self.wfile.write(out)
+
         def do_POST(self):
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             iid = self.headers.get("X-Item-Id")
@@ -129,8 +155,15 @@ def dry_run() -> None:
             self.wfile.write(out)
 
     srv = ThreadingHTTPServer(("127.0.0.1", 0), Fake)
+    srv.no_lora = True  # stack started in `baseline` mode: must stop before the first item
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{srv.server_address[1]}"
+    try:
+        run(["--hidden-dir", str(hidden), "--out-dir", str(tmp / "quality"), "--url", url, "--image-size", "320"])
+        raise AssertionError("ran without the trained model being served")
+    except SystemExit as e:
+        assert "not served" in str(e) and not seen and not (tmp / "quality" / "baseline_predictions.jsonl").exists(), e
+    srv.no_lora = False
     written = run(["--hidden-dir", str(hidden), "--out-dir", str(tmp / "quality"), "--url", url, "--image-size", "320"])
     srv.shutdown()
     order = lg.make_order([line.split(",")[0] for line in manifest[1:]])
@@ -151,8 +184,11 @@ def dry_run() -> None:
         except SystemExit as e:
             assert why in str(e), e
     print(f"DRY-RUN PASSED: 2 x {len(order)} lines (sent in ORDER), manifest copied, 1 failure kept with answer null, no retries, "
-          f"non-loopback and re-send refused -> {tmp / 'quality'}")
+          f"missing model, non-loopback and re-send refused -> {tmp / 'quality'}")
 
 
 if __name__ == "__main__":
-    run()
+    n_err = sum(json.loads(x)["error"] is not None for p in run().values() for x in p.read_text(encoding="utf-8").splitlines())
+    if n_err:
+        print(f"WARNING: {n_err} failed lines (kept as answer null; README: one attempt per item, do not re-send)")
+    sys.exit(1 if n_err else 0)
