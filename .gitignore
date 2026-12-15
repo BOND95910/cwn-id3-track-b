@@ -19,3 +19,6 @@ node_modules/
 __pycache__/
 test-results/
 playwright-report/
+
+# playwright-cli page snapshots hold raw page text (Vast pages unblurred); never commit them from the repo root
+/.playwright-cli/

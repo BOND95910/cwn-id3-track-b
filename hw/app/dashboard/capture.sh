@@ -23,7 +23,11 @@ DASH_URL="${DASH_URL:-http://127.0.0.1:3431/}"; IV="${INTERVAL:-20}"; MAX="${MAX
 NONCE="${NONCE:-x8waladvy29q}"; SSH_PORT="${SSH_PORT:-22}"; VAST_REMOTE="${VAST_REMOTE:-~/hw/dashboard/vast.jpg}"
 INST_URL="${VAST_INSTANCES_URL:-https://cloud.vast.ai/instances/}"
 BILL_URL="${VAST_BILLING_URL:-https://cloud.vast.ai/billing/}"
-PW=(playwright-cli)
+# playwright-cli writes raw page text (no blur) to ./.playwright-cli/ of its working directory:
+# run it from a private temp dir so Vast page snapshots never land in a repository, and delete it on exit.
+case "$VAST_STATE" in /*|[A-Za-z]:*) ;; *) VAST_STATE="$PWD/$VAST_STATE" ;; esac
+PW_HOME="$(mktemp -d)"; pw() { (cd "$PW_HOME" && playwright-cli "$@"); }; PW=(pw)
+trap 'rm -rf "$PW_HOME"' EXIT
 die() { echo "capture.sh: $*" >&2; exit 1; }
 
 # Blur e-mail, API keys and the balance; keep prices per hour and billing rows readable.
@@ -101,7 +105,7 @@ probe)
 run)
   P="${2:-train}"; D="${3:-frames}"; mkdir -p "$D"
   need_state; state_outside_git
-  trap '"${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1' EXIT
+  trap '"${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1; rm -rf "$PW_HOME"' EXIT
   vast_open vastrun
   "${PW[@]}" -s=dashrun open >/dev/null && "${PW[@]}" -s=dashrun resize 1280 720 >/dev/null || die "cannot open dashboard session"
   tmp="$(mktemp -d)"; n=$(ls "$D"/${P}_*.jpg 2>/dev/null | wc -l)
