@@ -148,6 +148,7 @@ docker compose down -v && rm -f .env
 2. ส่วน AI ไม่ได้รันจริงในบล็อกนี้ ตรวจได้เพียง `py_compile` ของ `ai/train/*.py`, `ai/loadgen/loadgen.py`, `dashboard/server.py` และ `serve.sh` (`bash -n` และ `DRY_RUN=1`) · ยังไม่ได้รัน `train_lora.py --dry-run` เพราะเครื่องนี้ไม่มี torch
 3. วิธีเลือก checkpoint ใน `train_lora.py` ตัดสินกรณีเท่ากันด้วย val_loss ที่ต่ำกว่าก่อน แล้วจึงเลือก epoch ที่เล็กกว่า ส่วน B02 ระบุให้ใช้ total_exact_pct สูงสุด และถ้าเท่ากันให้เลือก epoch ที่เล็กกว่า สองแบบนี้ต่างกันเฉพาะเมื่อ total_exact_pct เท่ากันพอดี และยังไม่ได้แก้
 4. ใน `ai/loadgen/` ยังไม่มี `failover.py` (B11 กล่าวถึงไว้ในกระดาน) ส่วนการ failover ของโหมดจำลองตรวจแล้วด้วย V16
+   - **เพิ่มหลังระยะ B (15 ธ.ค.):** `ai/loadgen/failover.py` (`run` · `summary` · `self-test`) · `self-test` ผ่าน และล้มเมื่อลบกติกา in-flight หรือกติกา `pass` · รันกับ mock ผ่าน NGINX แบบย่อเวลา (30 วินาที หยุด `mock-ai-1` ที่วินาทีที่ 8): error 0 ทุกช่วง · ก่อนหยุดแบ่ง 8001/8002 = 78/78 · หลังหยุด 400/30 (30 ใบคือช่วง `docker compose stop` ปิดแบบ graceful ราว 3 วินาที · บนเครื่องจริงใช้ `serve.sh kill-port 8002` ที่ SIGKILL) · `nginx_error.log` มีบรรทัด upstream ล้ม 3 วินาทีหลัง `stop_utc` · ยังไม่ได้รันบน GPU
 5. หน้า `/telemetry` แสดง IP ภายใน docker (`172.20.0.x:800N`) ตรงกับ `X-Upstream` และ `nginx_access.log` ส่วนโหมด GPU จะเป็น `127.0.0.1:8001/8002`
 
 ### ผลจริงของการปิดระบบ
