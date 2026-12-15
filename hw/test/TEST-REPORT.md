@@ -145,3 +145,17 @@
 - `LOGIN(u)` ล้าง cookie ก่อนทุกครั้ง (เท่ากับออกจากระบบ) · "context ที่ 2" ของ TC-G6-7 · TC-LB-1 · TC-FO-1 ทำในหน้าเดิมหลังล้าง cookie เพื่อให้ได้วิดีโอเดียวต่อข้อ
 - `WAITQ` อ่าน HTML ของ `/results` ด้วย cookie ของ `reviewer1` · `SEED` ใช้ภาพฐาน `i2_s21000_t21000_01.jpg` แล้วตั้งชื่อใน multipart (ช่อง `files` และ `urgent=true` เหมือนที่หน้า `/submit` ส่ง)
 - TC-G5-7/8: ตั้ง `MOCK_DELAY_MS` ด้วยตัวแปร env ของ shell ตอน `docker compose -p cwn-b-e2e up -d --force-recreate mock-ai-0 mock-ai-1` (compose ให้ env ของ shell ชนะ `.env`) จึงไม่ต้องแก้ `.env` · ตรวจ `printenv MOCK_DELAY_MS` ใน mock ทั้งคู่ก่อนเริ่ม · คืนค่า 200 ใน `finally` · ส่วนที่บันทึกคือ `staff1` เฝ้าแถวที่ `/results` ตลอดช่วงรอ (แทน `WAITQ` ผ่าน API) GIF จึงเร่งด้วย `setpts` (ตัวคูณในตาราง)
+
+## ภาคผนวก · หลังแก้ข้อบกพร่อง TC-G12-5 (เขียนเพิ่มด้วยมือ ต่อจากรายงานที่สคริปต์สร้าง)
+
+ตารางข้างบนเป็นผลรอบ D4 ที่ commit `aa41eda` และคงไว้ตามที่รัน · ส่วนนี้บันทึกการแก้และการตรวจซ้ำ
+
+| ขั้น | ที่ | ผล |
+|---|---|---|
+| ข้อบกพร่อง | TC-G12-5 รอบ 1 และรอบ 2 | `staff2` ขอภาพของ `U1` ได้ `404` · FR-02 กำหนด `403` หรือพากลับ `/login` |
+| แก้ | commit `0fb0334` (`web/app/api/items/[id]/image/route.ts`) | รายการของแผนกอื่นตอบ `403` · ไม่มีรายการตอบ `404` เหมือนเดิม |
+| ตรวจซ้ำข้อเดียว | `e2e/results-retest-g12-5.json` · GIF `hw/evidence/gif/TC-G12-5-retest.gif` | ผ่าน: `staff1` 200 · ไม่ล็อกอิน 401 · `staff2` 403 · `admin1` 403 |
+| รันชุดหลักซ้ำทั้งชุด (ไม่บันทึกวิดีโอ) | `e2e/results-postfix.json` (88 ข้อของ `receiptrush.spec.ts`) | ผ่าน 85 · ไม่ผ่าน 1 (TC-RES-3 แผนผิดเดิม) · ยังไม่รัน 2 (TC-M-1/2) · เทียบรอบ D4 ต่างกันข้อเดียวคือ TC-G12-5 ไม่ผ่าน → ผ่าน |
+| smoke test ของระยะ B | `app/scripts/smoke_test.py` (แก้ V14 ให้คาด `403` อย่างเดียว) | 16/16 (V16 รันด้วย `COMPOSE_PROJECT_NAME=cwn-b-e2e`) |
+
+Exit Criteria ที่เปลี่ยนหลังแก้: **X1** Must 77/77 → ผ่าน · **X3** ข้อบกพร่องที่เปิด 0 → ผ่าน · X2 · X6 · X7 ยังรอ TC-M-1/2 หลังระยะ M เหมือนเดิม · TC-G5-7/8 (`g5-slow.spec.ts`) ไม่ได้รันซ้ำ เพราะการแก้แตะเฉพาะ route ภาพ

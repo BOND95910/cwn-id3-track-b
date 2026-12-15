@@ -1,0 +1,4768 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-b\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "receiptrush.spec.ts"
+    ],
+    "configFile": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-b/hw/test/e2e/test-results-postfix",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-postfix",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "video": "off",
+          "trace": "off",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-postfix.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "receiptrush.spec.ts",
+      "file": "receiptrush.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 ต่ำกว่าเส้น T = 499,999",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325954104"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325954104"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:33.880Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325954104"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325954104"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ab1d1e77aa689fec7df3",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น T = 500,000",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325957859"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325957859"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:37.774Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325957859"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325957859"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-5c28668b527625a72d20",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 สูงกว่าเส้น T = 500,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325961504"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325961504"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:41.406Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325961504"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325961504"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-a2ff43033c2f318448ea",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 R2 ด้านขาด ต่าง 999",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325965146"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325965146"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3617,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:45.070Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325965146"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325965146"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-bc79528e568c7a450efe",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 R2 ด้านขาด ต่าง 1,000 (1% พอดี)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325968840"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325968840"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3725,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:48.697Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325968840"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325968840"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-8f4a03c3998d80aa06db",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 R2 ด้านขาด ต่าง 1,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325972514"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325972514"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3612,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:52.433Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325972514"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325972514"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-e2df6788c2eb8d21ab63",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-4 R2 ด้านเกิน ต่าง 999",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325976152"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325976152"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:56.056Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325976152"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325976152"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-6da9c6c8094bba343626",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-5 R2 ด้านเกิน ต่าง 1,000 (1% พอดี)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325979823"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325979823"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:12:59.741Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325979823"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325979823"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-89fe9a4cd69335f3ac77",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-6 R2 ด้านเกิน ต่าง 1,001",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325983458"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325983458"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3613,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:03.350Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325983458"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325983458"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-899fb0a6036146bf83dd",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 R3 ต่ำกว่าเส้น I = 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325987069"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325987069"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3619,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:06.972Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325987069"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325987069"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-c933ca30e71392f0e714",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 R3 เท่ากับเส้น I = 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325990695"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325990695"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3590,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:10.609Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325990695"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325990695"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ea5d0e3be4bab220a9b6",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 R3 สูงกว่าเส้น I = 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325994287"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325994287"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3712,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:14.209Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325994287"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325994287"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-e98d02be952f0c662744",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 ต่ำกว่าเส้น T = null",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797325998014"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797325998014"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:17.930Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797325998014"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797325998014"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1ea02a436acd126d5e84",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 R4 เท่ากับเส้น T = 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326001551"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326001552"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3558,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:21.476Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326001551"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326001552"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-51eeb3cdbb8a267e0626",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 R4 สูงกว่าเส้น T = 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326005170"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326005170"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:25.045Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326005170"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326005170"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-a5feb4cb485d6049afd6",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 G7 เข้า R1 · R2 · R3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326008766"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326008767"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3594,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:28.694Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326008766"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326008767"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-b6f5c89f22d6a167fa97",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 G7 เข้า R3 · R4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326012373"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326012373"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:32.297Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326012373"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326012373"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-4a89e06ae27982aaff85",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326015961"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326015961"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:35.886Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326015961"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326015961"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-772ba6f46d4fa4b7216d",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-2 ข้อความต่อท้ายชื่อไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326019550"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326019550"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3582,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:39.473Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326019550"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326019550"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-024f910be1c19c5075d2",
+          "file": "receiptrush.spec.ts",
+          "line": 47,
+          "column": 3
+        },
+        {
+          "title": "TC-AUTH-1 เข้าสู่ระบบครบ 4 บัญชี",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326023137"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326023138"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2337,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:43.064Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326023137"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326023138"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-7de73dbbe3eb6c30d9ef",
+          "file": "receiptrush.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-2 รหัสผ่านผิด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326025488"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326025488"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1817,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:45.409Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326025488"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326025488"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-309cb0d714017578d00b",
+          "file": "receiptrush.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 สิทธิ์ staff1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326027308"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326028006"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:47.236Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326027308"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326028006"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-6bab21d3b01b49576c58",
+          "file": "receiptrush.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 สิทธิ์ staff2 ไม่เห็นใบของ U1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326030035"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326030757"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:49.946Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326030035"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326030757"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-d7ce8acad0026e087c18",
+          "file": "receiptrush.spec.ts",
+          "line": 103,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 สิทธิ์ reviewer1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326032753"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326033431"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:52.679Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326032753"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326033431"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-5abbd1af83aaebfb7cbc",
+          "file": "receiptrush.spec.ts",
+          "line": 116,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-4 สิทธิ์ admin1 และ API ที่ห้าม",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326035488"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326036160"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5734,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:13:55.396Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326035488"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326036160"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-638e8a789f9892d7a372",
+          "file": "receiptrush.spec.ts",
+          "line": 132,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-5 ภาพใบเสร็จเปิดได้เฉพาะผู้มีสิทธิ์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326041212"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326041827"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:01.139Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326041212"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326041827"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-47e6624d95f90c4316b5",
+          "file": "receiptrush.spec.ts",
+          "line": 149,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-1 G1 ขอบล่าง 0 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326046857"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326046857"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2990,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:06.770Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326046857"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326046857"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-c86d24bd94ae9ca20ecf",
+          "file": "receiptrush.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 G2 ขนาด 5,242,879 ไบต์ (PNG)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326049854"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326049854"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:09.777Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326049854"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326049854"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-417c82f981a8b075097f",
+          "file": "receiptrush.spec.ts",
+          "line": 206,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 G1 ขอบล่าง 1 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326053533"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326053533"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1991,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:13.457Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326053533"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326053533"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-a8a3ff80b74a207fa2e3",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G1-3 G1 ขอบล่าง 2 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326055536"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326055536"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:15.457Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326055536"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326055536"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ee0c36fd208684e74b07",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G1-4 G1 ขอบบน 29 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326057562"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326057562"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:17.474Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326057562"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326057562"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-d3534114329d2770e79a",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G1-5 G1 ขอบบน 30 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326059854"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326059854"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:19.569Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326059854"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326059854"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-3e5281baee8145855380",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G1-6 G1 ขอบบน 31 ไฟล์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326062299"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326062299"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:21.917Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326062299"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326062299"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-32fd9d42fec50966f5a8",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-2 G2 ขนาด 5,242,880 ไบต์ (พอดี 5 MB)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326064292"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326064292"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2052,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:24.212Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326064292"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326064292"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-f284a06606d8eacd3c3d",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-3 G2 ขนาด 5,242,881 ไบต์ (เกิน 1 ไบต์)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326066356"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326066356"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:26.272Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326066356"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326066356"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-58db9dd4bf503defcb45",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-4 G2 ไฟล์ข้อความตั้งชื่อ .jpg",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326068340"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326068340"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:28.264Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326068340"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326068340"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-910c7411cde758cf104d",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G2-5 G2 ไฟล์ PDF",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326070300"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326070300"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:30.230Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326070300"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326070300"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-54678242371eeab2c2c3",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-1 G3 ด่วน 4 ใบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326072302"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326072302"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2027,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:32.222Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326072302"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326072302"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-6623b3f3b67af08e9ed3",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-2 G3 ด่วน 5 ใบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326074336"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326074336"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2022,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:34.258Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326074336"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326074336"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-cf036bf8beec39a85685",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-G3-3 G3 ด่วน 6 ใบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326076362"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326076362"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1984,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:36.290Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326076362"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326076362"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-fb612cdca0097b0472cf",
+          "file": "receiptrush.spec.ts",
+          "line": 215,
+          "column": 3
+        },
+        {
+          "title": "TC-Q-1 Outbox บันทึก QUEUED เมื่อ Dispatcher หยุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326078355"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326078370"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2009,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:38.284Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326078355"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326078370"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-4c357b588bbe5f3e6de8",
+          "file": "receiptrush.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-1 G4 ลำดับ 4 : 1 เมื่อมีปกติรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326080372"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326082193"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3750,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:40.301Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326080372"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326082193"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ed144048768c9f02e293",
+          "file": "receiptrush.spec.ts",
+          "line": 253,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 G4 ไม่มีปกติรอ ด่วนติดกันกี่ใบก็ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326084136"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326084841"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:44.060Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326084136"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326084841"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-3abaa1dd99d93ffafc3e",
+          "file": "receiptrush.spec.ts",
+          "line": 282,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 G5 fail2 และ poison ในชุดเดียว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326086728"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326086728"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:46.654Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326086728"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326086728"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1a2d2c04603c10c5bac3",
+          "file": "receiptrush.spec.ts",
+          "line": 296,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 ส่งไฟล์ที่ ERROR ใหม่เป็นรายการใหม่",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326090316"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326091445"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4688,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:50.240Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326090316"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326091445"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-245759b7b76cc59d4dde",
+          "file": "receiptrush.spec.ts",
+          "line": 308,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-3 unit: ล้ม 1 ครั้งแล้วครั้งที่ 2 สำเร็จ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326095014"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326095241"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6271,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:14:54.938Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326095014"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326095241"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-edb44e6751db3c96b182",
+          "file": "receiptrush.spec.ts",
+          "line": 323,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-4 unit: คำตอบจบที่ 59 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326101290"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326101290"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:01.218Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326101290"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326101290"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-6e16609538f678a254c6",
+          "file": "receiptrush.spec.ts",
+          "line": 324,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-5 unit: คำตอบจบที่ 60 วินาที พอดี",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326107345"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326107345"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6023,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:07.259Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326107345"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326107345"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-f2dd26ef0cc18c005e40",
+          "file": "receiptrush.spec.ts",
+          "line": 325,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-6 unit: คำตอบจบที่ 61 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326113359"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326113359"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:13.291Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326113359"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326113359"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-5e4aba0f25a5f03b1d28",
+          "file": "receiptrush.spec.ts",
+          "line": 326,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 G6 P + n = 199",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326119377"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326120030"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2818,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:19.303Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326119377"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326120030"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-c4f2375b26e2fc390671",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-2 G6 P + n = 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326122313"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326122935"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2880,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:22.129Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326122313"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326122935"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1b415a925f32247a4355",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-3 G6 P + n = 201",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326125199"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326125828"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2916,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:25.017Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326125199"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326125828"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-f2b66a738f9ba856f161",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-4 G6 Retry-After ที่ P + n = 207",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326128238"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326128861"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:27.942Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326128238"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326128861"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-65adf3073db3bebfc620",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-5 G6 Retry-After ที่ P + n = 208",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326131412"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326132051"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3136,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:31.019Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326131412"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326132051"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-58581eb0183fbc7ed851",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-6 G6 Retry-After ที่ P + n = 209",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326134348"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326135013"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:34.170Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326134348"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326135013"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-e2c7a73a77b62b254022",
+          "file": "receiptrush.spec.ts",
+          "line": 343,
+          "column": 3
+        },
+        {
+          "title": "TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326137298"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326137957"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:37.117Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326137298"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326137957"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-68f93ed9effb53b398bb",
+          "file": "receiptrush.spec.ts",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-1 G8 เหตุผล 9 ตัวอักษร",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326140594"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326141215"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:40.305Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326140594"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326141215"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-87041659f58f118666f2",
+          "file": "receiptrush.spec.ts",
+          "line": 406,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-2 G8 เหตุผล 10 ตัวอักษร",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326143237"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326143856"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6105,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:43.162Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326143237"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326143856"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ed08381ba387ff57c02b",
+          "file": "receiptrush.spec.ts",
+          "line": 406,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-3 G8 เหตุผล 11 ตัวอักษร",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326149350"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326149967"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2587,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:49.277Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326149350"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326149967"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-2f757883f9dbbe45df7f",
+          "file": "receiptrush.spec.ts",
+          "line": 406,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-4 G8 เหตุผลภาษาไทยสั้น แก้แล้ว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326151950"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326152579"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:51.873Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326151950"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326152579"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-2865de2454cb784b7b1a",
+          "file": "receiptrush.spec.ts",
+          "line": 406,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-5 G8 นับ code point ภาษาไทย 10 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326154601"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326155217"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:54.523Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326154601"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326155217"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-3369609d5269ef1e2a4c",
+          "file": "receiptrush.spec.ts",
+          "line": 406,
+          "column": 3
+        },
+        {
+          "title": "TC-G8-6 G8 ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326157181"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326157807"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4263,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:15:57.105Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326157181"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326157807"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-29e24c27f7f4579b7be8",
+          "file": "receiptrush.spec.ts",
+          "line": 439,
+          "column": 1
+        },
+        {
+          "title": "TC-RPT-1 รายงานเปิดมาเป็นวันนี้ แผนกละ 1 แถว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326161449"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326162116"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:01.379Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326161449"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326162116"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-fcd82197c5df2f52adf8",
+          "file": "receiptrush.spec.ts",
+          "line": 466,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 G9 ตัวหาร 0 → NA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326164041"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326165186"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3040,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:03.961Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326164041"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326165186"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-a63343963a268ad37062",
+          "file": "receiptrush.spec.ts",
+          "line": 484,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-2 G9 ตัวหาร 1 → 100.0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326167080"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326168219"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3053,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:07.011Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326167080"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326168219"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-7e4860c766fe7bef461e",
+          "file": "receiptrush.spec.ts",
+          "line": 484,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-3 G9 ตัวหาร 2 → 50.0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326170149"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326171290"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:10.072Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326170149"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326171290"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-d9ca7576e438b3b2190c",
+          "file": "receiptrush.spec.ts",
+          "line": 484,
+          "column": 3
+        },
+        {
+          "title": "TC-G9-4 unit: การปัด 79.94 · 79.95 · 79.96",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326173199"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326173199"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:13.119Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326173199"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326173199"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-97358be69da982c9f019",
+          "file": "receiptrush.spec.ts",
+          "line": 491,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 G10 อัตรา 79.9 → แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326179187"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326187168"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:19.107Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326179187"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326187168"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-98aef01a59ec99d94960",
+          "file": "receiptrush.spec.ts",
+          "line": 501,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-2 G10 อัตรา 80.0 → ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326189210"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326189840"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:29.124Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326189210"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326189840"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-c8b3fee47f453e5e6c71",
+          "file": "receiptrush.spec.ts",
+          "line": 501,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-3 G10 อัตรา 80.1 → ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326191755"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326199753"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10093,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:31.685Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326191755"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326199753"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-46a460fddd7c52ee7ba8",
+          "file": "receiptrush.spec.ts",
+          "line": 501,
+          "column": 3
+        },
+        {
+          "title": "TC-G10-4 ไม่นับ INVALID และเปลี่ยนตามการแก้ผล",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326201880"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326202515"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2787,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:41.788Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326201880"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326202515"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-56aad6cc5a677948dc9e",
+          "file": "receiptrush.spec.ts",
+          "line": 508,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 G11 CSV ตรง report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326204672"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326205363"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:44.595Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326204672"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326205363"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1de1a6b4122412d69bd3",
+          "file": "receiptrush.spec.ts",
+          "line": 518,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-1 result-row มี data-* ครบ 9 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326210443"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326210443"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3599,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:50.371Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326210443"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326210443"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-29eca7c79bc1cf8b5a70",
+          "file": "receiptrush.spec.ts",
+          "line": 544,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-2 300 แถวในหน้าเดียว รายการใหม่อยู่บน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326214052"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326231626"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20765,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:16:53.979Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326214052"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326231626"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-0cd792fcaaf90b1eb725",
+          "file": "receiptrush.spec.ts",
+          "line": 564,
+          "column": 1
+        },
+        {
+          "title": "TC-RES-3 สถานะที่มีปัญหามีสีต่างจาก OK",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326234848"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326235993"
+                },
+                {
+                  "type": "colors",
+                  "description": "{\"row\":{\"ERROR\":\"rgba(0, 0, 0, 0)\",\"INVALID\":\"rgba(0, 0, 0, 0)\",\"ALERT\":\"rgba(0, 0, 0, 0)\",\"WARN\":\"rgba(0, 0, 0, 0)\",\"OK\":\"rgba(0, 0, 0, 0)\"},\"badge\":{\"ERROR\":\"rgb(122, 39, 26) / rgb(255, 255, 255)\",\"INVALID\":\"rgb(239, 233, 253) / rgb(105, 65, 198)\",\"ALERT\":\"rgb(253, 232, 230) / rgb(180, 35, 24)\",\"WARN\":\"rgb(255, 243, 214) / rgb(154, 98, 0)\",\"OK\":\"rgb(227, 246, 233) / rgb(21, 127, 59)\"}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4066,
+                  "error": {
+                    "message": "Error: row background WARN vs OK rgba(0, 0, 0, 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"rgba(0, 0, 0, 0)\"\u001b[39m",
+                    "stack": "Error: row background WARN vs OK rgba(0, 0, 0, 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"rgba(0, 0, 0, 0)\"\u001b[39m\n    at C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts:604:122",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                      "column": 122,
+                      "line": 604
+                    },
+                    "snippet": " \u001b[90m 602 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1000\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 603 |\u001b[39m   test\u001b[33m.\u001b[39minfo()\u001b[33m.\u001b[39mannotations\u001b[33m.\u001b[39mpush({ type\u001b[33m:\u001b[39m \u001b[32m'colors'\u001b[39m\u001b[33m,\u001b[39m description\u001b[33m:\u001b[39m \u001b[33mJSON\u001b[39m\u001b[33m.\u001b[39mstringify({ row\u001b[33m:\u001b[39m colors\u001b[33m,\u001b[39m badge\u001b[33m:\u001b[39m badges }) })\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 604 |\u001b[39m   \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m s \u001b[36mof\u001b[39m [\u001b[32m'WARN'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'ALERT'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'INVALID'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'ERROR'\u001b[39m]) expect(colors[s]\u001b[33m,\u001b[39m \u001b[32m`row background ${s} vs OK ${colors.OK}`\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoBe(colors\u001b[33m.\u001b[39m\u001b[33mOK\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 605 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 606 |\u001b[39m\n \u001b[90m 607 |\u001b[39m test(\u001b[32m'TC-TEL-1 telemetry-pending นับเฉพาะใบปกติ'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                        "column": 122,
+                        "line": 604
+                      },
+                      "message": "Error: row background WARN vs OK rgba(0, 0, 0, 0)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"rgba(0, 0, 0, 0)\"\u001b[39m\n\n  602 |   await page.waitForTimeout(1000);\n  603 |   test.info().annotations.push({ type: 'colors', description: JSON.stringify({ row: colors, badge: badges }) });\n> 604 |   for (const s of ['WARN', 'ALERT', 'INVALID', 'ERROR']) expect(colors[s], `row background ${s} vs OK ${colors.OK}`).not.toBe(colors.OK);\n      |                                                                                                                          ^\n  605 | });\n  606 |\n  607 | test('TC-TEL-1 telemetry-pending นับเฉพาะใบปกติ', async ({ page }) => {\n    at C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts:604:122"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:14.754Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326234848"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326235993"
+                    },
+                    {
+                      "type": "colors",
+                      "description": "{\"row\":{\"ERROR\":\"rgba(0, 0, 0, 0)\",\"INVALID\":\"rgba(0, 0, 0, 0)\",\"ALERT\":\"rgba(0, 0, 0, 0)\",\"WARN\":\"rgba(0, 0, 0, 0)\",\"OK\":\"rgba(0, 0, 0, 0)\"},\"badge\":{\"ERROR\":\"rgb(122, 39, 26) / rgb(255, 255, 255)\",\"INVALID\":\"rgb(239, 233, 253) / rgb(105, 65, 198)\",\"ALERT\":\"rgb(253, 232, 230) / rgb(180, 35, 24)\",\"WARN\":\"rgb(255, 243, 214) / rgb(154, 98, 0)\",\"OK\":\"rgb(227, 246, 233) / rgb(21, 127, 59)\"}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-postfix\\receiptrush-TC-RES-3-สถานะที่มีปัญหามีสีต่างจาก-OK\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                    "column": 122,
+                    "line": 604
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-9676cbaa28834ad3f9a8",
+          "file": "receiptrush.spec.ts",
+          "line": 588,
+          "column": 1
+        },
+        {
+          "title": "TC-TEL-1 telemetry-pending นับเฉพาะใบปกติ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326239452"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326239570"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:19.260Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326239452"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326239570"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-e62f6091dec6e9f12201",
+          "file": "receiptrush.spec.ts",
+          "line": 607,
+          "column": 1
+        },
+        {
+          "title": "TC-LB-1 กระจายงาน 2 upstream และล็อก NGINX",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326241465"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326241472"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8548,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:21.390Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326241465"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326241472"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-12e361af79a522aa2c2b",
+          "file": "receiptrush.spec.ts",
+          "line": 630,
+          "column": 1
+        },
+        {
+          "title": "TC-PERF-1 ชุด 30 ใบได้สถานะสุดท้ายภายใน 60 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326250034"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326250034"
+                },
+                {
+                  "type": "metric",
+                  "description": "perf_seconds=3.3"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5312,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:29.947Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326250034"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326250034"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "perf_seconds=3.3"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-ef918c4f04eb3e8ccc09",
+          "file": "receiptrush.spec.ts",
+          "line": 656,
+          "column": 1
+        },
+        {
+          "title": "TC-BS-1 build-stamp ทุกหน้า",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326255348"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326255372"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:35.271Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326255348"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326255372"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-a5fa803ccd673b6a3924",
+          "file": "receiptrush.spec.ts",
+          "line": 670,
+          "column": 1
+        },
+        {
+          "title": "TC-ENV-1 เปิดระบบและ health",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326257784"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326257786"
+                },
+                {
+                  "type": "metric",
+                  "description": "health_seconds=41"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4832,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:37.692Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326257784"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326257786"
+                    },
+                    {
+                      "type": "metric",
+                      "description": "health_seconds=41"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-c6253e59c4679b9f3cf1",
+          "file": "receiptrush.spec.ts",
+          "line": 699,
+          "column": 1
+        },
+        {
+          "title": "TC-ENV-2 Test API ต้องมี X-Test-Key",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326262605"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326262605"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:42.535Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326262605"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326262605"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-40937b05af174cca4160",
+          "file": "receiptrush.spec.ts",
+          "line": 724,
+          "column": 1
+        },
+        {
+          "title": "TC-SEC-1 NGINX ตรวจ Bearer",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326267361"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326267361"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:47.248Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326267361"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326267361"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-3b62e1d1512fba3e9257",
+          "file": "receiptrush.spec.ts",
+          "line": 739,
+          "column": 1
+        },
+        {
+          "title": "TC-AMT-1 unit: แปลงยอดเงินเป็นจำนวนเต็ม",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326272932"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326273144"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6193,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:52.853Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326272932"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326273144"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1cba0e2dd0ea834ededa",
+          "file": "receiptrush.spec.ts",
+          "line": 760,
+          "column": 1
+        },
+        {
+          "title": "TC-PARSE-4 unit: คำตอบถูกตัดเพราะถึง max_tokens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326279136"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326279136"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:17:59.056Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326279136"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326279136"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-1f260be6b442bfcd2aa0",
+          "file": "receiptrush.spec.ts",
+          "line": 761,
+          "column": 1
+        },
+        {
+          "title": "TC-CONF-1 unit: conf_pct จาก logprobs ของค่า total",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326285190"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326285190"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:18:05.111Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326285190"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326285190"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-20f1eb707cce9e026db5",
+          "file": "receiptrush.spec.ts",
+          "line": 762,
+          "column": 1
+        },
+        {
+          "title": "TC-M-1 train-config.json และ split.json ตามค่าประจำข้อ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326291199"
+                },
+                {
+                  "type": "skip",
+                  "description": "รอระยะ M",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                    "line": 769,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 1600,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:18:11.113Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326291199"
+                    },
+                    {
+                      "type": "skip",
+                      "description": "รอระยะ M",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                        "line": 769,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-de40629c8c69f1494fdc",
+          "file": "receiptrush.spec.ts",
+          "line": 768,
+          "column": 3
+        },
+        {
+          "title": "TC-M-2 model-card.json และเวลาเทรน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326292798"
+                },
+                {
+                  "type": "skip",
+                  "description": "รอระยะ M",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                    "line": 769,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 1579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:18:12.723Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326292798"
+                    },
+                    {
+                      "type": "skip",
+                      "description": "รอระยะ M",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\receiptrush.spec.ts",
+                        "line": 769,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-f1afcae2314c2125be89",
+          "file": "receiptrush.spec.ts",
+          "line": 768,
+          "column": 3
+        },
+        {
+          "title": "TC-FO-1 Failover เมื่อหยุด mock-ai-1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797326294392"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797326307822"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 57267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T09:18:14.312Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797326294392"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797326307822"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-5699ba8b7466d7bcb93f",
+          "file": "receiptrush.spec.ts",
+          "line": 778,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T09:12:33.531Z",
+    "duration": 398119.187,
+    "expected": 85,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

@@ -395,7 +395,7 @@ def v14():
     assert [r["unit"] for r in s2] == ["U2"], f"staff2 sees {[r['unit'] for r in s2]}"
     u1 = next(r for r in rows if r["unit"] == "U1")
     img = Client("staff2").get(f"/api/items/{u1['id']}/image")
-    assert img.status in (403, 404), f"staff2 image of U1 -> {img.status}"
+    assert img.status == 403, f"staff2 image of U1 -> {img.status} (FR-02: 403)"
     adm = Client("admin1")
     a_sub = adm.submit([f"{B}.jpg"])
     a_ovr = adm.post_json(f"/api/items/{u1['id']}/override", {"status": "WARN", "reason": "x" * 12})
