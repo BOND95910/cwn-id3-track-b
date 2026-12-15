@@ -48,6 +48,7 @@ def run(argv: list[str] | None = None) -> dict[str, Path]:
     p.add_argument("--hidden-dir", default=str(Path.home() / "hw" / "hidden_eval"))
     p.add_argument("--out-dir", help="default: <results-dir>/../quality")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--overwrite", action="store_true", help="only for a rehearsal: README forbids re-sending items")
     a, rest = p.parse_known_args(argv)
     if a.dry_run:
         dry_run()
@@ -66,6 +67,8 @@ def run(argv: list[str] | None = None) -> dict[str, Path]:
     for label in args.models.split(","):
         served = args.baseline_model if label == "baseline" else args.trained_model
         written[label] = out_dir / OUT_NAME[label]
+        if written[label].exists() and written[label].stat().st_size and not a.overwrite:
+            raise SystemExit(f"{written[label]} already exists; README forbids re-sending items (--overwrite for a rehearsal)")
         lock, errs = threading.Lock(), [0]
         # one line per finished request, flushed at once so dashboard panel 4 shows progress during `eval`
         with open(written[label], "w", encoding="utf-8") as f:
@@ -141,13 +144,14 @@ def dry_run() -> None:
         assert [x["id"] for x in bad] == [fail_id] and bad[0]["answer"] is None and bad[0]["status"] == 500, bad
         assert all(x["answer"] for x in lines if not x["error"]), f"{label}: converter gave no answer"
     assert len(seen) == 2 * len(order) and sorted(set(seen)) == sorted(seen), "a request was retried or skipped"
-    try:
-        run(["--hidden-dir", str(hidden), "--url", "http://10.0.0.5:8080", "--image-size", "320"])
-        raise AssertionError("non-loopback target was accepted")
-    except SystemExit as e:
-        assert "refusing" in str(e), e
+    for bad_args, why in ((["--url", "http://10.0.0.5:8080"], "refusing"), (["--url", url], "already exists")):
+        try:
+            run(["--hidden-dir", str(hidden), "--out-dir", str(tmp / "quality"), "--image-size", "320", *bad_args])
+            raise AssertionError(f"accepted: {bad_args}")
+        except SystemExit as e:
+            assert why in str(e), e
     print(f"DRY-RUN PASSED: 2 x {len(order)} lines (sent in ORDER), manifest copied, 1 failure kept with answer null, no retries, "
-          f"non-loopback refused -> {tmp / 'quality'}")
+          f"non-loopback and re-send refused -> {tmp / 'quality'}")
 
 
 if __name__ == "__main__":
