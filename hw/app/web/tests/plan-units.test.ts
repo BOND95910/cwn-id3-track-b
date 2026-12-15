@@ -1,12 +1,14 @@
 /**
  * Unit-level Test Cases of hw/test/TEST-PLAN.md (run one with `npm test -- -t TC-G5-4`).
  * Each test title starts with the plan's TC id. G5 timing uses fake setTimeout and a stubbed fetch, so
- * 59 / 60 / 61 s are exact; attempts and dispatch_seq bookkeeping (DB) are covered end to end by TC-G5-1.
+ * 59 / 60 / 61 s are exact. These check one call (callAi) only: the DB side of the plan's expectations is not
+ * covered here. attempts counting and ERROR after 3 attempts are covered end to end by TC-G5-1
+ * (`_fail2`, `_poison`); "dispatch_seq unchanged after a retry" (TC-G5-3) has no automated check.
  */
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { callAi, type PickedItem } from '../dispatcher/index';
 import { convertResponse, norm } from '../lib/answer';
 import { formatOkRate } from '../lib/rules';
@@ -25,6 +27,7 @@ const GOOD = JSON.stringify(resp(BODY, [[PRE, -0.0002], ['60', Math.log(0.95)], 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
 const dir = mkdtempSync(path.join(tmpdir(), 'plan-units-'));
 writeFileSync(path.join(dir, 'r.png'), PNG);
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
 const ITEM: PickedItem = { id: 'item-1', file_name: 'r.png', file_path: path.join(dir, 'r.png'), mime_type: 'image/png', urgent: false, dispatch_seq: 1, attempts: 1 };
 
 /** fetch stub: answers `status`/`body` after `delayMs` of (fake) time unless the request is aborted first. */
@@ -42,9 +45,10 @@ function stubFetch(...answers: { delayMs: number; status?: number; body?: string
 
 /** Run callAi until fetch was called (real file I/O first), then advance fake time by `ms`. */
 async function callAfter(ms: number) {
-  const before = (fetch as unknown as { mock: { calls: unknown[] } }).mock.calls.length;
+  const calls = vi.mocked(fetch).mock.calls;
+  const before = calls.length;
   const p = callAi(ITEM);
-  while ((fetch as unknown as { mock: { calls: unknown[] } }).mock.calls.length === before) await new Promise((r) => setImmediate(r));
+  while (calls.length === before) await new Promise((r) => setImmediate(r));
   await vi.advanceTimersByTimeAsync(ms);
   return p;
 }
@@ -53,7 +57,7 @@ describe('G5 timing and retry at the call level (stubbed NGINX, fake clock)', ()
   beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }); });
   afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
-  it('TC-G5-3 a failed attempt (HTTP 500) then a successful one', async () => {
+  it('TC-G5-3 (call level) a failed attempt (HTTP 500) then a successful one', async () => {
     stubFetch({ delayMs: 0, status: 500, body: 'err' }, { delayMs: 0 });
     const first = await callAfter(1);
     expect(first.error).toBe('HTTP 500');
@@ -96,8 +100,8 @@ describe('converter and report units', () => {
     expect([norm('Rp'), norm(''), norm(null)]).toEqual([null, null, null]);
   });
 
-  it('TC-PARSE-4 an answer cut at max_tokens has no answer and fails the attempt', async () => {
-    const cut = BODY.slice(0, BODY.length - 4);
+  it('TC-PARSE-4 (call level) an answer cut at max_tokens has no answer and fails the attempt', async () => {
+    const cut = '{"items": [{"name":"A","qty":"1","price":"10.000"}], "total": "10.0'; // the plan's data
     const body = resp(cut, [[cut, -0.01]], 'length');
     expect(convertResponse(body).answer).toBeNull();
     stubFetch({ delayMs: 0, body: JSON.stringify(body) });
