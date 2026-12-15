@@ -305,7 +305,7 @@ interface CallResult {
   error: string | null;
 }
 
-async function callAi(item: PickedItem): Promise<CallResult> {
+export async function callAi(item: PickedItem): Promise<CallResult> {
   const out: CallResult = { httpStatus: null, requestId: null, upstream: null, raw: null, answer: null, error: null };
   let body: string;
   try {
