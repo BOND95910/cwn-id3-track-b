@@ -1,0 +1,710 @@
+# D5 bug hunt · 2026-12-15T15:53:55+07:00 · web BUG_MODE=1 · commit aa41eda
+$ PW_VIDEO=off PW_JSON=../evidence/bughunt/results.json npx playwright test receiptrush.spec.ts
+
+Running 88 tests using 1 worker
+
+  ✓   1 receiptrush.spec.ts:47:3 › TC-R1-1 R1 ต่ำกว่าเส้น T = 499,999 (3.9s)
+  ✘   2 receiptrush.spec.ts:47:3 › TC-R1-2 R1 เท่ากับเส้น T = 500,000 (3.6s)
+  ✓   3 receiptrush.spec.ts:47:3 › TC-R1-3 R1 สูงกว่าเส้น T = 500,001 (3.6s)
+  ✓   4 receiptrush.spec.ts:47:3 › TC-R2-1 R2 ด้านขาด ต่าง 999 (3.6s)
+  ✘   5 receiptrush.spec.ts:47:3 › TC-R2-2 R2 ด้านขาด ต่าง 1,000 (1% พอดี) (3.6s)
+  ✓   6 receiptrush.spec.ts:47:3 › TC-R2-3 R2 ด้านขาด ต่าง 1,001 (3.7s)
+  ✓   7 receiptrush.spec.ts:47:3 › TC-R2-4 R2 ด้านเกิน ต่าง 999 (3.6s)
+  ✘   8 receiptrush.spec.ts:47:3 › TC-R2-5 R2 ด้านเกิน ต่าง 1,000 (1% พอดี) (3.6s)
+  ✓   9 receiptrush.spec.ts:47:3 › TC-R2-6 R2 ด้านเกิน ต่าง 1,001 (3.6s)
+  ✓  10 receiptrush.spec.ts:47:3 › TC-R3-1 R3 ต่ำกว่าเส้น I = 0 (3.6s)
+  ✓  11 receiptrush.spec.ts:47:3 › TC-R3-2 R3 เท่ากับเส้น I = 1 (3.6s)
+  ✓  12 receiptrush.spec.ts:47:3 › TC-R3-3 R3 สูงกว่าเส้น I = 2 (3.6s)
+  ✓  13 receiptrush.spec.ts:47:3 › TC-R4-1 R4 ต่ำกว่าเส้น T = null (3.6s)
+  ✓  14 receiptrush.spec.ts:47:3 › TC-R4-2 R4 เท่ากับเส้น T = 1 (3.6s)
+  ✓  15 receiptrush.spec.ts:47:3 › TC-R4-3 R4 สูงกว่าเส้น T = 2 (3.6s)
+  ✓  16 receiptrush.spec.ts:47:3 › TC-PRI-1 G7 เข้า R1 · R2 · R3 (3.5s)
+  ✓  17 receiptrush.spec.ts:47:3 › TC-PRI-2 G7 เข้า R3 · R4 (3.6s)
+  ✓  18 receiptrush.spec.ts:47:3 › TC-MOCK-1 ชื่อไฟล์ไม่ตรงรูปแบบ (3.6s)
+  ✘  19 receiptrush.spec.ts:47:3 › TC-MOCK-2 ข้อความต่อท้ายชื่อไฟล์ (3.6s)
+  ✓  20 receiptrush.spec.ts:58:1 › TC-AUTH-1 เข้าสู่ระบบครบ 4 บัญชี (2.4s)
+  ✓  21 receiptrush.spec.ts:71:1 › TC-AUTH-2 รหัสผ่านผิด (1.8s)
+  ✓  22 receiptrush.spec.ts:89:1 › TC-G12-1 สิทธิ์ staff1 (2.7s)
+  ✓  23 receiptrush.spec.ts:103:1 › TC-G12-2 สิทธิ์ staff2 ไม่เห็นใบของ U1 (2.7s)
+  ✓  24 receiptrush.spec.ts:116:1 › TC-G12-3 สิทธิ์ reviewer1 (2.7s)
+  ✓  25 receiptrush.spec.ts:132:1 › TC-G12-4 สิทธิ์ admin1 และ API ที่ห้าม (5.7s)
+  ✘  26 receiptrush.spec.ts:149:1 › TC-G12-5 ภาพใบเสร็จเปิดได้เฉพาะผู้มีสิทธิ์ (5.6s)
+  ✓  27 receiptrush.spec.ts:176:1 › TC-G1-1 G1 ขอบล่าง 0 ไฟล์ (3.0s)
+  ✓  28 receiptrush.spec.ts:206:1 › TC-G2-1 G2 ขนาด 5,242,879 ไบต์ (PNG) (3.7s)
+  ✓  29 receiptrush.spec.ts:215:3 › TC-G1-2 G1 ขอบล่าง 1 ไฟล์ (2.0s)
+  ✓  30 receiptrush.spec.ts:215:3 › TC-G1-3 G1 ขอบล่าง 2 ไฟล์ (2.0s)
+  ✓  31 receiptrush.spec.ts:215:3 › TC-G1-4 G1 ขอบบน 29 ไฟล์ (2.1s)
+  ✓  32 receiptrush.spec.ts:215:3 › TC-G1-5 G1 ขอบบน 30 ไฟล์ (2.3s)
+  ✓  33 receiptrush.spec.ts:215:3 › TC-G1-6 G1 ขอบบน 31 ไฟล์ (2.2s)
+  ✓  34 receiptrush.spec.ts:215:3 › TC-G2-2 G2 ขนาด 5,242,880 ไบต์ (พอดี 5 MB) (2.1s)
+  ✓  35 receiptrush.spec.ts:215:3 › TC-G2-3 G2 ขนาด 5,242,881 ไบต์ (เกิน 1 ไบต์) (2.0s)
+  ✓  36 receiptrush.spec.ts:215:3 › TC-G2-4 G2 ไฟล์ข้อความตั้งชื่อ .jpg (2.0s)
+  ✓  37 receiptrush.spec.ts:215:3 › TC-G2-5 G2 ไฟล์ PDF (2.0s)
+  ✓  38 receiptrush.spec.ts:215:3 › TC-G3-1 G3 ด่วน 4 ใบ (2.1s)
+  ✓  39 receiptrush.spec.ts:215:3 › TC-G3-2 G3 ด่วน 5 ใบ (2.1s)
+  ✓  40 receiptrush.spec.ts:215:3 › TC-G3-3 G3 ด่วน 6 ใบ (2.0s)
+  ✓  41 receiptrush.spec.ts:232:1 › TC-Q-1 Outbox บันทึก QUEUED เมื่อ Dispatcher หยุด (2.0s)
+  ✓  42 receiptrush.spec.ts:253:1 › TC-G4-1 G4 ลำดับ 4 : 1 เมื่อมีปกติรอ (3.9s)
+  ✓  43 receiptrush.spec.ts:282:1 › TC-G4-2 G4 ไม่มีปกติรอ ด่วนติดกันกี่ใบก็ได้ (3.1s)
+  ✓  44 receiptrush.spec.ts:296:1 › TC-G5-1 G5 fail2 และ poison ในชุดเดียว (3.6s)
+  ✓  45 receiptrush.spec.ts:308:1 › TC-G5-2 ส่งไฟล์ที่ ERROR ใหม่เป็นรายการใหม่ (4.9s)
+  ✓  46 receiptrush.spec.ts:323:1 › TC-G5-3 unit: ล้ม 1 ครั้งแล้วครั้งที่ 2 สำเร็จ (6.2s)
+  ✓  47 receiptrush.spec.ts:324:1 › TC-G5-4 unit: คำตอบจบที่ 59 วินาที (6.0s)
+  ✓  48 receiptrush.spec.ts:325:1 › TC-G5-5 unit: คำตอบจบที่ 60 วินาที พอดี (6.0s)
+  ✓  49 receiptrush.spec.ts:326:1 › TC-G5-6 unit: คำตอบจบที่ 61 วินาที (6.0s)
+  ✓  50 receiptrush.spec.ts:343:3 › TC-G6-1 G6 P + n = 199 (2.8s)
+  ✘  51 receiptrush.spec.ts:343:3 › TC-G6-2 G6 P + n = 200 (2.7s)
+  ✘  52 receiptrush.spec.ts:343:3 › TC-G6-3 G6 P + n = 201 (2.5s)
+  ✘  53 receiptrush.spec.ts:343:3 › TC-G6-4 G6 Retry-After ที่ P + n = 207 (2.3s)
+  ✘  54 receiptrush.spec.ts:343:3 › TC-G6-5 G6 Retry-After ที่ P + n = 208 (2.3s)
+  ✘  55 receiptrush.spec.ts:343:3 › TC-G6-6 G6 Retry-After ที่ P + n = 209 (2.3s)
+  ✘  56 receiptrush.spec.ts:361:1 › TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ (2.2s)
+  ✘  57 receiptrush.spec.ts:406:3 › TC-G8-1 G8 เหตุผล 9 ตัวอักษร (2.3s)
+  ✘  58 receiptrush.spec.ts:406:3 › TC-G8-2 G8 เหตุผล 10 ตัวอักษร (2.3s)
+  ✘  59 receiptrush.spec.ts:406:3 › TC-G8-3 G8 เหตุผล 11 ตัวอักษร (2.2s)
+  ✘  60 receiptrush.spec.ts:406:3 › TC-G8-4 G8 เหตุผลภาษาไทยสั้น แก้แล้ว (2.3s)
+  ✘  61 receiptrush.spec.ts:406:3 › TC-G8-5 G8 นับ code point ภาษาไทย 10 ตัว (2.3s)
+  ✘  62 receiptrush.spec.ts:439:1 › TC-G8-6 G8 ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้ (2.3s)
+  ✓  63 receiptrush.spec.ts:466:1 › TC-RPT-1 รายงานเปิดมาเป็นวันนี้ แผนกละ 1 แถว (2.6s)
+  ✓  64 receiptrush.spec.ts:484:3 › TC-G9-1 G9 ตัวหาร 0 → NA (3.0s)
+  ✓  65 receiptrush.spec.ts:484:3 › TC-G9-2 G9 ตัวหาร 1 → 100.0 (3.1s)
+  ✘  66 receiptrush.spec.ts:484:3 › TC-G9-3 G9 ตัวหาร 2 → 50.0 (3.1s)
+  ✓  67 receiptrush.spec.ts:491:1 › TC-G9-4 unit: การปัด 79.94 · 79.95 · 79.96 (6.2s)
+  ✘  68 receiptrush.spec.ts:501:3 › TC-G10-1 G10 อัตรา 79.9 → แดง (10.0s)
+  ✘  69 receiptrush.spec.ts:501:3 › TC-G10-2 G10 อัตรา 80.0 → ไม่แดง (3.2s)
+  ✘  70 receiptrush.spec.ts:501:3 › TC-G10-3 G10 อัตรา 80.1 → ไม่แดง (10.1s)
+  ✘  71 receiptrush.spec.ts:508:1 › TC-G10-4 ไม่นับ INVALID และเปลี่ยนตามการแก้ผล (2.6s)
+  ✘  72 receiptrush.spec.ts:518:1 › TC-G11-1 G11 CSV ตรง report-row (5.8s)
+  ✘  73 receiptrush.spec.ts:544:1 › TC-RES-1 result-row มี data-* ครบ 9 ตัว (3.6s)
+  ✓  74 receiptrush.spec.ts:564:1 › TC-RES-2 300 แถวในหน้าเดียว รายการใหม่อยู่บน (22.0s)
+  ✘  75 receiptrush.spec.ts:588:1 › TC-RES-3 สถานะที่มีปัญหามีสีต่างจาก OK (4.1s)
+  ✓  76 receiptrush.spec.ts:607:1 › TC-TEL-1 telemetry-pending นับเฉพาะใบปกติ (2.1s)
+  ✓  77 receiptrush.spec.ts:630:1 › TC-LB-1 กระจายงาน 2 upstream และล็อก NGINX (8.5s)
+  ✓  78 receiptrush.spec.ts:656:1 › TC-PERF-1 ชุด 30 ใบได้สถานะสุดท้ายภายใน 60 วินาที (5.3s)
+  ✓  79 receiptrush.spec.ts:670:1 › TC-BS-1 build-stamp ทุกหน้า (2.8s)
+  ✓  80 receiptrush.spec.ts:699:1 › TC-ENV-1 เปิดระบบและ health (4.9s)
+  ✓  81 receiptrush.spec.ts:724:1 › TC-ENV-2 Test API ต้องมี X-Test-Key (4.7s)
+  ✓  82 receiptrush.spec.ts:739:1 › TC-SEC-1 NGINX ตรวจ Bearer (5.5s)
+  ✓  83 receiptrush.spec.ts:760:1 › TC-AMT-1 unit: แปลงยอดเงินเป็นจำนวนเต็ม (6.2s)
+  ✓  84 receiptrush.spec.ts:761:1 › TC-PARSE-4 unit: คำตอบถูกตัดเพราะถึง max_tokens (6.0s)
+  ✓  85 receiptrush.spec.ts:762:1 › TC-CONF-1 unit: conf_pct จาก logprobs ของค่า total (6.0s)
+  -  86 receiptrush.spec.ts:768:3 › TC-M-1 train-config.json และ split.json ตามค่าประจำข้อ
+  -  87 receiptrush.spec.ts:768:3 › TC-M-2 model-card.json และเวลาเทรน
+  ✓  88 receiptrush.spec.ts:778:1 › TC-FO-1 Failover เมื่อหยุด mock-ai-1 (57.4s)
+
+
+  1) receiptrush.spec.ts:47:3 › TC-R1-2 R1 เท่ากับเส้น T = 500,000 ─────────────────────────────────
+
+    Error: data-status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "WARN"
+    Received: "OK"
+
+      51 |     expect(res.status(), 'POST /api/batches').toBe(201);
+      52 |     const [row] = await finalRows(page, 1);
+    > 53 |     for (const [k, v] of Object.entries(exp)) expect(row[k], `data-${k}`).toBe(v);
+         |                                                                           ^
+      54 |   });
+      55 | }
+      56 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:53:75
+
+    Error Context: work\bughunt-results\receiptrush-TC-R1-2-R1-เท่ากับเส้น-T-500-000\error-context.md
+
+  2) receiptrush.spec.ts:47:3 › TC-R2-2 R2 ด้านขาด ต่าง 1,000 (1% พอดี) ────────────────────────────
+
+    Error: data-status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "OK"
+    Received: "WARN"
+
+      51 |     expect(res.status(), 'POST /api/batches').toBe(201);
+      52 |     const [row] = await finalRows(page, 1);
+    > 53 |     for (const [k, v] of Object.entries(exp)) expect(row[k], `data-${k}`).toBe(v);
+         |                                                                           ^
+      54 |   });
+      55 | }
+      56 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:53:75
+
+    Error Context: work\bughunt-results\receiptrush-TC-R2-2-R2-ด้านขาด-ต่าง-1-000-1-พอดี-\error-context.md
+
+  3) receiptrush.spec.ts:47:3 › TC-R2-5 R2 ด้านเกิน ต่าง 1,000 (1% พอดี) ───────────────────────────
+
+    Error: data-status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "OK"
+    Received: "WARN"
+
+      51 |     expect(res.status(), 'POST /api/batches').toBe(201);
+      52 |     const [row] = await finalRows(page, 1);
+    > 53 |     for (const [k, v] of Object.entries(exp)) expect(row[k], `data-${k}`).toBe(v);
+         |                                                                           ^
+      54 |   });
+      55 | }
+      56 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:53:75
+
+    Error Context: work\bughunt-results\receiptrush-TC-R2-5-R2-ด้านเกิน-ต่าง-1-000-1-พอดี-\error-context.md
+
+  4) receiptrush.spec.ts:47:3 › TC-MOCK-2 ข้อความต่อท้ายชื่อไฟล์ ───────────────────────────────────
+
+    Error: data-status
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "WARN"
+    Received: "OK"
+
+      51 |     expect(res.status(), 'POST /api/batches').toBe(201);
+      52 |     const [row] = await finalRows(page, 1);
+    > 53 |     for (const [k, v] of Object.entries(exp)) expect(row[k], `data-${k}`).toBe(v);
+         |                                                                           ^
+      54 |   });
+      55 | }
+      56 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:53:75
+
+    Error Context: work\bughunt-results\receiptrush-TC-MOCK-2-ข้อความต่อท้ายชื่อไฟล์\error-context.md
+
+  5) receiptrush.spec.ts:149:1 › TC-G12-5 ภาพใบเสร็จเปิดได้เฉพาะผู้มีสิทธิ์ ────────────────────────
+
+    Error: staff2
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      169 |   expect(a.headers()['content-type']).toContain('image/jpeg');
+      170 |   expect(b.status() === 401 || (b.status() >= 300 && b.status() < 400 && bLoc.includes('/login')), `anonymous ${b.status()} ${bLoc}`).toBe(true);
+    > 171 |   expect(c.status(), 'staff2').toBe(403);
+          |                                ^
+      172 |   expect(d.status(), 'admin1').toBe(403);
+      173 | });
+      174 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:171:32
+
+    Error Context: work\bughunt-results\receiptrush-TC-G12-5-ภาพใบเสร็จเปิดได้เฉพาะผู้มีสิทธิ์\error-context.md
+
+  6) receiptrush.spec.ts:343:3 › TC-G6-2 G6 P + n = 200 ────────────────────────────────────────────
+
+    Error: POST /api/batches
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+      347 |       await login(page, 'staff1');
+      348 |       const res = await upload(page, range(1, n, (i) => B(`p${pad(i, 2)}`)));
+    > 349 |       expect(res.status(), 'POST /api/batches').toBe(http);
+          |                                                 ^
+      350 |       if (retryAfter) {
+      351 |         expect(res.headers()['retry-after'], 'Retry-After').toBe(retryAfter);
+      352 |         expect(await submitError(page), 'submit-error').toMatch(/\S/);
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:349:49
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-2-G6-P-n-200\error-context.md
+
+  7) receiptrush.spec.ts:343:3 › TC-G6-3 G6 P + n = 201 ────────────────────────────────────────────
+
+    Error: SEED staff1 batch 7: {"error":"คิวงานปกติเต็ม (ค้าง 180 ใบ รับได้ไม่เกิน 200 ใบ) กรุณาส่งใหม่ในอีก 60 วินาที","retry_after":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at helpers.ts:112
+
+      110 |   for (let i = 0; i < names.length; i += 30) {
+      111 |     const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    > 112 |     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
+          |                                                                               ^
+      113 |     items.push(...(await r.json()).items);
+      114 |   }
+      115 |   await ctx.dispose();
+        at seed (C:\src\cwn-track-b\hw\test\e2e\helpers.ts:112:79)
+        at fillQueue (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:331:3)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:344:5
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-3-G6-P-n-201\error-context.md
+
+  8) receiptrush.spec.ts:343:3 › TC-G6-4 G6 Retry-After ที่ P + n = 207 ────────────────────────────
+
+    Error: SEED staff1 batch 7: {"error":"คิวงานปกติเต็ม (ค้าง 180 ใบ รับได้ไม่เกิน 200 ใบ) กรุณาส่งใหม่ในอีก 60 วินาที","retry_after":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at helpers.ts:112
+
+      110 |   for (let i = 0; i < names.length; i += 30) {
+      111 |     const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    > 112 |     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
+          |                                                                               ^
+      113 |     items.push(...(await r.json()).items);
+      114 |   }
+      115 |   await ctx.dispose();
+        at seed (C:\src\cwn-track-b\hw\test\e2e\helpers.ts:112:79)
+        at fillQueue (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:331:3)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:344:5
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-4-G6-Retry-After-ที่-P-n-207\error-context.md
+
+  9) receiptrush.spec.ts:343:3 › TC-G6-5 G6 Retry-After ที่ P + n = 208 ────────────────────────────
+
+    Error: SEED staff1 batch 7: {"error":"คิวงานปกติเต็ม (ค้าง 180 ใบ รับได้ไม่เกิน 200 ใบ) กรุณาส่งใหม่ในอีก 60 วินาที","retry_after":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at helpers.ts:112
+
+      110 |   for (let i = 0; i < names.length; i += 30) {
+      111 |     const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    > 112 |     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
+          |                                                                               ^
+      113 |     items.push(...(await r.json()).items);
+      114 |   }
+      115 |   await ctx.dispose();
+        at seed (C:\src\cwn-track-b\hw\test\e2e\helpers.ts:112:79)
+        at fillQueue (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:331:3)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:344:5
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-5-G6-Retry-After-ที่-P-n-208\error-context.md
+
+  10) receiptrush.spec.ts:343:3 › TC-G6-6 G6 Retry-After ที่ P + n = 209 ───────────────────────────
+
+    Error: SEED staff1 batch 7: {"error":"คิวงานปกติเต็ม (ค้าง 180 ใบ รับได้ไม่เกิน 200 ใบ) กรุณาส่งใหม่ในอีก 60 วินาที","retry_after":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at helpers.ts:112
+
+      110 |   for (let i = 0; i < names.length; i += 30) {
+      111 |     const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    > 112 |     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
+          |                                                                               ^
+      113 |     items.push(...(await r.json()).items);
+      114 |   }
+      115 |   await ctx.dispose();
+        at seed (C:\src\cwn-track-b\hw\test\e2e\helpers.ts:112:79)
+        at fillQueue (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:331:3)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:344:5
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-6-G6-Retry-After-ที่-P-n-209\error-context.md
+
+  11) receiptrush.spec.ts:361:1 › TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ ───────────────────────
+
+    Error: SEED staff1 batch 7: {"error":"คิวงานปกติเต็ม (ค้าง 180 ใบ รับได้ไม่เกิน 200 ใบ) กรุณาส่งใหม่ในอีก 60 วินาที","retry_after":60}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 429
+
+       at helpers.ts:112
+
+      110 |   for (let i = 0; i < names.length; i += 30) {
+      111 |     const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    > 112 |     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
+          |                                                                               ^
+      113 |     items.push(...(await r.json()).items);
+      114 |   }
+      115 |   await ctx.dispose();
+        at seed (C:\src\cwn-track-b\hw\test\e2e\helpers.ts:112:79)
+        at fillQueue (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:331:3)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:362:3
+
+    Error Context: work\bughunt-results\receiptrush-TC-G6-7-G6-ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ\error-context.md
+
+  12) receiptrush.spec.ts:406:3 › TC-G8-1 G8 เหตุผล 9 ตัวอักษร ─────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:407:18
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-1-G8-เหตุผล-9-ตัวอักษร\error-context.md
+
+  13) receiptrush.spec.ts:406:3 › TC-G8-2 G8 เหตุผล 10 ตัวอักษร ────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:407:18
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-2-G8-เหตุผล-10-ตัวอักษร\error-context.md
+
+  14) receiptrush.spec.ts:406:3 › TC-G8-3 G8 เหตุผล 11 ตัวอักษร ────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:407:18
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-3-G8-เหตุผล-11-ตัวอักษร\error-context.md
+
+  15) receiptrush.spec.ts:406:3 › TC-G8-4 G8 เหตุผลภาษาไทยสั้น แก้แล้ว ─────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:407:18
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-4-G8-เหตุผลภาษาไทยสั้น-แก้แล้ว\error-context.md
+
+  16) receiptrush.spec.ts:406:3 › TC-G8-5 G8 นับ code point ภาษาไทย 10 ตัว ─────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:407:18
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-5-G8-นับ-code-point-ภาษาไทย-10-ตัว\error-context.md
+
+  17) receiptrush.spec.ts:439:1 › TC-G8-6 G8 ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้ ────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "WARN",
+    +   "OK",
+      ]
+
+      383 | async function g8Prep() {
+      384 |   const [item] = await seed('staff1', ['i2_s500000_t500000_a.jpg']);
+    > 385 |   expect(await waitQ(1)).toEqual(['WARN']);
+          |                          ^
+      386 |   return item;
+      387 | }
+      388 | async function override(page: Page, item: string, status: string, reason: string) {
+        at g8Prep (C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:385:26)
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:440:16
+
+    Error Context: work\bughunt-results\receiptrush-TC-G8-6-G8-ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้\error-context.md
+
+  18) receiptrush.spec.ts:484:3 › TC-G9-3 G9 ตัวหาร 2 → 50.0 ───────────────────────────────────────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "alert": "red",
+    -   "nWarn": "1",
+    -   "okRate": "50.0",
+    +   "alert": "none",
+    +   "nWarn": "0",
+    +   "okRate": "100.0",
+        "total": "4",
+      }
+
+      485 |     await seed('staff1', files);
+      486 |     await waitQ(files.length);
+    > 487 |     expect(await openReport(page)).toMatchObject(exp);
+          |                                    ^
+      488 |   });
+      489 | }
+      490 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:487:36
+
+    Error Context: work\bughunt-results\receiptrush-TC-G9-3-G9-ตัวหาร-2-→-50-0\error-context.md
+
+  19) receiptrush.spec.ts:501:3 › TC-G10-1 G10 อัตรา 79.9 → แดง ────────────────────────────────────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "alert": "red",
+    -   "okRate": "79.9",
+    +   "alert": "none",
+    +   "okRate": "100.0",
+        "total": "134",
+      }
+
+      502 |     await seed('staff1', files);
+      503 |     await waitQ(files.length);
+    > 504 |     expect(await openReport(page)).toMatchObject(exp);
+          |                                    ^
+      505 |   });
+      506 | }
+      507 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:504:36
+
+    Error Context: work\bughunt-results\receiptrush-TC-G10-1-G10-อัตรา-79-9-→-แดง\error-context.md
+
+  20) receiptrush.spec.ts:501:3 › TC-G10-2 G10 อัตรา 80.0 → ไม่แดง ─────────────────────────────────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "alert": "none",
+    -   "okRate": "80.0",
+    +   "okRate": "100.0",
+        "total": "5",
+      }
+
+      502 |     await seed('staff1', files);
+      503 |     await waitQ(files.length);
+    > 504 |     expect(await openReport(page)).toMatchObject(exp);
+          |                                    ^
+      505 |   });
+      506 | }
+      507 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:504:36
+
+    Error Context: work\bughunt-results\receiptrush-TC-G10-2-G10-อัตรา-80-0-→-ไม่แดง\error-context.md
+
+  21) receiptrush.spec.ts:501:3 › TC-G10-3 G10 อัตรา 80.1 → ไม่แดง ─────────────────────────────────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "alert": "none",
+    -   "okRate": "80.1",
+    +   "okRate": "100.0",
+        "total": "136",
+      }
+
+      502 |     await seed('staff1', files);
+      503 |     await waitQ(files.length);
+    > 504 |     expect(await openReport(page)).toMatchObject(exp);
+          |                                    ^
+      505 |   });
+      506 | }
+      507 |
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:504:36
+
+    Error Context: work\bughunt-results\receiptrush-TC-G10-3-G10-อัตรา-80-1-→-ไม่แดง\error-context.md
+
+  22) receiptrush.spec.ts:508:1 › TC-G10-4 ไม่นับ INVALID และเปลี่ยนตามการแก้ผล ────────────────────
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "alert": "none",
+        "nInvalid": "1",
+    -   "okRate": "80.0",
+    +   "okRate": "100.0",
+        "total": "6",
+      }
+
+      509 |   await seed('staff1', [...ks(4), ...ws(1), T0]);
+      510 |   await waitQ(6);
+    > 511 |   expect(await openReport(page)).toMatchObject({ okRate: '80.0', alert: 'none', nInvalid: '1', total: '6' });
+          |                                  ^
+      512 |   const row = await override(page, B('k001'), 'WARN', ' fix totals ');
+      513 |   await expect(row).toHaveAttribute('data-status', 'WARN');
+      514 |   await page.goto('/report');
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:511:34
+
+    Error Context: work\bughunt-results\receiptrush-TC-G10-4-ไม่นับ-INVALID-และเปลี่ยนตามการแก้ผล\error-context.md
+
+  23) receiptrush.spec.ts:518:1 › TC-G11-1 G11 CSV ตรง report-row ──────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "2026-12-15,U1,6,4,1,0,1,0,80.0",
+    +   "2026-12-15,U1,6,5,0,0,1,0,100.0",
+        "2026-12-15,U2,1,1,0,0,0,0,100.0",
+      ]
+
+      531 |   expect(dl.suggestedFilename()).toBe(`receiptrush-report-${today}.csv`);
+      532 |   expect(rowsCsv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');
+    > 533 |   expect(rowsCsv.slice(1).sort()).toEqual([`${today},U1,6,4,1,0,1,0,80.0`, `${today},U2,1,1,0,0,0,0,100.0`]);
+          |                                   ^
+      534 |   for (const line of rowsCsv.slice(1)) {
+      535 |     const [date, unit, total, ok, warn, alert, invalid, error, okRate] = line.split(',');
+      536 |     const d = dataRows.find((x) => x.unit === unit)!;
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:533:35
+
+    Error Context: work\bughunt-results\receiptrush-TC-G11-1-G11-CSV-ตรง-report-row\error-context.md
+
+  24) receiptrush.spec.ts:544:1 › TC-RES-1 result-row มี data-* ครบ 9 ตัว ──────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "WARN"
+    Received: "OK"
+
+      553 |     expect(r.unit).toBe('U1');
+      554 |     expect(r.urgent).toBe('false');
+    > 555 |     expect(r.status).toBe(expStatus[r.item]);
+          |                      ^
+      556 |     expect(r.originalStatus).toBe(r.status);
+      557 |     expect(r.attempts).toBe('1');
+      558 |     expect(r.upstream).toMatch(/^\d+\.\d+\.\d+\.\d+:800[12](, \d+\.\d+\.\d+\.\d+:800[12])*$/);
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:555:22
+
+    Error Context: work\bughunt-results\receiptrush-TC-RES-1-result-row-มี-data--ครบ-9-ตัว\error-context.md
+
+  25) receiptrush.spec.ts:588:1 › TC-RES-3 สถานะที่มีปัญหามีสีต่างจาก OK ───────────────────────────
+
+    Error: row background ALERT vs OK rgba(0, 0, 0, 0)
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "rgba(0, 0, 0, 0)"
+
+      602 |   await page.waitForTimeout(1000);
+      603 |   test.info().annotations.push({ type: 'colors', description: JSON.stringify({ row: colors, badge: badges }) });
+    > 604 |   for (const s of ['WARN', 'ALERT', 'INVALID', 'ERROR']) expect(colors[s], `row background ${s} vs OK ${colors.OK}`).not.toBe(colors.OK);
+          |                                                                                                                          ^
+      605 | });
+      606 |
+      607 | test('TC-TEL-1 telemetry-pending นับเฉพาะใบปกติ', async ({ page }) => {
+        at C:\src\cwn-track-b\hw\test\e2e\receiptrush.spec.ts:604:122
+
+    Error Context: work\bughunt-results\receiptrush-TC-RES-3-สถานะที่มีปัญหามีสีต่างจาก-OK\error-context.md
+
+  25 failed
+    receiptrush.spec.ts:47:3 › TC-R1-2 R1 เท่ากับเส้น T = 500,000 ──────────────────────────────────
+    receiptrush.spec.ts:47:3 › TC-R2-2 R2 ด้านขาด ต่าง 1,000 (1% พอดี) ─────────────────────────────
+    receiptrush.spec.ts:47:3 › TC-R2-5 R2 ด้านเกิน ต่าง 1,000 (1% พอดี) ────────────────────────────
+    receiptrush.spec.ts:47:3 › TC-MOCK-2 ข้อความต่อท้ายชื่อไฟล์ ────────────────────────────────────
+    receiptrush.spec.ts:149:1 › TC-G12-5 ภาพใบเสร็จเปิดได้เฉพาะผู้มีสิทธิ์ ─────────────────────────
+    receiptrush.spec.ts:343:3 › TC-G6-2 G6 P + n = 200 ─────────────────────────────────────────────
+    receiptrush.spec.ts:343:3 › TC-G6-3 G6 P + n = 201 ─────────────────────────────────────────────
+    receiptrush.spec.ts:343:3 › TC-G6-4 G6 Retry-After ที่ P + n = 207 ─────────────────────────────
+    receiptrush.spec.ts:343:3 › TC-G6-5 G6 Retry-After ที่ P + n = 208 ─────────────────────────────
+    receiptrush.spec.ts:343:3 › TC-G6-6 G6 Retry-After ที่ P + n = 209 ─────────────────────────────
+    receiptrush.spec.ts:361:1 › TC-G6-7 G6 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธ ─────────────────────────
+    receiptrush.spec.ts:406:3 › TC-G8-1 G8 เหตุผล 9 ตัวอักษร ───────────────────────────────────────
+    receiptrush.spec.ts:406:3 › TC-G8-2 G8 เหตุผล 10 ตัวอักษร ──────────────────────────────────────
+    receiptrush.spec.ts:406:3 › TC-G8-3 G8 เหตุผล 11 ตัวอักษร ──────────────────────────────────────
+    receiptrush.spec.ts:406:3 › TC-G8-4 G8 เหตุผลภาษาไทยสั้น แก้แล้ว ───────────────────────────────
+    receiptrush.spec.ts:406:3 › TC-G8-5 G8 นับ code point ภาษาไทย 10 ตัว ───────────────────────────
+    receiptrush.spec.ts:439:1 › TC-G8-6 G8 ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้ ──────────────────────────
+    receiptrush.spec.ts:484:3 › TC-G9-3 G9 ตัวหาร 2 → 50.0 ─────────────────────────────────────────
+    receiptrush.spec.ts:501:3 › TC-G10-1 G10 อัตรา 79.9 → แดง ──────────────────────────────────────
+    receiptrush.spec.ts:501:3 › TC-G10-2 G10 อัตรา 80.0 → ไม่แดง ───────────────────────────────────
+    receiptrush.spec.ts:501:3 › TC-G10-3 G10 อัตรา 80.1 → ไม่แดง ───────────────────────────────────
+    receiptrush.spec.ts:508:1 › TC-G10-4 ไม่นับ INVALID และเปลี่ยนตามการแก้ผล ──────────────────────
+    receiptrush.spec.ts:518:1 › TC-G11-1 G11 CSV ตรง report-row ────────────────────────────────────
+    receiptrush.spec.ts:544:1 › TC-RES-1 result-row มี data-* ครบ 9 ตัว ────────────────────────────
+    receiptrush.spec.ts:588:1 › TC-RES-3 สถานะที่มีปัญหามีสีต่างจาก OK ─────────────────────────────
+  2 skipped
+  61 passed (6.7m)
+exit=1
+
+$ PW_VIDEO=off PW_JSON=../evidence/bughunt/results-g5slow.json npx playwright test g5-slow.spec.ts
+
+Running 2 tests using 1 worker
+
+  ✓  1 g5-slow.spec.ts:27:3 › TC-G5-7 E2E: mock หน่วง 59 วินาที (1.2m)
+  ✓  2 g5-slow.spec.ts:27:3 › TC-G5-8 E2E: mock หน่วง 61 วินาที (3.3m)
+
+  2 passed (4.5m)
+exit=0
+web BUG_MODE after run: 1

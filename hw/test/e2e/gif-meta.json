@@ -1,0 +1,618 @@
+{
+ "TC-R1-1": {
+  "gif": "evidence/gif/TC-R1-1.gif",
+  "bytes": 901870,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R1-2": {
+  "gif": "evidence/gif/TC-R1-2.gif",
+  "bytes": 836322,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R1-3": {
+  "gif": "evidence/gif/TC-R1-3.gif",
+  "bytes": 895291,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-1": {
+  "gif": "evidence/gif/TC-R2-1.gif",
+  "bytes": 852892,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-2": {
+  "gif": "evidence/gif/TC-R2-2.gif",
+  "bytes": 839284,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-3": {
+  "gif": "evidence/gif/TC-R2-3.gif",
+  "bytes": 882207,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-4": {
+  "gif": "evidence/gif/TC-R2-4.gif",
+  "bytes": 794364,
+  "seconds": 5.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-5": {
+  "gif": "evidence/gif/TC-R2-5.gif",
+  "bytes": 918692,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R2-6": {
+  "gif": "evidence/gif/TC-R2-6.gif",
+  "bytes": 907812,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R3-1": {
+  "gif": "evidence/gif/TC-R3-1.gif",
+  "bytes": 761465,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R3-2": {
+  "gif": "evidence/gif/TC-R3-2.gif",
+  "bytes": 833521,
+  "seconds": 5.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R3-3": {
+  "gif": "evidence/gif/TC-R3-3.gif",
+  "bytes": 831420,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R4-1": {
+  "gif": "evidence/gif/TC-R4-1.gif",
+  "bytes": 838939,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R4-2": {
+  "gif": "evidence/gif/TC-R4-2.gif",
+  "bytes": 781835,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-R4-3": {
+  "gif": "evidence/gif/TC-R4-3.gif",
+  "bytes": 806760,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-PRI-1": {
+  "gif": "evidence/gif/TC-PRI-1.gif",
+  "bytes": 782412,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-PRI-2": {
+  "gif": "evidence/gif/TC-PRI-2.gif",
+  "bytes": 705614,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-MOCK-1": {
+  "gif": "evidence/gif/TC-MOCK-1.gif",
+  "bytes": 839865,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-MOCK-2": {
+  "gif": "evidence/gif/TC-MOCK-2.gif",
+  "bytes": 873617,
+  "seconds": 5.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-AUTH-1": {
+  "gif": "evidence/gif/TC-AUTH-1.gif",
+  "bytes": 545952,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-AUTH-2": {
+  "gif": "evidence/gif/TC-AUTH-2.gif",
+  "bytes": 264454,
+  "seconds": 3.1,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G12-1": {
+  "gif": "evidence/gif/TC-G12-1.gif",
+  "bytes": 484051,
+  "seconds": 3.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G12-2": {
+  "gif": "evidence/gif/TC-G12-2.gif",
+  "bytes": 448287,
+  "seconds": 3.1,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G12-3": {
+  "gif": "evidence/gif/TC-G12-3.gif",
+  "bytes": 472929,
+  "seconds": 3.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G12-4": {
+  "gif": "evidence/gif/TC-G12-4.gif",
+  "bytes": 288201,
+  "seconds": 5.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G12-5": {
+  "gif": "evidence/gif/TC-G12-5.gif",
+  "bytes": 259468,
+  "seconds": 5.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-1": {
+  "gif": "evidence/gif/TC-G1-1.gif",
+  "bytes": 552300,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G2-1": {
+  "gif": "evidence/gif/TC-G2-1.gif",
+  "bytes": 998373,
+  "seconds": 5.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-2": {
+  "gif": "evidence/gif/TC-G1-2.gif",
+  "bytes": 577546,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-3": {
+  "gif": "evidence/gif/TC-G1-3.gif",
+  "bytes": 697675,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-4": {
+  "gif": "evidence/gif/TC-G1-4.gif",
+  "bytes": 1294957,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-5": {
+  "gif": "evidence/gif/TC-G1-5.gif",
+  "bytes": 1614350,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G1-6": {
+  "gif": "evidence/gif/TC-G1-6.gif",
+  "bytes": 425314,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G2-2": {
+  "gif": "evidence/gif/TC-G2-2.gif",
+  "bytes": 628098,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G2-3": {
+  "gif": "evidence/gif/TC-G2-3.gif",
+  "bytes": 386569,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G2-4": {
+  "gif": "evidence/gif/TC-G2-4.gif",
+  "bytes": 377005,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G2-5": {
+  "gif": "evidence/gif/TC-G2-5.gif",
+  "bytes": 387755,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G3-1": {
+  "gif": "evidence/gif/TC-G3-1.gif",
+  "bytes": 766605,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G3-2": {
+  "gif": "evidence/gif/TC-G3-2.gif",
+  "bytes": 773681,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G3-3": {
+  "gif": "evidence/gif/TC-G3-3.gif",
+  "bytes": 403395,
+  "seconds": 3.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-Q-1": {
+  "gif": "evidence/gif/TC-Q-1.gif",
+  "bytes": 878475,
+  "seconds": 3.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G4-1": {
+  "gif": "evidence/gif/TC-G4-1.gif",
+  "bytes": 1279444,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G4-2": {
+  "gif": "evidence/gif/TC-G4-2.gif",
+  "bytes": 978736,
+  "seconds": 3.7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-1": {
+  "gif": "evidence/gif/TC-G5-1.gif",
+  "bytes": 1373737,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-2": {
+  "gif": "evidence/gif/TC-G5-2.gif",
+  "bytes": 911648,
+  "seconds": 5.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-3": {
+  "gif": "evidence/gif/TC-G5-3.gif",
+  "bytes": 602589,
+  "seconds": 14.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-4": {
+  "gif": "evidence/gif/TC-G5-4.gif",
+  "bytes": 363333,
+  "seconds": 7.1,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-5": {
+  "gif": "evidence/gif/TC-G5-5.gif",
+  "bytes": 373313,
+  "seconds": 7.1,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G5-6": {
+  "gif": "evidence/gif/TC-G5-6.gif",
+  "bytes": 359773,
+  "seconds": 7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-1": {
+  "gif": "evidence/gif/TC-G6-1.gif",
+  "bytes": 1344895,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-2": {
+  "gif": "evidence/gif/TC-G6-2.gif",
+  "bytes": 1438934,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-3": {
+  "gif": "evidence/gif/TC-G6-3.gif",
+  "bytes": 1489326,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-4": {
+  "gif": "evidence/gif/TC-G6-4.gif",
+  "bytes": 1503257,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-5": {
+  "gif": "evidence/gif/TC-G6-5.gif",
+  "bytes": 1314860,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-6": {
+  "gif": "evidence/gif/TC-G6-6.gif",
+  "bytes": 1314589,
+  "seconds": 4.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G6-7": {
+  "gif": "evidence/gif/TC-G6-7.gif",
+  "bytes": 832645,
+  "seconds": 4.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-1": {
+  "gif": "evidence/gif/TC-G8-1.gif",
+  "bytes": 557983,
+  "seconds": 3.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-2": {
+  "gif": "evidence/gif/TC-G8-2.gif",
+  "bytes": 489912,
+  "seconds": 6.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-3": {
+  "gif": "evidence/gif/TC-G8-3.gif",
+  "bytes": 469472,
+  "seconds": 3.5,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-4": {
+  "gif": "evidence/gif/TC-G8-4.gif",
+  "bytes": 556223,
+  "seconds": 3.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-5": {
+  "gif": "evidence/gif/TC-G8-5.gif",
+  "bytes": 513214,
+  "seconds": 3.5,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G8-6": {
+  "gif": "evidence/gif/TC-G8-6.gif",
+  "bytes": 665941,
+  "seconds": 5.5,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-RPT-1": {
+  "gif": "evidence/gif/TC-RPT-1.gif",
+  "bytes": 607341,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G9-1": {
+  "gif": "evidence/gif/TC-G9-1.gif",
+  "bytes": 551074,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G9-2": {
+  "gif": "evidence/gif/TC-G9-2.gif",
+  "bytes": 597856,
+  "seconds": 3.7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G9-3": {
+  "gif": "evidence/gif/TC-G9-3.gif",
+  "bytes": 587801,
+  "seconds": 3.7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G9-4": {
+  "gif": "evidence/gif/TC-G9-4.gif",
+  "bytes": 364177,
+  "seconds": 7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G10-1": {
+  "gif": "evidence/gif/TC-G10-1.gif",
+  "bytes": 719608,
+  "seconds": 3.9,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G10-2": {
+  "gif": "evidence/gif/TC-G10-2.gif",
+  "bytes": 635151,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G10-3": {
+  "gif": "evidence/gif/TC-G10-3.gif",
+  "bytes": 780513,
+  "seconds": 3.9,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G10-4": {
+  "gif": "evidence/gif/TC-G10-4.gif",
+  "bytes": 887250,
+  "seconds": 3.9,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-G11-1": {
+  "gif": "evidence/gif/TC-G11-1.gif",
+  "bytes": 667018,
+  "seconds": 5.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-RES-1": {
+  "gif": "evidence/gif/TC-RES-1.gif",
+  "bytes": 1248388,
+  "seconds": 5.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-RES-2": {
+  "gif": "evidence/gif/TC-RES-2.gif",
+  "bytes": 2185831,
+  "seconds": 5.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-RES-3": {
+  "gif": "evidence/gif/TC-RES-3.gif",
+  "bytes": 964951,
+  "seconds": 4.7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-TEL-1": {
+  "gif": "evidence/gif/TC-TEL-1.gif",
+  "bytes": 504757,
+  "seconds": 3.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-LB-1": {
+  "gif": "evidence/gif/TC-LB-1.gif",
+  "bytes": 1973191,
+  "seconds": 8.4,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-PERF-1": {
+  "gif": "evidence/gif/TC-PERF-1.gif",
+  "bytes": 2967721,
+  "seconds": 6.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-BS-1": {
+  "gif": "evidence/gif/TC-BS-1.gif",
+  "bytes": 570722,
+  "seconds": 3.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-ENV-1": {
+  "gif": "evidence/gif/TC-ENV-1.gif",
+  "bytes": 396644,
+  "seconds": 4.8,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-ENV-2": {
+  "gif": "evidence/gif/TC-ENV-2.gif",
+  "bytes": 269434,
+  "seconds": 4.6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-SEC-1": {
+  "gif": "evidence/gif/TC-SEC-1.gif",
+  "bytes": 488451,
+  "seconds": 6,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-AMT-1": {
+  "gif": "evidence/gif/TC-AMT-1.gif",
+  "bytes": 376336,
+  "seconds": 7.3,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-PARSE-4": {
+  "gif": "evidence/gif/TC-PARSE-4.gif",
+  "bytes": 380729,
+  "seconds": 7.2,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-CONF-1": {
+  "gif": "evidence/gif/TC-CONF-1.gif",
+  "bytes": 383503,
+  "seconds": 7.1,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-FO-1": {
+  "gif": "evidence/gif/TC-FO-1.gif",
+  "bytes": 2800398,
+  "seconds": 19.5,
+  "speed": 1.2,
+  "colors": 128
+ },
+ "TC-G5-7": {
+  "gif": "evidence/gif/TC-G5-7.gif",
+  "bytes": 3009842,
+  "seconds": 19.5,
+  "speed": 3.48,
+  "colors": 64
+ },
+ "TC-G5-8": {
+  "gif": "evidence/gif/TC-G5-8.gif",
+  "bytes": 2535993,
+  "seconds": 19.5,
+  "speed": 9.83,
+  "colors": 32
+ }
+}
