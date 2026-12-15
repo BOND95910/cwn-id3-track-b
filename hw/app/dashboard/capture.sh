@@ -116,7 +116,7 @@ run)
       n=$((n+1)); copy_up "$out" "~/evidence/evidence/live/timelapse/frames/"
       echo "$(date -u +%H:%M:%S) frame $out $(stat -c %s "$out") B"
     else echo "dashboard capture failed" >&2; fi
-    s=$(( IV - ($(date +%s) - t0) )); [ $s -gt 0 ] && sleep $s
+    s=$(( IV - ($(date +%s) - t0) )); [ $s -le 0 ] || sleep $s
   done ;;
 video)
   P="${2:-train}"; D="${3:-frames}"
