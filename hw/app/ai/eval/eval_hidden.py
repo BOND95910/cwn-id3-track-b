@@ -15,9 +15,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import sys
 import tempfile
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -53,19 +55,31 @@ def run(argv: list[str] | None = None) -> dict[str, Path]:
     args = ev.parse_args(rest)  # --url --concurrency --timeout --image-size --models --tag --results-dir ...
     if urlparse(args.url).hostname not in ("127.0.0.1", "localhost"):
         raise SystemExit(f"refusing to send hidden-set images to {args.url}: only NGINX on this machine")
-    rows = hidden_rows(Path(a.hidden_dir).expanduser())
+    hidden = Path(a.hidden_dir).expanduser()
+    rows = hidden_rows(hidden)
     size = ev.resolve_image_size(args)
     out_dir = Path(a.out_dir or Path(args.results_dir).parent / "quality").expanduser()
     out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(hidden / "manifest.csv", out_dir / "manifest.csv")  # committed copy + dashboard panel 4 total
+    key = os.environ.get("AI_API_KEY") or os.environ.get("VLLM_API_KEY")
     written = {}
     for label in args.models.split(","):
-        preds = ev.run_openai(args, rows, [label], size)
-        for r in preds:
-            r.pop("truth", None)  # README schema: truth only in val_predictions.jsonl
+        served = args.baseline_model if label == "baseline" else args.trained_model
         written[label] = out_dir / OUT_NAME[label]
-        rc.write_jsonl(written[label], preds)
-        errs = sum(r["error"] is not None for r in preds)
-        print(f"{label}: {len(preds)} lines, {errs} errors -> {written[label]}", flush=True)
+        lock, errs = threading.Lock(), [0]
+        # one line per finished request, flushed at once so dashboard panel 4 shows progress during `eval`
+        with open(written[label], "w", encoding="utf-8") as f:
+            def one(row: dict) -> None:
+                r = ev.call_openai(args, label, served, row, size, key)
+                r.pop("truth", None)  # README schema: truth only in val_predictions.jsonl
+                with lock:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                    f.flush()
+                    errs[0] += r["error"] is not None
+
+            with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
+                list(pool.map(one, rows))  # submitted in ORDER
+        print(f"{label}: {len(rows)} lines, {errs[0]} errors -> {written[label]}", flush=True)
     return written
 
 
@@ -117,9 +131,11 @@ def dry_run() -> None:
     written = run(["--hidden-dir", str(hidden), "--out-dir", str(tmp / "quality"), "--url", url, "--image-size", "320"])
     srv.shutdown()
     order = lg.make_order([line.split(",")[0] for line in manifest[1:]])
+    assert [r["id"] for r in hidden_rows(hidden)] == order, "requests are not sent in ORDER"
+    assert (tmp / "quality" / "manifest.csv").read_bytes() == (hidden / "manifest.csv").read_bytes()
     for label, path in written.items():
         lines = ev.rc_load(path)
-        assert [x["id"] for x in lines] == order, f"{label}: not every id once in ORDER"
+        assert sorted(x["id"] for x in lines) == sorted(order), f"{label}: not every id exactly once"
         assert all("truth" not in x and x["model"] == label for x in lines), label
         bad = [x for x in lines if x["error"]]
         assert [x["id"] for x in bad] == [fail_id] and bad[0]["answer"] is None and bad[0]["status"] == 500, bad
@@ -130,7 +146,7 @@ def dry_run() -> None:
         raise AssertionError("non-loopback target was accepted")
     except SystemExit as e:
         assert "refusing" in str(e), e
-    print(f"DRY-RUN PASSED: 2 x {len(order)} lines in ORDER, 1 failure kept with answer null, no retries, "
+    print(f"DRY-RUN PASSED: 2 x {len(order)} lines (sent in ORDER), manifest copied, 1 failure kept with answer null, no retries, "
           f"non-loopback refused -> {tmp / 'quality'}")
 
 
