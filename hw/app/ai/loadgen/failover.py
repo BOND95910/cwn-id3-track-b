@@ -44,12 +44,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import loadgen as lg  # noqa: E402
+import loadgen as lg
 
 DURATION_S = 90
 STOP_AT_S = 30
 GPU1 = "127.0.0.1:8002"
 SERVE_SH = HERE.parent / "serve" / "serve.sh"
+
 
 
 def buckets(stop_at: float, duration: float) -> list[tuple[str, float, float]]:
@@ -78,7 +79,7 @@ def failover_stats(rows: list[dict], t0_ms: int, stop_ms: int | None, stop_at: f
 
 
 def run_cmd(cmd: str) -> tuple[int, str]:
-    p = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    p = subprocess.run(cmd, shell=True, capture_output=True, text=True, check=False)
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
@@ -137,10 +138,12 @@ def cmd_run(a: argparse.Namespace) -> int:
 
     def stopper(t0: float) -> None:
         time.sleep(max(0.0, t0 + a.stop_at - lg.now()))
-        t = lg.now()
+        stop.update(ms=int(lg.now() * 1000), rc=-1, out=["stop command did not finish"])  # kept if it raises
         rc, txt = run_cmd(stop_cmd)
         m = re.search(r"stop_utc=(\S+)", txt)  # serve.sh takes its time right before the kill
-        stop.update(ms=lg.parse_iso_ms(m.group(1)) if m else int(t * 1000), rc=rc, out=txt.splitlines()[-1:] or [""])
+        if m:
+            stop["ms"] = lg.parse_iso_ms(m.group(1))
+        stop.update(rc=rc, out=txt.splitlines()[-1:] or [""])
 
     threads: list[threading.Thread] = []
 
@@ -160,14 +163,16 @@ def cmd_run(a: argparse.Namespace) -> int:
         th.join()
     time.sleep(max(0.0, t0 + a.duration - lg.now()))  # never bring the group back before second 90
     restart_s = lg.now()
-    rc, txt = run_cmd(restart_cmd) if restart_cmd else (None, "")
+    rc, _ = run_cmd(restart_cmd) if restart_cmd else (None, "")
     timeline = {"tag": lg.TAG, "t0_utc": lg.iso_ms(t0), "stop_utc": lg.iso_ms(stop["ms"] / 1000),
                 "restart_utc": lg.iso_ms(restart_s) if restart_cmd else None, "stopped_upstreams": [GPU1],
                 "n_users": n, "run": run, "duration_s": a.duration, "stop_at_planned_s": a.stop_at,
                 "stop_at_s": round((stop["ms"] - t0 * 1000) / 1000, 3), "stop_cmd_rc": stop["rc"],
                 "restart_cmd_rc": rc}
     write_json(tl_path, timeline)
-    st = failover_stats(rows, int(t0 * 1000), stop["ms"], a.stop_at, a.duration)
+    # same inputs as update_summary (the timeline strings), so the printed result equals summary.json
+    st = failover_stats(rows, lg.parse_iso_ms(timeline["t0_utc"]), lg.parse_iso_ms(timeline["stop_utc"]),
+                        a.stop_at, a.duration)
     print(f"stop at second {timeline['stop_at_s']} (rc {stop['rc']}: {stop['out'][0]}) · restart rc {rc}", flush=True)
     print("  " + "  ".join(f"[{nm}) err {st['errors_' + nm]}/{st['requests_' + nm]} broken {st['stream_broken_' + nm]}"
                            for nm, _, _ in buckets(a.stop_at, a.duration)) + f"  -> {'PASS' if st['pass'] else 'FAIL'}",
@@ -188,8 +193,8 @@ def cmd_summary(a: argparse.Namespace) -> int:
 
 def cmd_self_test(_: argparse.Namespace) -> int:
     t0 = 1_700_000_000_000
-    iso = lambda ms: lg.iso_ms(ms / 1000)  # noqa: E731
-    row = lambda s, e, err=None, broken=False: {"t_start": iso(t0 + s), "t_end": iso(t0 + e), "status": 200,  # noqa: E731
+    iso = lambda ms: lg.iso_ms(ms / 1000)
+    row = lambda s, e, err=None, broken=False: {"t_start": iso(t0 + s), "t_end": iso(t0 + e), "status": 200,
                                                  "error": err, "stream_broken": broken, "completion_tokens": 20,
                                                  "t_first": iso(t0 + s + 100)}
     rows = [row(0, 1_000), row(29_999, 30_500, "stream ended", True),  # in flight at the stop -> [30,40)
