@@ -11,7 +11,7 @@
       "difficulty": 2,
       "timeout": 900,
       "output": "docker-compose.yml",
-      "done": "docker-compose.yml มี service web (127.0.0.1:3430) · db (PostgreSQL 16) · nginx · mock-ai-0 · mock-ai-1 และมี .env.example (AI_MODE=mock · ENABLE_TEST_API=1 · TEST_KEY=hw-test-key · BUG_MODE=0 · MOCK_DELAY_MS=200 · STUDENT_TAG=hw-3b-x8wala) · web/package.json · web/Dockerfile · web/tsconfig.json · web/next.config.mjs · logs/.gitkeep",
+      "done": "docker-compose.yml มี service web (127.0.0.1:3430) · db (PostgreSQL 16) · nginx · mock-ai-0 · mock-ai-1 และมี .env.example ครบตาม DESIGN.md หัวข้อ 4 ส่วนที่ 1 (AI_MODE=mock · AI_BASE_URL=http://nginx:8080 · AI_API_KEY=hw-mock-key · AI_MODEL=receiptrush-vlm · ENABLE_TEST_API=1 · TEST_KEY=hw-test-key · BUG_MODE=0 · MOCK_DELAY_MS=200 · STUDENT_TAG=hw-3b-x8wala) · web/package.json · web/Dockerfile · web/tsconfig.json · web/next.config.mjs · logs/.gitkeep",
       "detail": "อ่าน DESIGN.md หัวข้อ 1.1 และ 4 (ส่วนที่ 1) แล้วสร้างโฟลเดอร์ web/ nginx/ mock-ai/ dashboard/ logs/ ai/train ai/serve ai/eval ai/loadgen · ต้องเปิดระบบได้ด้วย cp .env.example .env && docker compose up -d --build && curl http://127.0.0.1:3430/api/health · NGINX mount access log ออกมาที่ logs/nginx_access.log · Next.js 15 + TypeScript + Tailwind · ต้นแบบ /workspace/cwn-b/ref/receipt_desk/app/docker-compose.yml"
     },
     {
@@ -24,7 +24,7 @@
       "timeout": 900,
       "output": "ai/train/DECISION.md",
       "done": "ระบุค่าเดียวของ image_size (ด้านยาว) · max_pixels · LoRA r/alpha/dropout/target modules · learning rate · epochs · per-device batch × grad accum บน 2 GPU · วิธีเลือก checkpoint ด้วย validation พร้อมเหตุผล 3 ข้อที่อ้างเวลาเทรน ≤ 60 นาที · TTFT p95 ≤ 2000 ms · และ total_exact_pct ≥ 85.0 และ ≥ Baseline + 5",
-      "detail": "อ่าน /workspace/cwn-b/spec/08_receiptrush.md หัวข้อ 2-3, 6-8 · ข้อมูล: CORD-v2 train 800 ใบ · validation 100 ใบ · ใบเสร็จร้านอาหารอินโดนีเซีย ภาพขนาดปนกันตั้งแต่ราว 228x336 ถึง 3024x4032 · GPU RTX 3090/4090 24 GB × 2 · ผลจากบทเรียน LAB 2 บน CORD: base Qwen3-VL-2B total_exact 88.4 → LoRA ราว 98 · ต้องใช้ image_size เดียวกันตอนเทรน วัดผล และยิงโหลด · max_tokens 512 · temperature 0"
+      "detail": "อ่าน /workspace/cwn-b/spec/08_receiptrush.md หัวข้อ 2-3, 6-8 · ข้อมูล: CORD-v2 train 800 ใบ · validation 100 ใบ · ใบเสร็จร้านอาหารอินโดนีเซีย ภาพขนาดปนกันตั้งแต่ราว 228x336 ถึง 3024x4032 · GPU RTX 3090/4090 24 GB × 2 · ผลจากบทเรียน LAB 2 (Qwen3-VL-2B + LoRA บน CORD · 2 epoch · GPU 1 ใบ RTX 4090): ยอดรวมตรง 88.4% → 100% · เทรน 9.2 นาที · VRAM สูงสุด 8.6 GB · adapter 34.9 MB · ต้องใช้ image_size เดียวกันตอนเทรน วัดผล และยิงโหลด · max_tokens 512 · temperature 0"
     },
     {
       "id": "B03",
@@ -36,7 +36,7 @@
       "timeout": 1200,
       "output": "web/db/schema.sql",
       "done": "web/db/schema.sql · web/db/migrate.ts · web/db/seed.ts · web/lib/db.ts ครบทุกตารางตาม ER ใน DESIGN.md หัวข้อ 1.2 และ seed หน่วยงาน U1/U2 กับบัญชีทดสอบตาม DESIGN.md หัวข้อ 4 ส่วนที่ 2 แบบรันซ้ำได้",
-      "detail": "อ่าน DESIGN.md หัวข้อ 1.2 (ER) · 1.4 (State) · 3 · ตาราง items ต้องมี status · original_status (เขียนครั้งเดียว) · seq · attempts · urgent · วันที่ส่งตาม Asia/Bangkok · x_request_id · x_upstream · raw · answer (total · n_items · sum_items · conf_pct) · overrides เพิ่มอย่างเดียว · dispatcher_state · upstream_stats · ต้นแบบ /workspace/cwn-b/ref/sitesafe_web/db/"
+      "detail": "อ่าน DESIGN.md หัวข้อ 1.2 (ER) · 1.4 (State) · 3 · ตาราง items ต้องมี status · original_status (เขียนครั้งเดียว) · seq · attempts · urgent · วันที่ส่งตาม Asia/Bangkok · x_request_id · x_upstream · raw · answer (total · n_items · sum_items · conf_pct) · ตารางตาม ER: users · sessions · batches · items · item_overrides (เพิ่มอย่างเดียว) · upstream_stats · system_state (dispatcher_paused · urgent_streak · last_dispatch_seq) · ต้นแบบ /workspace/cwn-b/ref/sitesafe_web/db/"
     },
     {
       "id": "B04",
@@ -61,7 +61,7 @@
       "difficulty": 2,
       "timeout": 1200,
       "output": "mock-ai/server.js",
-      "done": "mock-ai/server.js + mock-ai/Dockerfile ตอบ POST /v1/chat/completions (ไม่ stream และ stream:true แบบ SSE พร้อม usage) และ GET /v1/models ตาม DESIGN.md หัวข้อ 2.2-2.3 และ 4 ส่วนที่ 3 สร้าง items/total จากชื่อไฟล์ใน X-Item-Filename แบบ i<I>_s<S>_t<T> พร้อม logprobs ที่ทำให้ conf_pct คำนวณย้อนได้ · รองรับ poison · fail2 (X-Item-Attempt) · MOCK_DELAY_MS · Bearer และ nginx/nginx.conf ใช้ least_conn + max_fails=1 fail_timeout=30s + proxy_next_upstream error timeout non_idempotent + proxy_buffering off + client_max_body_size 32m + log_format hw ลงท้าย hw-3b-x8wala",
+      "done": "mock-ai/server.js + mock-ai/Dockerfile ตอบ POST /v1/chat/completions (ไม่ stream และ stream:true แบบ SSE พร้อม usage) และ GET /v1/models ตาม DESIGN.md หัวข้อ 2.2-2.3 และ 4 ส่วนที่ 3 สร้าง items/total จากชื่อไฟล์ใน X-Item-Filename แบบ i<I>_s<S>_t<T> พร้อม logprobs 3 token ตาม DESIGN.md หัวข้อ 4 ส่วนที่ 3 (conf_pct = 90 ทุกรายการ) · รองรับ poison · fail2 (X-Item-Attempt) · MOCK_DELAY_MS · mock ไม่ตรวจ Bearer และ nginx/nginx.conf ตรวจ Authorization: Bearer hw-mock-key (ไม่มีหรือผิด → 401 ไม่ส่งต่อ) ใช้ least_conn + max_fails=1 fail_timeout=30s + proxy_next_upstream error timeout non_idempotent + proxy_buffering off + client_max_body_size 32m + log_format hw ลงท้าย hw-3b-x8wala",
       "detail": "upstream mock-ai-0:8001 และ mock-ai-1:8002 · add_header X-Request-Id และ X-Upstream always · access_log ไปที่ /var/log/nginx/nginx_access.log (mount ออกเป็น logs/) · ใช้ Node.js http ไม่ต้องมี dependency · ต้นแบบ /workspace/cwn-b/ref/lab7_llm_serving_lb/fake_llm.py (การ stream) และ /workspace/cwn-b/ref/receipt_desk/app/ai/nginx/nginx.conf"
     },
     {
@@ -74,7 +74,7 @@
       "timeout": 1800,
       "output": "web/dispatcher/index.ts",
       "done": "web/dispatcher/index.ts หยิบงานด้วย FOR UPDATE SKIP LOCKED ตาม G4 (ด่วน 4 : ปกติ 1) กำหนด seq ครั้งแรกเท่านั้น ส่งคำขอตาม DESIGN.md หัวข้อ 2.2 (ภาพย่อด้านยาวเป็น IMAGE_SIZE · header X-Item-Id/X-Item-Filename/X-Item-Attempt) ลองซ้ำตาม G5 ไม่เกิน 3 ครั้ง แปลงคำตอบด้วย lib/answer.ts ตัดสินด้วย lib/rules.ts บันทึก X-Request-Id/X-Upstream ตามที่ NGINX ส่ง และอัปเดต upstream_stats ให้ /telemetry",
-      "detail": "อ่าน DESIGN.md หัวข้อ 1.3, 1.4, 2, 3 และ REQUIREMENTS.md G3-G6 · รันเป็น loop ใน process ของ web (ไม่เพิ่ม service) หยุด/เริ่มได้ผ่าน dispatcher_state · X-Upstream อาจมีหลายที่อยู่คั่นด้วยจุลภาค ให้บันทึกตามที่ได้รับ · AI_MODE=gpu ส่งไปที่ AI_BASE_URL (NGINX :8080 ของเครื่องเช่า) พร้อม Bearer จาก env · system prompt อ่านจาก PROMPT_FILE (ชุดเดียวกับ results/train/prompt.md) · ต้นแบบ /workspace/cwn-b/ref/sitesafe_web/dispatcher/index.ts"
+      "detail": "อ่าน DESIGN.md หัวข้อ 1.3, 1.4, 2, 3 และ REQUIREMENTS.md G3-G6 · รันเป็น loop ใน process ของ web (ไม่เพิ่ม service) หยุด/เริ่มได้ผ่าน system_state.dispatcher_paused · X-Upstream อาจมีหลายที่อยู่คั่นด้วยจุลภาค ให้บันทึกตามที่ได้รับ · AI_MODE=gpu ส่งไปที่ AI_BASE_URL (NGINX :8080 ของเครื่องเช่า) พร้อม Bearer จาก env · system prompt อ่านจาก PROMPT_FILE (ชุดเดียวกับ results/train/prompt.md) · ต้นแบบ /workspace/cwn-b/ref/sitesafe_web/dispatcher/index.ts"
     },
     {
       "id": "B07",
@@ -84,8 +84,8 @@
       "skill": "yolo",
       "difficulty": 3,
       "timeout": 1800,
-      "output": "web/app/api/submit/route.ts",
-      "done": "ครบทุก route ตาม DESIGN.md หัวข้อ 3-4: /api/health ตอบ 200 · auth login/logout/me · submit (G1-G3 · G2 ตรวจ JPEG/PNG และ ≤ 5,242,880 ไบต์ · G6 HTTP 429 + Retry-After) · results · override (G8) · report + CSV (G9-G11) · telemetry · test API ที่ต้องมี X-Test-Key และเปิดเฉพาะ ENABLE_TEST_API=1 · RBAC ตาม G12 ทุก route",
+      "output": "web/app/api/batches/route.ts",
+      "done": "ครบทุก route ตาม DESIGN.md หัวข้อ 3-4: /api/health ตอบ 200 · auth login/logout/me · POST /api/batches (G1-G3 · G2 ตรวจ JPEG/PNG และ ≤ 5,242,880 ไบต์ · G6 HTTP 429 + Retry-After) · results · override (G8) · report + CSV (G9-G11) · telemetry · test API ที่ต้องมี X-Test-Key และเปิดเฉพาะ ENABLE_TEST_API=1 · RBAC ตาม G12 ทุก route",
       "detail": "อ่าน REQUIREMENTS.md (FR และ BR) · DESIGN.md หัวข้อ 3-4 · ใช้ pg advisory lock กัน race ของ G6 · วันที่ตาม Asia/Bangkok · ต้นแบบ /workspace/cwn-b/ref/sitesafe_web/app/api/ และ /workspace/cwn-b/ref/receipt_desk/app/web/app/api/"
     },
     {
