@@ -1,12 +1,13 @@
 /**
  * GET /api/items/[id]/image — receipt image through an access check only (FR-08 · NFR-09).
- * staff: own unit · reviewer: all · admin -> 403 · other unit -> 404 (no existence leak).
+ * staff: own unit · reviewer: all · admin -> 403 · other unit -> 403 (FR-02: no permission = 403 or /login;
+ * ids are random UUIDs, so a 403 does not help anyone find items).
  */
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { requireUser, unitScope } from '../../../../../lib/auth';
 import { query } from '../../../../../lib/db';
-import { handle, isUuid, notFound } from '../../../../../lib/http';
+import { forbidden, handle, isUuid, notFound } from '../../../../../lib/http';
 import { uploadDir } from '../../../../../lib/uploads';
 
 export const runtime = 'nodejs';
@@ -22,7 +23,8 @@ export const GET = handle<{ params: Promise<{ id: string }> }>(async (req, ctx) 
     [id],
   );
   const item = rows[0];
-  if (!item || (scope !== null && item.unit !== scope)) throw notFound();
+  if (!item) throw notFound();
+  if (scope !== null && item.unit !== scope) throw forbidden();
   const file = path.resolve(item.file_path);
   if (!file.startsWith(uploadDir() + path.sep)) throw notFound();
   const bytes = await readFile(file).catch(() => null);
