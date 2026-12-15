@@ -1,7 +1,7 @@
 # System Design Document · ข้อ 8 · ReceiptRush
 
 > **โปรเจกต์:** ReceiptRush — อ่านรายการและยอดรวมจากภาพใบเสร็จ (แทร็ก B: `Qwen/Qwen3-VL-2B-Instruct` + LoRA + vLLM + NGINX)
-> **ค่าประจำข้อ:** ป้ายเครื่อง `<STUDENT_TAG>` (`hw-<เลขผู้สอบ>b-<nonce6>`) · `SEED` จาก nonce (เติมในวัน T0)
+> **ค่าประจำข้อ:** ป้ายเครื่อง `hw-3b-x8wala` (`hw-<เลขผู้สอบ>b-<nonce6>`) · nonce `x8waladvy29q` · `SEED` = `1507384246`
 > **อ้างอิง:** [โจทย์กลาง](../../README.md) · ไฟล์โจทย์ข้อ 8 · [REQUIREMENTS.md](REQUIREMENTS.md)
 
 กำหนดให้ T = `total` · I = `n_items` · S = `sum_items` ของ `answer`
@@ -269,7 +269,7 @@ Headers ที่ NGINX แนบทุกคำตอบ (`always`): `X-Request
 ### 2.5 NGINX (เหมือนกันทั้ง 2 โหมด ต่างที่ upstream และที่เก็บล็อก)
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|<STUDENT_TAG>';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-3b-x8wala';
 access_log /root/hw/results/serving/nginx_access.log hw;   # โหมดจำลอง: /var/log/nginx/nginx_access.log -> hw/app/logs/
 error_log  /root/hw/results/serving/nginx_error.log warn;
 add_header X-Request-Id $request_id always;
@@ -363,7 +363,7 @@ docker compose up -d --build
 ```
 
 - หลังคำสั่งที่ 3 จบ `GET http://127.0.0.1:3430/api/health` ตอบ `200` พร้อม `{"status":"ok"}` ภายใน **600 วินาที** โดยไม่ต้องแก้ไฟล์ใด
-- `hw/app/.env.example` (โหมดจำลอง): `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `AI_MODEL=receiptrush-vlm` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=<STUDENT_TAG>`
+- `hw/app/.env.example` (โหมดจำลอง): `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `AI_MODEL=receiptrush-vlm` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-3b-x8wala`
 - service ใน `docker-compose.yml`: **`web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`** (Dispatcher อยู่ใน process ของ `web`)
 - NGINX โหมดจำลองใช้ `least_conn` + Failover และรูปแบบล็อก `hw` เดียวกับโหมด GPU เขียนที่ `hw/app/logs/nginx_access.log` (mount ออกนอก container)
 - ชุดขนาด 30 ใบได้สถานะสุดท้ายครบภายใน **60 วินาที**
