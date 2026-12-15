@@ -27,7 +27,7 @@
 | **FR-13** | `build-stamp` | ทุกหน้ามี `build-stamp` ท้ายหน้า: `STUDENT_TAG` · `AI_MODE` · รหัส commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ · instance id ของ Vast.ai เมื่อ `AI_MODE=gpu` |
 | **FR-14** | โหมดจำลอง · Test API · health | `docker-compose.yml` มี service `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1` · mock ตอบตามชื่อไฟล์ `i<I>_s<S>_t<T>` (โจทย์หัวข้อ 4) รวม `poison` · `fail2` · ชื่ออื่นใช้ค่าตั้งต้น `i2_s21000_t21000` · `GET /api/health` · `POST /api/test/reset` · `POST /api/test/dispatcher` (เมื่อ `ENABLE_TEST_API=1` และมี `X-Test-Key`) |
 | **FR-15** | `BUG_MODE=1` | ตัวแปร `BUG_MODE=1` ทำให้กติกา 3 ข้อในกลุ่ม R1–R4 และ G3–G6 ผิดเฉพาะที่ค่าขอบ ตาม `BUGS-SECRET.md` · `BUG_MODE=0` ถูกทุกข้อ |
-| **FR-16** | ไปป์ไลน์ AI (`hw/app/ai/`) | เตรียมข้อมูล CORD-v2 split `train` 800 ใบ และ `validation` 100 ใบ (ไม่เปิด split `test`) · เทรน LoRA ≤ 60 นาทีพร้อม `train-log.csv` ทุก step · เปิด vLLM + NGINX แบบ `c1` · `c2` · `c3` · วัดชุดวัดผลลับ 150 ใบทั้ง Baseline และโมเดลที่เทรน · `loadgen` · Failover · Live Training Dashboard (`app/dashboard/`) |
+| **FR-16** | ไปป์ไลน์ AI (`hw/app/ai/`) | เตรียมข้อมูล CORD-v2 split `train` 800 ใบ และ `validation` 100 ใบ (ไม่เปิด split `test`) · เทรน LoRA ≤ 60 นาทีพร้อม `train-log.csv` ทุก step · เปิด vLLM + NGINX แบบ `c1` · `c2` · `c3` · วัดชุดวัดผลลับ 100 ใบทั้ง Baseline และโมเดลที่เทรน · `loadgen` · Failover · Live Training Dashboard (`app/dashboard/`) |
 
 ---
 
@@ -72,11 +72,11 @@
 
 | รหัส | หมวด | ข้อกำหนดและเกณฑ์ตัวเลข | อ้างอิง |
 |---|---|---|---|
-| **NFR-01** | Serving · TTFT | `ttft_ms` = `t_first` − `t_start` · ขั้นที่ผ่าน SLO ต้องมี **p95 ≤ 2,000 ms** (nearest-rank บนคำขอที่นับและสำเร็จ) | โจทย์หัวข้อ 8 · บรรทัดที่ 138, 140 |
+| **NFR-01** | Serving · TTFT | `ttft_ms` = `t_first` − `t_start` (`t_first` = chunk แรกที่มีข้อความคำตอบ ไม่นับ chunk เปิดที่ `content` ว่าง) · ขั้นที่ผ่าน SLO ต้องมี **p95 ≤ 2,000 ms** (nearest-rank บนคำขอที่นับและสำเร็จ) | โจทย์หัวข้อ 8 · บรรทัดที่ 138, 140 |
 | **NFR-02** | Serving · ความเร็ว | `speed_tps` = (`completion_tokens` − 1) ÷ max(`t_end` − `t_first`, 0.001) วินาที · **p5 ≥ 15.0 token/s** | โจทย์หัวข้อ 8 · บรรทัดที่ 140 |
 | **NFR-03** | Serving · error rate | **< 1%** ต่อขั้น (HTTP ≠ 200 · timeout 60 วินาทีนับถึง chunk สุดท้าย · สตรีมขาดก่อน `[DONE]` · `completion_tokens` < 2) · ต้องผ่าน NFR-01 ถึง NFR-03 พร้อมกัน · `max_tokens` = **512** | โจทย์หัวข้อ 8 · บรรทัดที่ 142 |
 | **NFR-04** | Failover | ระบบแบบที่ 3 (vLLM `127.0.0.1:8001` GPU 0 · `127.0.0.1:8002` GPU 1 หลัง NGINX `least_conn` พอร์ต 8080) หยุดกลุ่ม GPU 1 ที่วินาทีที่ 30 ของการทดสอบ 90 วินาที → error ในช่วง [40, 90) = **0** · โหมดจำลอง: `docker compose stop mock-ai-1` รอ 10 วินาที ส่ง 20 ใบ → ไม่ใช่ `ERROR` ครบ **20** | บรรทัดที่ 164 · โจทย์กลาง V16 |
-| **NFR-05** | คุณภาพโมเดล | ชุดวัดผลลับ 150 ใบผ่าน NGINX: `total_exact_pct` ของโมเดลที่เทรน **≥ 85.0** และมากกว่า Baseline (โมเดลตั้งต้นไม่ใส่ adapter) **≥ 5.0** จุด · ใช้ prompt · ขนาดภาพ · `temperature = 0` · `max_tokens = 512` ชุดเดียวกันทั้ง 2 รอบ · รายงาน `json_valid_pct` · `total_exact_pct` · `items_exact_pct` ทศนิยม 1 ตำแหน่ง | โจทย์หัวข้อ 6–7 · บรรทัดที่ 154, 156 |
+| **NFR-05** | คุณภาพโมเดล | ชุดวัดผลลับ 100 ใบผ่าน NGINX: `total_exact_pct` ของโมเดลที่เทรน **≥ 85.0** และมากกว่า Baseline (โมเดลตั้งต้นไม่ใส่ adapter) **≥ 5.0** จุด · ใช้ prompt · ขนาดภาพ · `temperature = 0` · `max_tokens = 512` ชุดเดียวกันทั้ง 2 รอบ · รายงาน `json_valid_pct` · `total_exact_pct` · `items_exact_pct` ทศนิยม 1 ตำแหน่ง | โจทย์หัวข้อ 6–7 · บรรทัดที่ 154, 156 |
 | **NFR-06** | การเทรนและข้อมูล | เทรนเฉพาะ split `train` 800 ใบ · เลือก checkpoint จาก split `validation` 100 ใบ · **ห้ามใช้ split `test`** · ช่วง `train` **≤ 60 นาที** · `seed` = `SEED` จาก nonce · `split.json` ไม่ซ้ำกับชุดวัดผลลับ (K6) | โจทย์หัวข้อ 2–3 |
 | **NFR-07** | การเปิดระบบและเวลาประมวลผลโหมดจำลอง | `cp .env.example .env && docker compose up -d --build` แล้ว `GET /api/health` ตอบ `200 {"status":"ok"}` ภายใน **600 วินาที** · ชุด 30 ใบ (`MOCK_DELAY_MS=200`) ได้สถานะสุดท้ายครบภายใน **60 วินาที** | โจทย์กลาง ข้อกำหนดเว็บส่วนที่ 1 |
 | **NFR-08** | ความปลอดภัย | NGINX พอร์ต **8080** เป็นพอร์ตเดียวที่เปิดออกอินเทอร์เน็ต และตรวจ `Authorization: Bearer <AI_API_KEY>` (ไม่มี/ผิด → `401`) · upstream ทุกตัวเป็น `127.0.0.1` · ห้าม commit `.env` · API key · token · storage state ใน branch ใด | บรรทัดที่ 164 |

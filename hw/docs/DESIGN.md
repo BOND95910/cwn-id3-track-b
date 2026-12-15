@@ -35,7 +35,7 @@ flowchart LR
     end
 
     subgraph Gpu["เครื่องที่เช่า AI_MODE=gpu (2 GPU รุ่นเดียวกัน VRAM >= 24 GB)"]
-        GN["NGINX 1.27 :8080 (พอร์ตเดียวที่เปิดออก)<br/>Bearer key · least_conn · proxy_buffering off"]
+        GN["NGINX ≥ 1.18 :8080 (พอร์ตเดียวที่เปิดออก)<br/>Bearer key · least_conn · proxy_buffering off"]
         V0["vLLM GPU 0 · 127.0.0.1:8001<br/>CUDA_VISIBLE_DEVICES=0"]
         V1["vLLM GPU 1 · 127.0.0.1:8002<br/>CUDA_VISIBLE_DEVICES=1"]
         GN --> V0
@@ -280,12 +280,12 @@ upstream vlm {
     server 127.0.0.1:8001 max_fails=1 fail_timeout=30s;   # กลุ่ม GPU 0
     server 127.0.0.1:8002 max_fails=1 fail_timeout=30s;   # กลุ่ม GPU 1
 }
-# location /v1/: ตรวจ Bearer · proxy_buffering off · proxy_read_timeout 60s
+# location /v1/: ตรวจ Bearer · proxy_buffering off · proxy_read_timeout 60s · client_max_body_size 32m
 #               proxy_next_upstream error timeout non_idempotent  (ไม่ลองซ้ำเมื่อได้ HTTP 500 ให้ G5 ของ Dispatcher เป็นผู้นับ)
 ```
 
 - โหมดจำลองใช้ upstream `mock-ai-0:8001` และ `mock-ai-1:8002` ด้วย `least_conn` และ `max_fails` / `fail_timeout` เดียวกัน
-- ไฟล์ล็อกเป็นไฟล์เดียวต่อเนื่องตั้งแต่ช่วง `serve` ถึง `failover` ห้ามตัดหรือหมุน · upstream ทุกตัวเป็น `127.0.0.1` (โหมด GPU)
+- ไฟล์ล็อกเป็นไฟล์เดียวต่อเนื่องตั้งแต่คำขอแรกที่ผ่าน NGINX (เปิดตั้งแต่ช่วง `eval` ได้) ถึงจบช่วง `failover` ห้ามตัดหรือหมุน · upstream ทุกตัวเป็น `127.0.0.1` (โหมด GPU)
 - ค่าที่ใช้จริง (`max_fails` · `fail_timeout` · `--max-num-seqs` · `--gpu-memory-utilization`) รายงานใน `results/serving/SERVING.md` · ค่าเริ่มต้น `--max-num-seqs 256` · `--gpu-memory-utilization 0.90`
 
 ### 2.6 แบบ Serving ที่วัด (ช่วง `load`)
