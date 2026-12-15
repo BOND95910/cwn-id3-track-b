@@ -1,0 +1,16 @@
+{
+  "history": [
+    {
+      "run_id": "cwn-b-receiptrush-20261215-131755",
+      "started": "2026-12-15T06:17:55+00:00",
+      "detach": true,
+      "accounts": [
+        "yolo1",
+        "yolo2",
+        "cyolo1"
+      ],
+      "extra": "--worker-token-budget cyolo1=600000,yolo2=1500000"
+    }
+  ],
+  "run_id": "cwn-b-receiptrush-20261215-131755"
+}

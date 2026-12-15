@@ -1,0 +1,13 @@
+# ReceiptRush ai/train (block B09). Dry-run tested: torch 2.15 (CPU) · torchvision · transformers 5.27 · peft 0.22
+# GPU box: install torch for its CUDA first, e.g.  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+torch>=2.4
+torchvision            # Qwen-VL processors in transformers 5 need the video processor
+transformers>=5.0      # Qwen3-VL support
+peft>=0.14             # exclude_modules
+accelerate>=1.0
+datasets>=3.0          # prepare_data.py only
+huggingface_hub
+pillow>=10
+matplotlib             # curves.png
+numpy
+# eval_val.py --backend openai / score needs only Python 3.10+ and pillow

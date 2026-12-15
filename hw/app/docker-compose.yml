@@ -1,0 +1,95 @@
+# Project name pinned: the folder is called `app`, which collides with other compose projects on this host.
+name: receiptrush
+
+x-mock-ai: &mock-ai
+  build:
+    context: ./mock-ai
+  environment: &mock-ai-env
+    MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+    AI_API_KEY: ${AI_API_KEY:-hw-mock-key}
+    AI_MODEL: ${AI_MODEL:-receiptrush-vlm}
+    STUDENT_TAG: ${STUDENT_TAG:-hw-3b-x8wala}
+    TZ: Asia/Bangkok
+  restart: unless-stopped
+
+services:
+  web:
+    build:
+      context: ./web
+    image: receiptrush-web:local
+    ports:
+      - '127.0.0.1:3430:3430'
+    environment:
+      PORT: '3430'
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: postgresql://receiptrush:${POSTGRES_PASSWORD:-receiptrush_dev}@db:5432/receiptrush
+      AI_MODE: ${AI_MODE:-mock}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-hw-mock-key}
+      AI_MODEL: ${AI_MODEL:-receiptrush-vlm}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-3b-x8wala}
+      IMAGE_SIZE: ${IMAGE_SIZE:-1024}
+      AI_UPSTREAMS: ${AI_UPSTREAMS:-mock-ai-0:8001,mock-ai-1:8002}
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      TZ: Asia/Bangkok
+    volumes:
+      - ../../.git:/app/.git:ro   # build-stamp reads the short commit from the cloned repo
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3430/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: receiptrush
+      POSTGRES_USER: receiptrush
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-receiptrush_dev}
+      TZ: Asia/Bangkok
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27
+    ports:
+      - '127.0.0.1:8080:8080'   # loopback only: ai/loadgen + mock tests (same URL as GPU mode)
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./logs:/var/log/nginx
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+    restart: unless-stopped
+
+  mock-ai-0:
+    <<: *mock-ai
+    environment:
+      <<: *mock-ai-env
+      PORT: '8001'
+
+  mock-ai-1:
+    <<: *mock-ai
+    environment:
+      <<: *mock-ai-env
+      PORT: '8002'
+
+volumes:
+  pgdata:

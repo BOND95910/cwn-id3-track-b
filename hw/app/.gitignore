@@ -1,0 +1,12 @@
+.env
+web/node_modules/
+web/.next/
+web/data/
+web/next-env.d.ts
+web/tsconfig.tsbuildinfo
+logs/*.log
+__pycache__/
+.smoke/
+
+# test fixtures: re-create with python3 scripts/make_fixtures.py (16 MB incl. 5 MB+ upload cases)
+fixtures/

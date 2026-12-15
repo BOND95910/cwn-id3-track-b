@@ -1,0 +1,30 @@
+{
+  "name": "receiptrush-web",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev -p 3430",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3430",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "migrate": "tsx db/migrate.ts"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "pg": "^8.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.34.0",
+    "tsx": "^4.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
+  }
+}
