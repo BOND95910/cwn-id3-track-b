@@ -1,0 +1,30 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "ReceiptRush" [ref=f3e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f3e4]:
+      - link "สถานะระบบ" [ref=f3e5] [cursor=pointer]:
+        - /url: /telemetry
+    - generic [ref=f3e6]:
+      - generic [ref=f3e7]: admin1 · ผู้ดูแลระบบ · ทุกหน่วยงาน
+      - button "ออกจากระบบ" [ref=f3e8] [cursor=pointer]
+  - main [ref=f3e9]:
+    - generic [ref=f3e10]:
+      - heading "เข้าสู่ระบบ ReceiptRush" [level=1] [ref=f3e11]
+      - paragraph [ref=f3e12]: บัญชี admin1 ไม่มีสิทธิ์เปิดหน้า /results (403) กรุณาเข้าสู่ระบบด้วยบัญชีที่มีสิทธิ์
+      - generic [ref=f3e13]:
+        - generic [ref=f3e14]:
+          - generic [ref=f3e15]: ชื่อผู้ใช้
+          - textbox "ชื่อผู้ใช้" [ref=f3e16]
+        - generic [ref=f3e17]:
+          - generic [ref=f3e18]: รหัสผ่าน
+          - textbox "รหัสผ่าน" [ref=f3e19]
+        - button "เข้าสู่ระบบ" [ref=f3e20] [cursor=pointer]
+  - contentinfo [ref=f3e21]:
+    - generic [ref=f3e22]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f3e23]: AI_MODE mock
+    - generic [ref=f3e24]: commit a186d03
+    - generic [ref=f3e25]:
+      - text: UTC
+      - generic [ref=f3e26]: 2026-12-15 07:28:38Z
+  - alert [ref=f3e27]

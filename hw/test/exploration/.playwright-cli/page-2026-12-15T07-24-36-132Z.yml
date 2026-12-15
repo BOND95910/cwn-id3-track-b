@@ -1,0 +1,33 @@
+- generic [active] [ref=f26e1]:
+  - banner [ref=f26e2]:
+    - link "ReceiptRush" [ref=f26e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f26e4]:
+      - link "ส่งงาน" [ref=f26e5] [cursor=pointer]:
+        - /url: /submit
+      - link "ผล" [ref=f26e6] [cursor=pointer]:
+        - /url: /results
+    - generic [ref=f26e7]:
+      - generic [ref=f26e8]: staff1 · ผู้ส่งงาน · U1
+      - button "ออกจากระบบ" [ref=f26e9] [cursor=pointer]
+  - main [ref=f26e10]:
+    - generic [ref=f26e11]:
+      - heading "ส่งใบเสร็จ · หน่วยงาน U1" [level=1] [ref=f26e12]
+      - paragraph [ref=f26e13]: ครั้งละ 1–30 ใบ · JPG/PNG ใบละไม่เกิน 5 MB (5,242,880 ไบต์) · ชุดด่วนไม่เกิน 5 ใบ · ถ้ามีใบใดผิด ระบบไม่รับทั้งชุด
+      - generic [ref=f26e14]:
+        - generic [ref=f26e15]:
+          - generic [ref=f26e16]: ภาพใบเสร็จ
+          - button "ภาพใบเสร็จ" [ref=f26e17]
+        - generic [ref=f26e18]:
+          - checkbox "ด่วน (ทั้งชุด · ไม่เกิน 5 ใบ)" [ref=f26e19]
+          - generic [ref=f26e20]: ด่วน (ทั้งชุด · ไม่เกิน 5 ใบ)
+        - alert [ref=f26e29]: "receipt.pdf: รับเฉพาะภาพ JPG หรือ PNG"
+        - button "ส่ง" [ref=f26e21] [cursor=pointer]
+  - contentinfo [ref=f26e22]:
+    - generic [ref=f26e23]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f26e24]: AI_MODE mock
+    - generic [ref=f26e25]: commit a186d03
+    - generic [ref=f26e26]:
+      - text: UTC
+      - generic [ref=f26e27]: 2026-12-15 07:24:35Z
+  - alert [ref=f26e28]

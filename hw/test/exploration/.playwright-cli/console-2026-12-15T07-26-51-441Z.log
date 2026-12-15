@@ -1,0 +1,1 @@
+[    3394ms] [ERROR] Failed to load resource: the server responded with a status of 422 (Unprocessable Entity) @ http://127.0.0.1:3440/api/items/bf5bdee2-cc33-42e3-a4a6-a2bb745e0b28/override:0

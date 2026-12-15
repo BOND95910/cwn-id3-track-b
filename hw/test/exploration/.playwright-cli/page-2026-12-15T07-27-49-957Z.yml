@@ -1,0 +1,20 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - heading "เข้าสู่ระบบ ReceiptRush" [level=1] [ref=e4]
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]: ชื่อผู้ใช้
+          - textbox "ชื่อผู้ใช้" [ref=e8]
+        - generic [ref=e9]:
+          - generic [ref=e10]: รหัสผ่าน
+          - textbox "รหัสผ่าน" [ref=e11]
+        - button "เข้าสู่ระบบ" [ref=e12] [cursor=pointer]
+  - contentinfo [ref=e13]:
+    - generic [ref=e14]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=e15]: AI_MODE mock
+    - generic [ref=e16]: commit a186d03
+    - generic [ref=e17]:
+      - text: UTC
+      - generic [ref=e18]: 2026-12-15 07:27:49Z
+  - alert [ref=e19]

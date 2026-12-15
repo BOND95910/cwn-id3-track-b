@@ -1,0 +1,60 @@
+- generic [ref=f10e1]:
+  - banner [ref=f10e2]:
+    - link "ReceiptRush" [ref=f10e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f10e4]:
+      - link "ผล" [ref=f10e5] [cursor=pointer]:
+        - /url: /results
+      - link "รายงานรายวัน" [ref=f10e6] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f10e7]:
+      - generic [ref=f10e8]: reviewer1 · ผู้ตรวจทาน · ทุกหน่วยงาน
+      - button "ออกจากระบบ" [ref=f10e9] [cursor=pointer]
+  - main [ref=f10e10]:
+    - generic [ref=f10e11]:
+      - heading "รายงานรายวัน" [level=1] [ref=f10e12]
+      - paragraph [ref=f10e13]: วันที่ตามเวลา Asia/Bangkok · total = ใบที่ได้สถานะสุดท้ายแล้ว · อัตราปกติ = OK ÷ (OK + WARN + ALERT) ไม่นับ INVALID และ ERROR · สีแดงเมื่อต่ำกว่า 80.0
+      - generic [ref=f10e14]:
+        - generic [ref=f10e15]:
+          - generic [ref=f10e16]: วันที่
+          - textbox "วันที่" [ref=f10e17]: 2026-12-15
+        - link "ส่งออก CSV" [active] [ref=f10e18] [cursor=pointer]:
+          - /url: /api/report/csv?date=2026-12-15
+      - table [ref=f10e20]:
+        - rowgroup [ref=f10e21]:
+          - row [ref=f10e22]:
+            - columnheader "หน่วยงาน" [ref=f10e23]
+            - columnheader "total" [ref=f10e24]
+            - columnheader "OK" [ref=f10e25]
+            - columnheader "WARN" [ref=f10e26]
+            - columnheader "ALERT" [ref=f10e27]
+            - columnheader "INVALID" [ref=f10e28]
+            - columnheader "ERROR" [ref=f10e29]
+            - columnheader "อัตราปกติ (%)" [ref=f10e30]
+        - rowgroup [ref=f10e31]:
+          - row [ref=f10e32]:
+            - cell "U1 แผนกขาย" [ref=f10e33]
+            - cell "6" [ref=f10e34]
+            - cell "3" [ref=f10e35]
+            - cell "2" [ref=f10e36]
+            - cell "0" [ref=f10e37]
+            - cell "1" [ref=f10e38]
+            - cell "0" [ref=f10e39]
+            - cell "60.0" [ref=f10e40]
+          - row [ref=f10e42]:
+            - cell "U2 แผนกที่ปรึกษา" [ref=f10e43]
+            - cell "1" [ref=f10e44]
+            - cell "1" [ref=f10e45]
+            - cell "0" [ref=f10e46]
+            - cell "0" [ref=f10e47]
+            - cell "0" [ref=f10e48]
+            - cell "0" [ref=f10e49]
+            - cell "100.0" [ref=f10e50]
+  - contentinfo [ref=f10e52]:
+    - generic [ref=f10e53]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f10e54]: AI_MODE mock
+    - generic [ref=f10e55]: commit a186d03
+    - generic [ref=f10e56]:
+      - text: UTC
+      - generic [ref=f10e57]: 2026-12-15 07:27:30Z
+  - alert [ref=f10e58]

@@ -1,0 +1,190 @@
+- generic [active] [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - link "ReceiptRush" [ref=f9e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f9e4]:
+      - link "ผล" [ref=f9e5] [cursor=pointer]:
+        - /url: /results
+      - link "รายงานรายวัน" [ref=f9e6] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f9e7]:
+      - generic [ref=f9e8]: reviewer1 · ผู้ตรวจทาน · ทุกหน่วยงาน
+      - button "ออกจากระบบ" [ref=f9e9] [cursor=pointer]
+  - main [ref=f9e10]:
+    - generic [ref=f9e11]:
+      - heading "ผลการอ่านใบเสร็จ · ทุกหน่วยงาน" [level=1] [ref=f9e12]
+      - paragraph [ref=f9e13]:
+        - text: ทั้งหมด 7 ใบ
+        - generic [ref=f9e14]: OK 4
+        - generic [ref=f9e15]: WARN 2
+        - generic [ref=f9e16]: INVALID 1
+      - table [ref=f9e18]:
+        - rowgroup [ref=f9e19]:
+          - row [ref=f9e20]:
+            - columnheader "ภาพ" [ref=f9e21]
+            - columnheader "ไฟล์" [ref=f9e22]
+            - columnheader "หน่วยงาน" [ref=f9e23]
+            - columnheader "ด่วน" [ref=f9e24]
+            - columnheader "สถานะ" [ref=f9e25]
+            - columnheader "ยอดรวม" [ref=f9e26]
+            - columnheader "จำนวนรายการ" [ref=f9e27]
+            - columnheader "ผลรวมรายการ" [ref=f9e28]
+            - columnheader "conf_pct" [ref=f9e29]
+            - columnheader "seq" [ref=f9e30]
+            - columnheader "ครั้ง" [ref=f9e31]
+            - columnheader "upstream · request_id" [ref=f9e32]
+            - columnheader "แก้ผล" [ref=f9e33]
+        - rowgroup [ref=f9e34]:
+          - row [ref=f9e35]:
+            - cell [ref=f9e36]:
+              - img "i2_s21000_t21000_05.jpg" [ref=f9e37]
+            - cell "i2_s21000_t21000_05.jpg 15/12/2026, 14:26:16" [ref=f9e38]:
+              - generic [ref=f9e39]: i2_s21000_t21000_05.jpg
+              - generic [ref=f9e40]: 15/12/2026, 14:26:16
+            - cell "U2" [ref=f9e41]
+            - cell "ปกติ" [ref=f9e42]
+            - cell "OK · ปกติ" [ref=f9e43]
+            - cell "21,000" [ref=f9e45]
+            - cell "2" [ref=f9e46]
+            - cell "21,000" [ref=f9e47]
+            - cell "90" [ref=f9e48]
+            - cell "7" [ref=f9e49]
+            - cell "1" [ref=f9e50]
+            - cell "172.26.0.2:8001 59d88b96cc700a66fc3abb52accc9da8" [ref=f9e51]:
+              - generic [ref=f9e52]: 172.26.0.2:8001
+              - generic [ref=f9e53]: 59d88b96cc700a66fc3abb52accc9da8
+            - cell [ref=f9e54]:
+              - button "แก้ผล" [ref=f9e55] [cursor=pointer]
+          - row [ref=f9e56]:
+            - cell [ref=f9e57]:
+              - img "i2_s21000_t0.jpg" [ref=f9e58]
+            - cell "i2_s21000_t0.jpg 15/12/2026, 14:26:16" [ref=f9e59]:
+              - generic [ref=f9e60]: i2_s21000_t0.jpg
+              - generic [ref=f9e61]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e62]
+            - cell "ปกติ" [ref=f9e63]
+            - cell "INVALID · อ่านไม่ได้" [ref=f9e64]
+            - cell "—" [ref=f9e66]
+            - cell "2" [ref=f9e67]
+            - cell "21,000" [ref=f9e68]
+            - cell "90" [ref=f9e69]
+            - cell "6" [ref=f9e70]
+            - cell "1" [ref=f9e71]
+            - cell "172.26.0.2:8001 ee547ae34237a66e1d4a0b3af6d4ed06" [ref=f9e72]:
+              - generic [ref=f9e73]: 172.26.0.2:8001
+              - generic [ref=f9e74]: ee547ae34237a66e1d4a0b3af6d4ed06
+            - cell [ref=f9e75]:
+              - button "แก้ผล" [ref=f9e76] [cursor=pointer]
+          - row [ref=f9e77]:
+            - cell [ref=f9e78]:
+              - img "i2_s500000_t500000.jpg" [ref=f9e79]
+            - cell "i2_s500000_t500000.jpg 15/12/2026, 14:26:16" [ref=f9e80]:
+              - generic [ref=f9e81]: i2_s500000_t500000.jpg
+              - generic [ref=f9e82]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e83]
+            - cell "ปกติ" [ref=f9e84]
+            - cell "WARN · เตือน" [ref=f9e85]
+            - cell "500,000" [ref=f9e87]
+            - cell "2" [ref=f9e88]
+            - cell "500,000" [ref=f9e89]
+            - cell "90" [ref=f9e90]
+            - cell "5" [ref=f9e91]
+            - cell "1" [ref=f9e92]
+            - cell "172.26.0.4:8002 cbf5124752d5907e5973134fb108d7a8" [ref=f9e93]:
+              - generic [ref=f9e94]: 172.26.0.4:8002
+              - generic [ref=f9e95]: cbf5124752d5907e5973134fb108d7a8
+            - cell [ref=f9e96]:
+              - button "แก้ผล" [ref=f9e97] [cursor=pointer]
+          - row [ref=f9e98]:
+            - cell [ref=f9e99]:
+              - img "i2_s21000_t21000_04.jpg" [ref=f9e100]
+            - cell "i2_s21000_t21000_04.jpg 15/12/2026, 14:26:16" [ref=f9e101]:
+              - generic [ref=f9e102]: i2_s21000_t21000_04.jpg
+              - generic [ref=f9e103]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e104]
+            - cell "ปกติ" [ref=f9e105]
+            - cell "OK · ปกติ" [ref=f9e106]
+            - cell "21,000" [ref=f9e108]
+            - cell "2" [ref=f9e109]
+            - cell "21,000" [ref=f9e110]
+            - cell "90" [ref=f9e111]
+            - cell "4" [ref=f9e112]
+            - cell "1" [ref=f9e113]
+            - cell "172.26.0.4:8002 6a3b1daaf34507a593acb7bec607ca39" [ref=f9e114]:
+              - generic [ref=f9e115]: 172.26.0.4:8002
+              - generic [ref=f9e116]: 6a3b1daaf34507a593acb7bec607ca39
+            - cell [ref=f9e117]:
+              - button "แก้ผล" [ref=f9e118] [cursor=pointer]
+          - row [ref=f9e119]:
+            - cell [ref=f9e120]:
+              - img "i2_s21000_t21000_03.jpg" [ref=f9e121]
+            - cell "i2_s21000_t21000_03.jpg 15/12/2026, 14:26:16" [ref=f9e122]:
+              - generic [ref=f9e123]: i2_s21000_t21000_03.jpg
+              - generic [ref=f9e124]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e125]
+            - cell "ปกติ" [ref=f9e126]
+            - cell "OK · ปกติ" [ref=f9e127]
+            - cell "21,000" [ref=f9e129]
+            - cell "2" [ref=f9e130]
+            - cell "21,000" [ref=f9e131]
+            - cell "90" [ref=f9e132]
+            - cell "3" [ref=f9e133]
+            - cell "1" [ref=f9e134]
+            - cell "172.26.0.2:8001 554dc86e016659fdbfaa094418476b8a" [ref=f9e135]:
+              - generic [ref=f9e136]: 172.26.0.2:8001
+              - generic [ref=f9e137]: 554dc86e016659fdbfaa094418476b8a
+            - cell [ref=f9e138]:
+              - button "แก้ผล" [ref=f9e139] [cursor=pointer]
+          - row [ref=f9e140]:
+            - cell [ref=f9e141]:
+              - img "i2_s21000_t21000_02.jpg" [ref=f9e142]
+            - cell "i2_s21000_t21000_02.jpg 15/12/2026, 14:26:16" [ref=f9e143]:
+              - generic [ref=f9e144]: i2_s21000_t21000_02.jpg
+              - generic [ref=f9e145]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e146]
+            - cell "ปกติ" [ref=f9e147]
+            - cell "OK · ปกติ" [ref=f9e148]
+            - cell "21,000" [ref=f9e150]
+            - cell "2" [ref=f9e151]
+            - cell "21,000" [ref=f9e152]
+            - cell "90" [ref=f9e153]
+            - cell "2" [ref=f9e154]
+            - cell "1" [ref=f9e155]
+            - cell "172.26.0.2:8001 343132cbf28f2c07c36688d66f1b30d3" [ref=f9e156]:
+              - generic [ref=f9e157]: 172.26.0.2:8001
+              - generic [ref=f9e158]: 343132cbf28f2c07c36688d66f1b30d3
+            - cell [ref=f9e159]:
+              - button "แก้ผล" [ref=f9e160] [cursor=pointer]
+          - row [ref=f9e161]:
+            - cell [ref=f9e162]:
+              - img "i2_s21000_t21000_01.jpg" [ref=f9e163]
+            - cell "i2_s21000_t21000_01.jpg 15/12/2026, 14:26:16" [ref=f9e164]:
+              - generic [ref=f9e165]: i2_s21000_t21000_01.jpg
+              - generic [ref=f9e166]: 15/12/2026, 14:26:16
+            - cell "U1" [ref=f9e167]
+            - cell "ปกติ" [ref=f9e168]
+            - cell "WARN · เตือน เดิม OK · แก้โดย reviewer1" [ref=f9e169]:
+              - generic [ref=f9e170]: WARN · เตือน
+              - generic "1234567890" [ref=f9e171]:
+                - text: เดิม
+                - generic [ref=f9e172]: OK
+                - text: · แก้โดย reviewer1
+            - cell "21,000" [ref=f9e173]
+            - cell "2" [ref=f9e174]
+            - cell "21,000" [ref=f9e175]
+            - cell "90" [ref=f9e176]
+            - cell "1" [ref=f9e177]
+            - cell "1" [ref=f9e178]
+            - cell "172.26.0.4:8002 ce2de04c96df1d4a54f64e010690357c" [ref=f9e179]:
+              - generic [ref=f9e180]: 172.26.0.4:8002
+              - generic [ref=f9e181]: ce2de04c96df1d4a54f64e010690357c
+            - cell [ref=f9e182]:
+              - button "แก้ผล" [ref=f9e183] [cursor=pointer]
+  - contentinfo [ref=f9e184]:
+    - generic [ref=f9e185]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f9e186]: AI_MODE mock
+    - generic [ref=f9e187]: commit a186d03
+    - generic [ref=f9e188]:
+      - text: UTC
+      - generic [ref=f9e189]: 2026-12-15 07:27:18Z
+  - alert [ref=f9e190]

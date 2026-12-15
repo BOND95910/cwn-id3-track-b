@@ -1,0 +1,60 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "ReceiptRush" [ref=f3e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f3e4]:
+      - link "ส่งงาน" [ref=f3e5] [cursor=pointer]:
+        - /url: /submit
+      - link "ผล" [ref=f3e6] [cursor=pointer]:
+        - /url: /results
+    - generic [ref=f3e7]:
+      - generic [ref=f3e8]: staff2 · ผู้ส่งงาน · U2
+      - button "ออกจากระบบ" [ref=f3e9] [cursor=pointer]
+  - main [ref=f3e10]:
+    - generic [ref=f3e11]:
+      - heading "ผลการอ่านใบเสร็จ · หน่วยงาน U2" [level=1] [ref=f3e12]
+      - paragraph [ref=f3e13]:
+        - text: ทั้งหมด 1 ใบ
+        - generic [ref=f3e14]: OK 1
+      - table [ref=f3e16]:
+        - rowgroup [ref=f3e17]:
+          - row [ref=f3e18]:
+            - columnheader "ภาพ" [ref=f3e19]
+            - columnheader "ไฟล์" [ref=f3e20]
+            - columnheader "หน่วยงาน" [ref=f3e21]
+            - columnheader "ด่วน" [ref=f3e22]
+            - columnheader "สถานะ" [ref=f3e23]
+            - columnheader "ยอดรวม" [ref=f3e24]
+            - columnheader "จำนวนรายการ" [ref=f3e25]
+            - columnheader "ผลรวมรายการ" [ref=f3e26]
+            - columnheader "conf_pct" [ref=f3e27]
+            - columnheader "seq" [ref=f3e28]
+            - columnheader "ครั้ง" [ref=f3e29]
+            - columnheader "upstream · request_id" [ref=f3e30]
+        - rowgroup [ref=f3e31]:
+          - row [ref=f3e32]:
+            - cell [ref=f3e33]:
+              - img "i2_s21000_t21000_05.jpg" [ref=f3e34]
+            - cell "i2_s21000_t21000_05.jpg 15/12/2026, 14:26:16" [ref=f3e35]:
+              - generic [ref=f3e36]: i2_s21000_t21000_05.jpg
+              - generic [ref=f3e37]: 15/12/2026, 14:26:16
+            - cell "U2" [ref=f3e38]
+            - cell "ปกติ" [ref=f3e39]
+            - cell "OK · ปกติ" [ref=f3e40]
+            - cell "21,000" [ref=f3e42]
+            - cell "2" [ref=f3e43]
+            - cell "21,000" [ref=f3e44]
+            - cell "90" [ref=f3e45]
+            - cell "7" [ref=f3e46]
+            - cell "1" [ref=f3e47]
+            - cell "172.26.0.2:8001 59d88b96cc700a66fc3abb52accc9da8" [ref=f3e48]:
+              - generic [ref=f3e49]: 172.26.0.2:8001
+              - generic [ref=f3e50]: 59d88b96cc700a66fc3abb52accc9da8
+  - contentinfo [ref=f3e51]:
+    - generic [ref=f3e52]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f3e53]: AI_MODE mock
+    - generic [ref=f3e54]: commit a186d03
+    - generic [ref=f3e55]:
+      - text: UTC
+      - generic [ref=f3e56]: 2026-12-15 07:28:09Z
+  - alert [ref=f3e57]

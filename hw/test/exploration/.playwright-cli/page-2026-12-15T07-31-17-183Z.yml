@@ -1,0 +1,49 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - link "ReceiptRush" [ref=f4e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f4e4]:
+      - link "สถานะระบบ" [ref=f4e5] [cursor=pointer]:
+        - /url: /telemetry
+    - generic [ref=f4e6]:
+      - generic [ref=f4e7]: admin1 · ผู้ดูแลระบบ · ทุกหน่วยงาน
+      - button "ออกจากระบบ" [ref=f4e8] [cursor=pointer]
+  - main [ref=f4e9]:
+    - generic [ref=f4e10]:
+      - heading "สถานะระบบ" [level=1] [ref=f4e11]
+      - generic [ref=f4e12]:
+        - generic [ref=f4e13]:
+          - generic [ref=f4e14]: งานปกติค้าง (QUEUED + PROCESSING)
+          - generic [ref=f4e15]: "0"
+        - generic [ref=f4e16]:
+          - generic [ref=f4e17]: Dispatcher
+          - generic [ref=f4e18]: ทำงาน
+        - generic [ref=f4e19]:
+          - generic [ref=f4e20]: อัปเดตล่าสุด (เวลาเซิร์ฟเวอร์ UTC)
+          - generic [ref=f4e21]: 2026-12-15T07:31:13.153Z
+      - table [ref=f4e23]:
+        - rowgroup [ref=f4e24]:
+          - row [ref=f4e25]:
+            - columnheader "upstream (X-Upstream)" [ref=f4e26]
+            - columnheader "สถานะ" [ref=f4e27]
+            - columnheader "จำนวนคำตอบตั้งแต่ reset" [ref=f4e28]
+            - columnheader "คำตอบล่าสุด" [ref=f4e29]
+        - rowgroup [ref=f4e30]:
+          - row [ref=f4e31]:
+            - cell "172.26.0.2:8001" [ref=f4e32]
+            - cell "up" [ref=f4e33]
+            - cell "10" [ref=f4e35]
+            - cell "2026-12-15T07:30:58.398Z" [ref=f4e36]
+          - row [ref=f4e37]:
+            - cell "172.26.0.4:8002" [ref=f4e38]
+            - cell "down" [ref=f4e39]
+            - cell "0" [ref=f4e41]
+            - cell "— · ล้มเหลว" [ref=f4e42]
+  - contentinfo [ref=f4e43]:
+    - generic [ref=f4e44]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f4e45]: AI_MODE mock
+    - generic [ref=f4e46]: commit a186d03
+    - generic [ref=f4e47]:
+      - text: UTC
+      - generic [ref=f4e48]: 2026-12-15 07:31:13Z
+  - alert [ref=f4e49]

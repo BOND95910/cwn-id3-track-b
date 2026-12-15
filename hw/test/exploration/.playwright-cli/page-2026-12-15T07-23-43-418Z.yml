@@ -1,0 +1,42 @@
+- generic [active] [ref=f17e1]:
+  - banner [ref=f17e2]:
+    - link "ReceiptRush" [ref=f17e3] [cursor=pointer]:
+      - /url: /
+    - navigation [ref=f17e4]:
+      - link "ส่งงาน" [ref=f17e5] [cursor=pointer]:
+        - /url: /submit
+      - link "ผล" [ref=f17e6] [cursor=pointer]:
+        - /url: /results
+    - generic [ref=f17e7]:
+      - generic [ref=f17e8]: staff1 · ผู้ส่งงาน · U1
+      - button "ออกจากระบบ" [ref=f17e9] [cursor=pointer]
+  - main [ref=f17e10]:
+    - generic [ref=f17e11]:
+      - heading "ผลการอ่านใบเสร็จ · หน่วยงาน U1" [level=1] [ref=f17e12]
+      - paragraph [ref=f17e13]: ทั้งหมด 0 ใบ
+      - table [ref=f17e15]:
+        - rowgroup [ref=f17e16]:
+          - row [ref=f17e17]:
+            - columnheader "ภาพ" [ref=f17e18]
+            - columnheader "ไฟล์" [ref=f17e19]
+            - columnheader "หน่วยงาน" [ref=f17e20]
+            - columnheader "ด่วน" [ref=f17e21]
+            - columnheader "สถานะ" [ref=f17e22]
+            - columnheader "ยอดรวม" [ref=f17e23]
+            - columnheader "จำนวนรายการ" [ref=f17e24]
+            - columnheader "ผลรวมรายการ" [ref=f17e25]
+            - columnheader "conf_pct" [ref=f17e26]
+            - columnheader "seq" [ref=f17e27]
+            - columnheader "ครั้ง" [ref=f17e28]
+            - columnheader "upstream · request_id" [ref=f17e29]
+        - rowgroup [ref=f17e30]:
+          - row [ref=f17e31]:
+            - cell "ยังไม่มีรายการ" [ref=f17e32]
+  - contentinfo [ref=f17e33]:
+    - generic [ref=f17e34]: STUDENT_TAG hw-3b-x8wala
+    - generic [ref=f17e35]: AI_MODE mock
+    - generic [ref=f17e36]: commit a186d03
+    - generic [ref=f17e37]:
+      - text: UTC
+      - generic [ref=f17e38]: 2026-12-15 07:23:43Z
+  - alert [ref=f17e39]
