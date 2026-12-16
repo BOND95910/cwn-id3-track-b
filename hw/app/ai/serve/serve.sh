@@ -279,6 +279,7 @@ lbcheck() {
 
 # ---------------------------------------------------------------- commands
 cmd_up() {
+  have curl || die "curl not found (apt-get install -y curl): readiness checks need it"
   local mode=${1:-}
   local ports=() seqs lora conf
   case "$mode" in
