@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1'));
 const outDir = path.resolve(here, '../../evidence/gif');
 const metaFile = path.join(here, 'gif-meta.json');
-const MAX_BYTES = 3 * 1024 * 1024;
+const MAX_BYTES = 3_000_000; // README "3 MB": the stricter decimal reading
 const MAX_SECONDS = 20;
 fs.mkdirSync(outDir, { recursive: true });
 const meta = fs.existsSync(metaFile) ? JSON.parse(fs.readFileSync(metaFile, 'utf8')) : {};

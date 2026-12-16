@@ -1,6 +1,6 @@
 # PLAN-REVIEW · ตรวจไขว้ Test Plan (D3) · ReceiptRush ข้อ 8
 
-## ผู้เขียนและผู้ตรวจ (ตรงกับ `ledger.jsonl`)
+## ผู้เขียนและผู้ตรวจ (ตรงกับ `hw/test/agent-team/cwn-b-d23-20261215-143422/ledger.jsonl`)
 
 | บทบาท | บัญชี | CLI | ค่าย | โมเดล | แถวใน ledger |
 | --- | --- | --- | --- | --- | --- |

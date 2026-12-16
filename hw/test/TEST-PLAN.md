@@ -1,7 +1,7 @@
 # TEST PLAN · ReceiptRush (ข้อ 8 · แทร็ก B) · ระยะ D2
 
 - ผู้เขียน: Claude Code (Claude Opus 5.5 · บัญชี yolo1) · วันที่ 2026-12-15 (Asia/Bangkok) · ผู้ตรวจไขว้ (D3): CLI อีกค่าย บันทึกผลใน `test/PLAN-REVIEW.md`
-- อ้างอิง: `docs/REQUIREMENTS.md` (FR-01–FR-16 · G1–G12 · R1–R4) · `docs/USER-STORIES.md` (US-01–US-22) · `docs/DESIGN.md` ส่วนที่ 3–4 · `docs/TEST-DATA.md` · โจทย์ `spec/08_receiptrush.md` หัวข้อ 4 · 5 · 9 · `spec/README.md` (กติกากลาง · ระยะ D · D2a–D2d · D4a) · `test/CHARTERS.md` · `test/EXPLORATION.md`
+- อ้างอิง: `docs/REQUIREMENTS.md` (FR-01–FR-16 · G1–G12 · R1–R4) · `docs/USER-STORIES.md` (US-01–US-22) · `docs/DESIGN.md` ส่วนที่ 3–4 · `docs/TEST-DATA.md` · โจทย์ `problems/08_receiptrush.md` (ชุดโจทย์ของผู้สอน ไม่อยู่ใน repository นี้) หัวข้อ 4 · 5 · 9 · `README.md` ของชุดโจทย์ (กติกากลาง · ระยะ D · D2a–D2d · D4a) · `test/CHARTERS.md` · `test/EXPLORATION.md`
 - หลักของแผน: ทุก Test Case ทำซ้ำได้และให้ผลแน่นอนในโหมดจำลอง · ผลที่คาดตรวจได้ด้วย `data-testid` · `data-*` หรือ HTTP status เท่านั้น · ค่าขอบใช้ค่าตรงตัวตาม `TEST-DATA.md` ไม่ปัดหรือประมาณ
 
 ---

@@ -766,7 +766,7 @@ for (const [id, name] of [
   ['TC-M-2', 'model-card.json และเวลาเทรน'],
 ]) {
   test(`${id} ${name}`, async ({ page }) => {
-    test.skip(true, 'รอระยะ M');
+    test.skip(!fs.existsSync(path.join(HW_DIR, 'results/train/train-config.json')), 'รอระยะ M');
     rec();
     const r = run('python', ['-I', path.join(__dirname, 'check_m.py'), id], { cwd: HW_DIR });
     await showPre(page, `${id} · python -I test/e2e/check_m.py ${id}`, r.out);

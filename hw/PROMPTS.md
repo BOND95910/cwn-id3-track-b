@@ -298,3 +298,102 @@ web/lib/rules.ts เป็นที่เดียวของ R1-R4 + G7 + G1-G
 ห้ามทำงานนอกโฟลเดอร์ app/ ของแผนนี้
 เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัดว่าเขียนไฟล์อะไร (path) และผ่านเกณฑ์เสร็จหรือไม่
 ~~~~
+
+## ระยะ D
+
+### D1 · Test Charter และสำรวจเว็บ (`test/CHARTERS.md` · `test/EXPLORATION.md`)
+
+ผู้ใช้สั่ง `/show-me-your-work ทำไปเรื่อยๆจนถึง step ที่ต้องเช่า gpu เลย แล้วลอง spawn agent ใหม่มาตรวจแล้วให้คะแนนทีละขั้นด้วย เดี๋ยวผมมาดูผลตอนเย็น` · Claude Code (Claude Opus 5.5) ทำ D1 เองในเซสชันหลัก ไม่ได้ส่งพรอมต์แยกให้ agent อื่น · ลำดับงาน: เขียนผลที่คาดของทุก charter จาก `docs/` ก่อนเปิดเว็บ → เปิดเว็บโหมดจำลอง → สำรวจด้วย `playwright-cli` → บันทึกผลที่พบเทียบผลที่คาดใน `EXPLORATION.md`
+
+### D2 · D3 · Test Plan และตรวจไขว้โดย CLI อีกค่าย (agent-team)
+
+งาน `review`: ผู้เขียน `yolo` (Claude) · ผู้ตรวจ `cyolo` (Codex) · พรอมต์และเกณฑ์ด้านล่างคัดจาก `graph.json` ของแต่ละรัน
+
+#### D2 · รัน `cwn-b-d23-20261215-143422`
+
+`{"id": "D2", "depends_on": [], "difficulty": 3, "timeout": 2400, "type": "review", "worker": "yolo", "reviewer": "cyolo", "max_rounds": 2, "review_difficulty": 2}`
+
+เกณฑ์ของผู้ตรวจ (`criteria`):
+
+~~~~text
+ผู้ตรวจไขว้ Test Plan (D3) · เปิดไฟล์ /workspace/cwn-b-d/test/TEST-PLAN.md เองแล้วเทียบกับ /workspace/cwn-b-d/docs/REQUIREMENTS.md · /workspace/cwn-b-d/spec/08_receiptrush.md หัวข้อ 5 และ 9 · /workspace/cwn-b-d/spec/README.md หัวข้อ กติกากลาง และเกณฑ์ D2a–D2d
+ตรวจ: (1) แถว `| TC-` ≥ 30 · (2) Test Case ขั้นต่ำหัวข้อ 9 ครบทุกรหัสและผลที่คาดตรงโจทย์ · (3) ค่าขอบและผลที่คาดของ R1–R4 และ G1–G12 ตรงเอกสาร · (4) ทุก FR และ BR มี Test Case ใน Traceability · (5) Exit Criteria เป็นตัวเลข ≥ 2 ข้อ · (6) ทุก Test Case ทำได้จริงในโหมดจำลองและผลที่คาดตรวจได้
+รายงานทุกข้อที่พบเป็นรายการ: ระดับ (สูง/กลาง/ต่ำ) · ตำแหน่ง (รหัส TC หรือหัวข้อ) · ปัญหา · วิธีแก้ที่เสนอ · ข้อที่ทำให้เสียคะแนน D2 หรือผลที่คาดผิดจากโจทย์ให้เป็นระดับสูง · อนุมัติเมื่อไม่เหลือข้อระดับสูง
+~~~~
+
+~~~~text
+เป้าหมาย: เขียน Test Plan ระยะ D2 ของระบบ ReceiptRush (ข้อ 8 · แทร็ก B) ให้ผ่านเกณฑ์ D2a–D2d ของ /workspace/cwn-b-d/spec/README.md แล้วให้ CLI อีกค่ายตรวจไขว้ (D3) · ห้ามเปิดหรือค้นหาไฟล์ BUGS-SECRET.md (ไม่มีใน workspace นี้และห้ามหาจากที่อื่น) · ห้ามใส่ key หรือ token จริง
+คุณเป็นผู้เขียน Test Plan · workspace = /workspace/cwn-b-d (อ่านได้ทุกไฟล์ในนี้ เขียนได้เฉพาะ /workspace/cwn-b-d/test/TEST-PLAN.md)
+อ่านก่อนเขียน:
+- /workspace/cwn-b-d/docs/USER-STORIES.md · REQUIREMENTS.md (FR และ BR G1–G12 · R1–R4 พร้อมค่าขอบ) · DESIGN.md (หัวข้อ ข้อกำหนดของเว็บเพื่อการตรวจ: บัญชี · API ทดสอบ · data-testid · data-* · V1–V17) · TEST-DATA.md
+- /workspace/cwn-b-d/spec/08_receiptrush.md หัวข้อ 5 (กติกาและตารางค่าขอบ) และหัวข้อ 9 (Test Case ขั้นต่ำ)
+- /workspace/cwn-b-d/spec/README.md หัวข้อ กติกากลาง · ระยะ D · เกณฑ์คะแนน D2a–D2d และ D4a (GIF ≤ 20 วินาทีต่อ Test Case)
+- /workspace/cwn-b-d/test/CHARTERS.md และ /workspace/cwn-b-d/test/EXPLORATION.md (ผลสำรวจเว็บจริง · หัวข้อ สิ่งที่ส่งต่อให้ Test Plan)
+เขียน /workspace/cwn-b-d/test/TEST-PLAN.md (ภาษาไทย) ให้มี:
+1. ขอบเขต · สภาพแวดล้อม (โหมดจำลอง http://127.0.0.1:3430 · AI_MODE=mock · BUG_MODE=0 · reset ด้วย POST /api/test/reset ก่อนทุก Test Case · บัญชีทดสอบ) · ข้อมูลทดสอบ (ชื่อไฟล์จำลองตาม TEST-DATA.md)
+2. ตาราง Test Case อย่างน้อย 40 ข้อ (ขั้นต่ำของเกณฑ์คือ 30) แต่ละแถวขึ้นต้น `| TC-` คอลัมน์: รหัส · ชื่อ · อ้างอิง (FR/BR/US) · ระดับ (Must/Should) · ขั้นตอน (ทำผ่านหน้าเว็บด้วย data-testid · ใช้ API ทดสอบได้เฉพาะการเตรียมข้อมูล) · ข้อมูล · ผลที่คาด (ตรวจได้ด้วย data-testid หรือ data-* หรือ HTTP status)
+   - ต้องมี Test Case ขั้นต่ำของหัวข้อ 9 ในไฟล์โจทย์ **ครบทุกข้อ ใช้รหัสเดิมตรงตัว** และผลที่คาดตรงตารางในโจทย์
+   - Test Case ของกติกากลาง G1–G12 ทุกข้อที่มีค่าขอบให้ครบ 3 จุด (เช่น G1 0/30/31 · G2 5,242,880/5,242,881/ไม่ใช่ภาพ · G3 5/6 · G6 200/201 + Retry-After · G8 9/10/11 ตัวอักษรใช้ข้อความภาษาอังกฤษ · G10 ต่ำกว่า/เท่ากับ/สูงกว่าเกณฑ์ 0.1)
+   - ทุก Test Case ทำซ้ำได้และให้ผลแน่นอนในโหมดจำลอง และส่วนที่ทำผ่านเบราว์เซอร์ใช้เวลาไม่เกิน 15 วินาที (เพื่อให้ GIF ≤ 20 วินาที) · งานเตรียมข้อมูลที่ยาว (เช่นคิว 200 รายการของ G6) ทำผ่าน API ก่อนเริ่มบันทึก
+3. ตาราง Traceability: ทุก FR ใน REQUIREMENTS.md และทุก BR (G1–G12 · R1–R4) → รหัส Test Case อย่างน้อย 1 ข้อ · และ User Story ที่เป็น Must → Test Case
+4. Exit Criteria เป็นเงื่อนไขตัวเลขอย่างน้อย 2 ข้อ (เช่น ร้อยละของ Test Case ระดับ Must ที่ผ่าน · จำนวนข้อบกพร่องรุนแรงสูงที่ยังเปิด · เวลาประมวลผลชุด 30 รายการ)
+5. ตารางนับ: จำนวน Test Case ทั้งหมด · ระดับ Must · Should (นับจากแถว `| TC-` จริง)
+เมื่อแก้ตามผลตรวจ ให้แก้ในไฟล์เดิมและเพิ่มหัวข้อ "ประวัติการแก้" ท้ายไฟล์: รอบ · ข้อที่ผู้ตรวจแจ้ง · ระดับ · แก้อย่างไร
+เมื่อเสร็จ ตอบสั้น ๆ 1–2 บรรทัด: path ที่เขียน · จำนวน Test Case
+
+ข้อที่ผู้ตรวจไขว้มักจับได้ (แก้ไว้ก่อนส่ง):
+- ค่าขอบทุกจุดในหัวข้อ 3 ของ TEST-DATA.md ต้องมี Test Case ใช้ค่าตรงตัว ไม่ปัดหรือประมาณ: G5 คำตอบจบที่ 59 · 60 · 61 วินาทีพอดี (ตั้ง MOCK_DELAY_MS ใน .env แล้วสร้าง mock-ai ใหม่ หรืออ้าง unit test ของ Dispatcher ตาม TEST-DATA) · G6 ที่ P = 200 ชุดปกติ 7 · 8 · 9 ใบ และ P + n = 200 / 201
+- Test Case ที่ใช้ไฟล์ผลจากระยะ M (เช่น train-config.json · model-card.json) ต้องทำซ้ำได้จากไฟล์ที่ commit แล้ว และระบุว่ารันหลังระยะ M
+- Traceability ต้องครบทุก FR-xx ใน REQUIREMENTS.md และทุก User Story ระดับ Must ใน USER-STORIES.md (ตรวจด้วยการนับ ไม่ใช่กะประมาณ)
+- ใช้สิ่งที่ส่งต่อจาก EXPLORATION.md: data-upstream อาจเป็นรายการ 2 ค่าเมื่อ failover · ไม่มีไฟล์ _good (ใช้ i2_s21000_t21000_01.jpg) · ผู้ไม่มีสิทธิ์ถูกพากลับ /login · เตรียมข้อมูลผ่าน API ให้ส่วนเบราว์เซอร์ ≤ 15 วินาที
+~~~~
+
+### D4 · D5 · Playwright ทุก Test Case และล่าบั๊กแบบไม่เปิด `BUGS-SECRET.md` (sub-agent)
+
+Claude Code (Claude Opus 5.5) ส่งงานให้ sub-agent 1 ตัว (`general-purpose`) · พรอมต์ที่ส่ง:
+
+~~~~text
+Read your full instructions from this file and follow them exactly: <scratchpad>/brief_d45_b.md
+
+Two more rules on top of that file:
+- Never print or copy the values of keys or tokens from .env (TEST_KEY is given in the brief as `hw-test-key`; use that). Delete .env when you shut the stack down.
+- Do not stop or touch any Docker container whose name does not start with `cwn-b-e2e` (other projects run on this machine).
+~~~~
+
+ไฟล์คำสั่งที่พรอมต์อ้างถึง:
+
+~~~~markdown
+You are doing phases D4 and D5 of a graded homework for ONE web system, on this Windows machine (Git Bash + PowerShell, Docker Desktop, Node, Python, ffmpeg and `playwright-cli` installed; Playwright browsers in %LOCALAPPDATA%\ms-playwright). Work directly; do not spawn agents.
+
+## System under test
+- Repo: C:/src/cwn-track-b · web system in C:/src/cwn-track-b/hw/app (Next.js + PostgreSQL + NGINX + 2 mock AI services, docker compose).
+- Start: `cd C:/src/cwn-track-b/hw/app && cp .env.example .env && docker compose -p cwn-b-e2e up -d --build` then wait for `GET http://127.0.0.1:3430/api/health` = 200. Stop at the end: `docker compose -p cwn-b-e2e down -v` and delete `.env` and `logs/*.log`.
+- Test API (header `X-Test-Key: hw-test-key`): `POST /api/test/reset` (clears data, keeps users), `POST /api/test/dispatcher {"paused":true|false}`. Accounts: staff1 · staff2 · reviewer1 · admin1, password `Hw-test-pass`.
+- `docker compose -p cwn-b-e2e stop mock-ai-1` is allowed when a Test Case needs it (start it again after).
+
+## Black-box rule (graded: the bug hunt must be honest)
+You may read ONLY: C:/src/cwn-track-b/hw/test/** · C:/src/cwn-track-b/hw/docs/USER-STORIES.md · REQUIREMENTS.md · DESIGN.md · TEST-DATA.md · C:/src/cwn-track-b/hw/app/docker-compose.yml · C:/src/cwn-track-b/hw/app/.env.example · the README at C:/src/Teaching_CWN2026/05_Final_Homework/README.md (sections: ระยะ D, เกณฑ์คะแนน D, เพดานขนาดไฟล์).
+Do NOT open or grep anything else: in particular never read hw/docs/BUGS-SECRET.md, hw/app/web/** source, hw/app/TEST.md, hw/app/scripts/**, hw/results/**, hw/agent-team/**, hw/plan/**, hw/PROMPTS.md, C:/src/cwn-rehearsal/**, C:/src/cwn-t0/**. If you are unsure whether a file is allowed, it is not.
+Upload files already exist (133 files); only if that folder is missing run `python scripts/make_fixtures.py` inside C:/src/cwn-track-b/hw/app (do not open the script). Use the files in C:/src/cwn-track-b/hw/app/fixtures/ (names follow TEST-DATA.md; there is no `_good` file, use `i2_s21000_t21000_01.jpg` as the control, see EXPLORATION.md). You may list that folder and read file sizes; you may also create extra files the plan needs inside hw/test/e2e/.
+
+## D4 · Playwright for every Test Case
+Plan-specific notes (read before writing specs):
+- Unit-level Test Cases (the plan says `npm test -- -t <TC id>`: TC-G5-3..6, TC-G9-4, TC-AMT-1, TC-PARSE-4, TC-CONF-1): unit tests with those ids already exist in hw/app/web. You may RUN `npm test -- -t <TC id>` in C:/src/cwn-track-b/hw/app/web (node_modules installed) but not open files there. Wrap each in a Playwright `test()` that runs it with child_process, asserts exit code 0 and exactly 1 passed test, then shows the command and its output in the page (`page.setContent('<pre>…</pre>')`) so the video/GIF records the evidence.
+- TC-M-1 and TC-M-2 run after phase M (GPU training, not done yet): write them, then `test.skip` with reason `รอระยะ M`; they count as ยังไม่รัน, no GIF.
+- TC-G5-7/8 need `MOCK_DELAY_MS` changed and the mocks recreated: run them in a separate pass as the plan says, then put `MOCK_DELAY_MS=200` back and recreate again. If AI calls fail right after recreating the mocks, restart NGINX (`docker compose -p cwn-b-e2e restart nginx`; container IPs can change) and record that the plan's step misses it.
+- A test whose browser part is longer than 20 s (TC-G5-8 is about 3 minutes): speed the GIF up with ffmpeg `setpts` rather than cutting it, and print the speed factor in TEST-REPORT.md.
+1. Read C:/src/cwn-track-b/hw/test/TEST-PLAN.md. Every row starting `| TC-` is one Test Case.
+2. Create C:/src/cwn-track-b/hw/test/e2e/ : package.json (@playwright/test, pin a version whose chromium matches the installed browsers or run `npx playwright install chromium`), playwright.config.ts (baseURL http://127.0.0.1:3430 · workers 1 · retries 0 · video 'on' · viewport 1280x800 as the plan says · reporter list + json to e2e/results.json), one or more spec files. One `test()` per Test Case, title starts with the TC id (e.g. `TC-R1-1 ...`). `beforeEach` resets through the test API. Long data setup (e.g. 200 queued items) goes through the API before the browser part. Assertions use data-testid / data-* / HTTP status exactly as the plan says.
+3. Run the whole suite with BUG_MODE=0. A failure is classified as exactly one of: เว็บผิด (web is wrong vs the docs) · แผนผิด (the plan's expectation contradicts the docs) · สคริปต์ผิด (your script). Fix script bugs and re-run; never weaken an assertion to get green. Plan mistakes: do not edit TEST-PLAN.md, record them.
+4. Convert each test's video to C:/src/cwn-track-b/hw/evidence/gif/<TC-id>.gif: GIF 10 fps, width 960 px, length ≤ 20 s, size ≤ 3 MB (ffmpeg palettegen/paletteuse; trim or lower colours if over). Every Test Case must have its GIF. Total of all GIFs ≤ 90 MB.
+5. Write C:/src/cwn-track-b/hw/test/TEST-REPORT.md (Thai): date, environment, counts (total/pass/fail), one row per Test Case: id · result · GIF path · failure class + one-line reason for each failure. Generate the table from e2e/results.json with a small script you save in e2e/ (so the numbers are not hand-typed). Exit Criteria from TEST-PLAN.md: state met / not met with the numbers.
+
+## D5 · Bug hunt
+1. Restart only the web service with BUG_MODE=1: `BUG_MODE=1 docker compose -p cwn-b-e2e up -d web`, confirm with `docker compose -p cwn-b-e2e exec -T web printenv BUG_MODE` = 1.
+2. Run the same suite unchanged (no videos needed: `--config` override or env to turn video off is fine). Save the JSON report and console output to C:/src/cwn-track-b/hw/test/evidence/bughunt/ (results.json + run.txt).
+3. Write C:/src/cwn-track-b/hw/test/BUG-HUNT.md (Thai): which Test Cases failed only under BUG_MODE=1 (compare with the BUG_MODE=0 run), which business rule each failure points to, and your conclusion "จับได้ N ข้อจาก 3" with the TC ids. State plainly that BUGS-SECRET.md was not opened. For any rule you think you could not catch, say why and which Test Case should be added.
+4. Restore BUG_MODE=0 (`docker compose -p cwn-b-e2e up -d web`) before shutting down.
+
+## Report back (short)
+Counts for BUG_MODE=0 (pass/fail by class) and BUG_MODE=1 (failing TC ids, your N of 3), GIF count and largest GIF size, and any plan mistakes you found. Do not commit; the caller commits.
+~~~~
