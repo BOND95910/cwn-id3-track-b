@@ -17,7 +17,7 @@ function dots(n) {
 function parseName(filename) {
   const lower = String(filename || '').toLowerCase();
   const base = lower.replace(/\.[a-z0-9]+$/, '');
-  const m = /^i(\d+)_s(\d+)_t(\d+)(?:_.*)?$/.exec(base);
+  const m = /^i(\d+)_s(\d+)_t(\d+)(?:\D.*)?$/.exec(base); // README: any trailing text, e.g. _a (same rule as web lib/rules.ts)
   const I = m ? Number(m[1]) : 2;
   const S = m ? Number(m[2]) : 21000;
   const T = m ? Number(m[3]) : 21000;

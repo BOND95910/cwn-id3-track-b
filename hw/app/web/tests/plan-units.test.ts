@@ -9,7 +9,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { callAi, type PickedItem } from '../dispatcher/index';
+import { callAi, nextUrgentStreak, preferUrgent, type PickedItem } from '../dispatcher/index';
 import { convertResponse, norm } from '../lib/answer';
 import { formatOkRate } from '../lib/rules';
 
@@ -119,5 +119,28 @@ describe('converter and report units', () => {
     expect(formatOkRate(7994, 10000 - 7994, 0)).toBe('79.9');
     expect(formatOkRate(7995, 10000 - 7995, 0)).toBe('80.0');
     expect(formatOkRate(7996, 10000 - 7996, 0)).toBe('80.0');
+  });
+});
+
+describe('G4 order 4:1 (pick rules of the dispatcher)', () => {
+  function run(startStreak: number, urgent: number, normal: number): string {
+    let streak = startStreak, u = urgent, n = normal;
+    let out = '';
+    while (u + n > 0) {
+      const takeUrgent = u > 0 && (n === 0 || preferUrgent(streak, n > 0));
+      streak = nextUrgentStreak(streak, takeUrgent, n > 0);
+      if (takeUrgent) u--; else n--;
+      out += takeUrgent ? 'u' : 'n';
+    }
+    return out;
+  }
+  it('V9: never more than 4 urgent while normal waits, all urgent before the 3rd normal', () => {
+    expect(run(0, 10, 10)).toBe('uuuunuuuunuunnnnnnnn');
+  });
+  it('urgent taken with no normal waiting does not carry into the next batch (V9 without a reset)', () => {
+    let streak = 0;
+    for (let i = 0; i < 5; i++) streak = nextUrgentStreak(streak, true, false);
+    expect(streak).toBe(0);
+    expect(run(streak, 10, 10)).toBe('uuuunuuuunuunnnnnnnn');
   });
 });

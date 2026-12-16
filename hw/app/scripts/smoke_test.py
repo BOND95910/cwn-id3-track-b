@@ -276,16 +276,19 @@ def v9():
 
 
 def v10():
-    names = [f"{B}_fail2.jpg", f"{B}_poison.jpg", f"{B}_01.jpg", f"{B}_02.jpg", "lunch.jpg"]
+    huge = "i1_s1_t99999999999999999999.jpg"  # total does not fit bigint: must still end (ERROR), not stay PROCESSING
+    names = [f"{B}_fail2.jpg", f"{B}_poison.jpg", f"{B}_01.jpg", f"{B}_02.jpg", "lunch.jpg", huge]
     reset()
     assert Client("staff1").submit(names).status == 201
-    got = by_name(wait_final(5))
+    got = by_name(wait_final(6))
+    hg = got.pop(huge)
+    assert hg["status"] == "ERROR" and hg["attempts"] == 3, f"huge total {hg['status']} attempts {hg['attempts']}"
     f2, po = got[f"{B}_fail2.jpg"], got[f"{B}_poison.jpg"]
     assert f2["status"] == "OK" and f2["attempts"] == 3, f"fail2 {f2['status']} attempts {f2['attempts']}"
     assert po["status"] == "ERROR" and po["attempts"] == 3, f"poison {po['status']} attempts {po['attempts']}"
-    others = [got[n] for n in names[2:]]
+    others = [got[n] for n in names[2:5]]
     assert all(o["status"] == "OK" and o["attempts"] == 1 for o in others), others
-    return "fail2 OK attempts 3 · poison ERROR attempts 3 · 3 others OK (lunch.jpg → default i2_s21000_t21000)"
+    return "fail2 OK attempts 3 · poison ERROR attempts 3 · huge total ERROR attempts 3 · 3 others OK (lunch.jpg → default i2_s21000_t21000)"
 
 
 def v11():

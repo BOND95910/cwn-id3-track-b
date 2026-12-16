@@ -16,6 +16,7 @@ SMALL = [
     "i2_s21000_t0.jpg", "i1_s1_t1.jpg", "i1_s2_t2.jpg",
     "i0_s0_t600000.jpg", "i0_s0_t0.jpg", "lunch.jpg",
     "i2_s500000_t500000_a.jpg", BASE + "_fail2.jpg", BASE + "_poison.jpg",
+    "i1_s1_t99999999999999999999.jpg",  # total too large for bigint -> G5 failure path, ends ERROR
 ]
 SMALL += [f"{BASE}_{i:02}.jpg" for i in range(1, 32)]
 SMALL += [BASE + "_u1.jpg", BASE + "_u2.jpg", BASE + "_u3.jpg", BASE + "_u4.jpg", BASE + "_u5.jpg", BASE + "_u6.jpg"]

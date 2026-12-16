@@ -41,6 +41,16 @@ import { classifyStatus } from '../lib/rules';
 export const DISPATCH_LOCK_KEY = 8001;
 /** G4: at most 4 urgent picks in a row while a normal row waits. */
 export const MAX_URGENT_STREAK = 4;
+
+/** G4: take urgent first unless a normal item waits and 4 urgent were just taken. */
+export function preferUrgent(streak: number, normalWaiting: boolean): boolean {
+  return !(normalWaiting && streak >= MAX_URGENT_STREAK);
+}
+
+/** Streak after a pick: only urgent items taken while a normal item waits count (no carry-over into a later batch). */
+export function nextUrgentStreak(streak: number, pickedUrgent: boolean, normalWaiting: boolean): number {
+  return pickedUrgent && normalWaiting ? streak + 1 : 0;
+}
 /** G5: total sends per item. */
 export const MAX_ATTEMPTS = 3;
 /**
@@ -170,11 +180,11 @@ export async function pickOne(): Promise<PickedItem | null> {
               LIMIT 1`,
           )
         ).rowCount! > 0;
-      const preferUrgent = !(normalWaiting && streak >= MAX_URGENT_STREAK);
-      row = (await lockFresh(c, preferUrgent)) ?? (await lockFresh(c, !preferUrgent));
+      const urgentFirst = preferUrgent(streak, normalWaiting);
+      row = (await lockFresh(c, urgentFirst)) ?? (await lockFresh(c, !urgentFirst));
       if (!row) return null;
 
-      await writeState(c, 'urgent_streak', row.urgent ? String(streak + 1) : '0');
+      await writeState(c, 'urgent_streak', String(nextUrgentStreak(streak, row.urgent, normalWaiting)));
       const last = Number((await readState(c, 'last_dispatch_seq')) ?? '0') || 0;
       seq = last + 1;
       await writeState(c, 'last_dispatch_seq', String(seq));
@@ -488,7 +498,14 @@ export async function dispatchOnce(): Promise<boolean> {
     if (!item) return false;
     const r = await callAi(item);
     if (r.error) log(`item ${item.id} seq=${item.dispatch_seq} attempt ${item.attempts}/${MAX_ATTEMPTS} failed: ${r.error}`);
-    await saveResult(item, r);
+    try {
+      await saveResult(item, r);
+    } catch (e) {
+      // e.g. a total too large for bigint: count it as a failed send (G5) so the item still ends, never stays PROCESSING
+      const error = `save failed: ${(e as Error).message}`;
+      log(`item ${item.id} seq=${item.dispatch_seq} attempt ${item.attempts}/${MAX_ATTEMPTS} ${error}`);
+      await saveResult(item, { ...r, answer: null, error });
+    }
     return true;
   } finally {
     st.inflight--;
