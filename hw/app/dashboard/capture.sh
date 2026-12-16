@@ -4,25 +4,30 @@
 #   capture.sh login                open a headed browser at cloud.vast.ai · sign in by hand
 #   capture.sh login-save           save the signed-in storage state to $VAST_STATE and close
 #   capture.sh probe                one blurred shot of Instances and of Billing -> probe-instances.png · probe-billing.png
-#   capture.sh run <train|eval> [dir]   every $INTERVAL s: Vast Instances shot (blurred) -> vast.jpg -> scp to
-#                                   $SSH_TARGET:~/hw/dashboard/vast.jpg (dashboard panel 1), then a dashboard shot
-#                                   -> <prefix>_NNNN.jpg (JPEG q70 · 1280 px · <= 150 KB) -> scp to
-#                                   $SSH_TARGET:~/evidence/evidence/live/timelapse/frames/ right away
-#   capture.sh video <train|eval> [dir] merge frames into <prefix>.mp4 (1 fps, README command)
+#   capture.sh run <train|eval> [dir]   while the live phase is <train|eval>: a dashboard shot every $INTERVAL s
+#                                   -> <prefix>_NNNN.jpg (JPEG q70 · 1280 px · <= 150 KB). Two background loops:
+#                                   uploads every frame not yet sent to $SSH_TARGET:~/evidence/evidence/live/timelapse/frames/
+#                                   (a failed copy is retried on the next pass) and refreshes the blurred Vast Instances
+#                                   shot at $SSH_TARGET:~/hw/dashboard/vast.jpg (dashboard panel 1), so neither can delay
+#                                   a frame. Waits while the phase is earlier, stops when the phase has moved on.
+#   capture.sh video <train|eval> [dir] merge frames into <prefix>.mp4 (1 fps, README command) ON THE RENTED MACHINE
+#                                   when $SSH_TARGET is set (README step 4.5; needs ffmpeg there), else locally
 #   capture.sh backcheck [out.mp4]  one continuous video: Billing -> Instances, blurred, UTC clock + nonce burned in
 #
 # Env: VAST_STATE (C:/src/cwn-secrets/vast-state.json · must be outside every git repository · never commit it)
-#      DASH_URL (http://127.0.0.1:3431/ through the SSH tunnel) · INTERVAL (20) · MAX_FRAMES (180)
-#      SSH_TARGET (root@host · empty = no copy) · SSH_PORT (22) · NONCE (x8waladvy29q)
+#      DASH_URL (http://127.0.0.1:3431/ through the SSH tunnel) · PHASE_URL (page that shows the live phase)
+#      INTERVAL (20) · MAX_FRAMES (180) · SSH_TARGET (root@host · empty = no copy) · SSH_PORT (22) · NONCE (x8waladvy29q)
 #      VAST_REMOTE (~/hw/dashboard/vast.jpg · where dashboard/server.py reads VAST_IMAGE on the rented machine)
 #      VAST_INSTANCES_URL · VAST_BILLING_URL · BLUR_SELECTORS (extra CSS selectors, comma separated)
-#      BACKCHECK_BILLING_S (25) · BACKCHECK_INSTANCES_S (15)
+#      BACKCHECK_BILLING_S (25) · BACKCHECK_INSTANCES_S (15) · needs python with Pillow (JPEG quality 70)
 set -u
 VAST_STATE="${VAST_STATE:-C:/src/cwn-secrets/vast-state.json}"
-DASH_URL="${DASH_URL:-http://127.0.0.1:3431/}"; IV="${INTERVAL:-20}"; MAX="${MAX_FRAMES:-180}"
+DASH_URL="${DASH_URL:-http://127.0.0.1:3431/}"; PHASE_URL="${PHASE_URL:-$DASH_URL}"
+IV="${INTERVAL:-20}"; MAX="${MAX_FRAMES:-180}"
 NONCE="${NONCE:-x8waladvy29q}"; SSH_PORT="${SSH_PORT:-22}"; VAST_REMOTE="${VAST_REMOTE:-~/hw/dashboard/vast.jpg}"
 INST_URL="${VAST_INSTANCES_URL:-https://cloud.vast.ai/instances/}"
 BILL_URL="${VAST_BILLING_URL:-https://cloud.vast.ai/billing/}"
+REMOTE_TL="~/evidence/evidence/live/timelapse"   # expanded by the remote shell
 # playwright-cli writes raw page text (no blur) to ./.playwright-cli/ of its working directory:
 # run it from a private temp dir so Vast page snapshots never land in a repository, and delete it on exit.
 case "$VAST_STATE" in /*|[A-Za-z]:*) ;; *) VAST_STATE="$PWD/$VAST_STATE" ;; esac
@@ -30,24 +35,40 @@ PW_HOME="$(mktemp -d)"; pw() { (cd "$PW_HOME" && playwright-cli "$@"); }; PW=(pw
 trap 'rm -rf "$PW_HOME"' EXIT
 die() { echo "capture.sh: $*" >&2; exit 1; }
 
-# Blur e-mail, API keys and the balance; keep prices per hour and billing rows readable.
-# Re-applied before every shot because the pages are single-page apps that re-render.
-BLUR_JS="async page => { await page.evaluate((extra) => {
-  const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i, KEY = /[A-Za-z0-9_-]{32,}/, MONEY = /\\\$\s?-?[\d,]+(\.\d+)?/, BAL = /balance|credit/i;
-  const blur = el => { el.style.filter = 'blur(8px)'; };
-  const leaves = [...document.querySelectorAll('body *')].filter(e => !e.children.length);
-  for (const el of leaves) {
-    const t = el.textContent || '';
-    if (EMAIL.test(t) || KEY.test(t)) { blur(el); continue; }
-    if (!MONEY.test(t) || /\/\s*h(r|our)?\b/i.test(t)) continue;
-    for (let a = el, i = 0; a && i < 3; a = a.parentElement, i++) {
-      const at = a.textContent || '';
-      if (BAL.test(at) && at.length < 80) { blur(el); break; }
+# Blur e-mail, API keys and the remaining balance (README ขั้นที่ 7 ลำดับ 4); keep prices per hour and billing rows
+# readable. Text nodes, not leaf elements, so "<button><img>me@x.com</button>" is caught too. A MutationObserver
+# re-applies it before the next paint when the single-page app re-renders; installed as an init script as well so a
+# page that loads while the back-check video records is blurred from its first paint.
+BLUR_FN="(extra) => {
+  const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i, KEY = /[A-Za-z0-9_-]{32,}/, MONEY = /\\\$\s?-?[\d,]+(\.\d+)?/,
+        BAL = /balance|credit/i, RATE = /\/\s*h(r|our)?\b/i;
+  const blur = el => { if (el && el.style && el.style.filter !== 'blur(8px)') el.style.filter = 'blur(8px)'; };
+  const sweep = () => {
+    if (!document.body) return;
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      const t = n.nodeValue || '', el = n.parentElement;
+      if (!el || !t.trim()) continue;
+      if (EMAIL.test(t) || KEY.test(t)) { blur(el); continue; }
+      if (!MONEY.test(t) || RATE.test(t)) continue;
+      for (let a = el, i = 0; a && i < 4; a = a.parentElement, i++) {
+        const at = a.textContent || '';
+        if (BAL.test(at) && at.length < 80) { blur(el); break; }
+      }
     }
+    for (const el of document.querySelectorAll('input')) if (EMAIL.test(el.value) || KEY.test(el.value)) blur(el);
+    for (const s of extra) if (s) document.querySelectorAll(s).forEach(blur);
+  };
+  sweep();
+  if (!window.__cwnBlur) {
+    let q = 0;
+    window.__cwnBlur = new MutationObserver(() => { if (!q) q = requestAnimationFrame(() => { q = 0; sweep(); }); });
+    window.__cwnBlur.observe(document, { subtree: true, childList: true, characterData: true });
   }
-  for (const el of document.querySelectorAll('input')) if (EMAIL.test(el.value) || KEY.test(el.value)) blur(el);
-  for (const s of extra) if (s) document.querySelectorAll(s).forEach(blur);
-}, '${BLUR_SELECTORS:-}'.split(',')); }"
+}"
+BLUR_SEL="'${BLUR_SELECTORS:-}'.split(',')"
+BLUR_JS="async page => { await page.evaluate($BLUR_FN, $BLUR_SEL); }"
+BLUR_INIT_JS="async page => { await page.addInitScript($BLUR_FN, $BLUR_SEL); }"
 
 OVERLAY_JS="async page => { await page.evaluate((nonce) => {
   let d = document.getElementById('__cwn_clock');
@@ -67,7 +88,8 @@ state_outside_git() {
 }
 vast_open() { # $1 session
   "${PW[@]}" -s="$1" open >/dev/null && "${PW[@]}" -s="$1" resize 1280 720 >/dev/null \
-    && "${PW[@]}" -s="$1" state-load "$VAST_STATE" >/dev/null || die "cannot open browser session $1"
+    && "${PW[@]}" -s="$1" state-load "$VAST_STATE" >/dev/null \
+    && "${PW[@]}" -s="$1" run-code "$BLUR_INIT_JS" >/dev/null || die "cannot open browser session $1"
 }
 vast_shot() { # $1 session · $2 url · $3 out.png
   "${PW[@]}" -s="$1" goto "$2" >/dev/null || return 1
@@ -75,17 +97,39 @@ vast_shot() { # $1 session · $2 url · $3 out.png
   "${PW[@]}" -s="$1" run-code "$BLUR_JS" >/dev/null || return 1
   "${PW[@]}" -s="$1" screenshot --filename="$3" >/dev/null && [ -s "$3" ]
 }
-to_jpg() { # $1 in.png · $2 out.jpg · JPEG 1280 px, quality 70 or lower until <= 150 KB
-  local q=70
-  while :; do
-    ffmpeg -y -loglevel error -i "$1" -vf scale=1280:-2 -q:v $(( (100-q)/3+2 )) "$2" || return 1
-    [ "$(stat -c %s "$2")" -le 153600 ] || [ $q -le 40 ] && break
-    q=$((q-10))
+to_jpg() { # $1 in.png · $2 out.jpg · 1280 px, JPEG quality 70 (lower only if > 150 KB) · written atomically
+  python -X utf8 - "$1" "$2" <<'PY'
+import io, os, sys
+from PIL import Image
+im = Image.open(sys.argv[1]).convert("RGB")
+if im.width != 1280:
+    im = im.resize((1280, round(im.height * 1280 / im.width / 2) * 2), Image.LANCZOS)
+for q in (70, 60, 50, 40):
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=q)
+    if buf.tell() <= 153600:
+        break
+with open(sys.argv[2] + ".part", "wb") as f:
+    f.write(buf.getvalue())
+os.replace(sys.argv[2] + ".part", sys.argv[2])
+PY
+}
+ssh_do() { ssh -p "$SSH_PORT" -o ConnectTimeout=10 -o BatchMode=yes "$SSH_TARGET" "$@"; }
+copy_up() { # $1 local file · $2 remote path · returns the scp status
+  [ -n "${SSH_TARGET:-}" ] || return 0
+  scp -q -P "$SSH_PORT" -o ConnectTimeout=10 -o BatchMode=yes "$1" "$SSH_TARGET:$2" && return 0
+  echo "scp failed: $1 -> $2 (retried on the next pass)" >&2; return 1
+}
+upload_pending() { # $1 dir · $2 prefix · send every frame not listed in $1/.sent
+  local f
+  for f in "$1/$2"_*.jpg; do
+    [ -e "$f" ] || continue
+    grep -qxF "${f##*/}" "$1/.sent" 2>/dev/null && continue
+    copy_up "$f" "$REMOTE_TL/frames/" && echo "${f##*/}" >> "$1/.sent"
   done
 }
-copy_up() { # $1 local file · $2 remote path
-  [ -n "${SSH_TARGET:-}" ] || return 0
-  scp -q -P "$SSH_PORT" -o ConnectTimeout=10 "$1" "$SSH_TARGET:$2" || echo "scp failed: $1 -> $2" >&2
+phase_now() { # live phase from the dashboard (JSON "phase": "x" or HTML "phase <b>x</b>"); empty if unreachable
+  curl -s -m 5 "$PHASE_URL" | grep -oE 'phase"?:? *(<b[^>]*>)?"?[a-z]+' | head -1 | grep -oE '[a-z]+$'
 }
 
 case "${1:-}" in
@@ -105,25 +149,45 @@ probe)
 run)
   P="${2:-train}"; D="${3:-frames}"; mkdir -p "$D"
   need_state; state_outside_git
-  trap '"${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1; rm -rf "$PW_HOME"' EXIT
+  if [ -n "${SSH_TARGET:-}" ]; then  # scp does not create folders: without this every frame would fail
+    ssh_do "mkdir -p $REMOTE_TL/frames \$(dirname $VAST_REMOTE)" || die "cannot create the remote folders on $SSH_TARGET"
+  fi
+  tmp="$(mktemp -d)"; VPID=; UPID=
+  trap 'kill $VPID $UPID 2>/dev/null; "${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1; rm -rf "$PW_HOME" "$tmp"' EXIT
   vast_open vastrun
   "${PW[@]}" -s=dashrun open >/dev/null && "${PW[@]}" -s=dashrun resize 1280 720 >/dev/null || die "cannot open dashboard session"
-  tmp="$(mktemp -d)"; n=$(ls "$D"/${P}_*.jpg 2>/dev/null | wc -l)
-  while [ "$n" -lt "$MAX" ]; do
-    t0=$(date +%s)
+  while :; do  # panel 1: its own pace, never in the frame's path
+    t=$(date +%s)
     if vast_shot vastrun "$INST_URL" "$tmp/vast.png" && to_jpg "$tmp/vast.png" "$tmp/vast.jpg"; then
       copy_up "$tmp/vast.jpg" "$VAST_REMOTE"
     else echo "vast capture failed (dashboard keeps the previous vast.jpg)" >&2; fi
+    s=$(( IV - ($(date +%s) - t) )); [ $s -le 0 ] || sleep $s
+  done & VPID=$!
+  while :; do upload_pending "$D" "$P"; sleep 3; done & UPID=$!
+  n=$(ls "$D"/${P}_*.jpg 2>/dev/null | wc -l); took=0
+  while [ "$n" -lt "$MAX" ]; do
+    t0=$(date +%s); ph="$(phase_now)"
+    if [ -n "$ph" ] && [ "$ph" != "$P" ]; then
+      [ $took -gt 0 ] && { echo "phase is now $ph: $P capture done"; break; }
+      echo "$(date -u +%H:%M:%S) waiting for phase $P (now $ph)"; sleep 5; continue
+    fi
+    [ -n "$ph" ] || echo "phase unknown ($PHASE_URL unreachable): capturing anyway" >&2
     out="$(printf '%s/%s_%04d.jpg' "$D" "$P" $((n+1)))"
     if "${PW[@]}" -s=dashrun goto "$DASH_URL" >/dev/null && sleep 1.5 \
        && "${PW[@]}" -s=dashrun screenshot --filename="$tmp/dash.png" >/dev/null && to_jpg "$tmp/dash.png" "$out"; then
-      n=$((n+1)); copy_up "$out" "~/evidence/evidence/live/timelapse/frames/"
-      echo "$(date -u +%H:%M:%S) frame $out $(stat -c %s "$out") B"
+      n=$((n+1)); took=$((took+1)); echo "$(date -u +%H:%M:%S) frame $out $(stat -c %s "$out") B"
     else echo "dashboard capture failed" >&2; fi
     s=$(( IV - ($(date +%s) - t0) )); [ $s -le 0 ] || sleep $s
-  done ;;
+  done
+  kill $VPID $UPID 2>/dev/null; wait $VPID $UPID 2>/dev/null; VPID=; UPID=
+  upload_pending "$D" "$P"
+  left=0; for f in "$D/$P"_*.jpg; do [ -e "$f" ] && ! grep -qxF "${f##*/}" "$D/.sent" 2>/dev/null && left=$((left+1)); done
+  echo "$took frames this run · not uploaded: $left" ;;
 video)
   P="${2:-train}"; D="${3:-frames}"
+  if [ -n "${SSH_TARGET:-}" ]; then
+    exec ssh -p "$SSH_PORT" -o BatchMode=yes "$SSH_TARGET" "cd $REMOTE_TL && ffmpeg -y -loglevel error -framerate 1 -i frames/${P}_%04d.jpg -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p $P.mp4 && ls -l $P.mp4 && ls frames/${P}_*.jpg | wc -l"
+  fi
   exec ffmpeg -y -framerate 1 -i "$D/${P}_%04d.jpg" -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p "$D/../$P.mp4" ;;
 backcheck)
   OUT="${2:-vast_backcheck.mp4}"; need_state; state_outside_git
@@ -140,5 +204,5 @@ backcheck)
   ffmpeg -y -loglevel error -i "$tmp/back.webm" -t 60 -vf "scale=1280:720" -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p "$OUT" \
     || die "ffmpeg failed"
   echo "$OUT $(stat -c %s "$OUT") B · $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT") s" ;;
-*) sed -n '2,20p' "$0"; exit 2 ;;
+*) sed -n '2,22p' "$0"; exit 2 ;;
 esac

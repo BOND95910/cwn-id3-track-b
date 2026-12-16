@@ -22,3 +22,8 @@ playwright-report/
 
 # playwright-cli page snapshots hold raw page text (Vast pages unblurred); never commit them from the repo root
 /.playwright-cli/
+
+# capture.sh output (Vast screenshots, timelapse frames, videos): never commit
+probe-*.png
+frames/
+*.mp4
