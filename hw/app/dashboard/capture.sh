@@ -69,6 +69,10 @@ BLUR_FN="(extra) => {
 BLUR_SEL="'${BLUR_SELECTORS:-}'.split(',')"
 BLUR_JS="async page => { await page.evaluate($BLUR_FN, $BLUR_SEL); }"
 BLUR_INIT_JS="async page => { await page.addInitScript($BLUR_FN, $BLUR_SEL); }"
+# README:683 needs the instance row (start, end, amount): at 1280x720 the Transaction History table sits below
+# the fold of the Billing page's inner scroll box, so bring its heading to the top before recording.
+ROWS_JS="async page => { await page.getByText('Transaction History', { exact: true }).first()
+  .evaluate(e => e.scrollIntoView({ block: 'start' }), null, { timeout: 5000 }); }"
 
 OVERLAY_JS="async page => { await page.evaluate((nonce) => {
   let d = document.getElementById('__cwn_clock');
@@ -193,6 +197,8 @@ backcheck)
   OUT="${2:-vast_backcheck.mp4}"; need_state; state_outside_git
   tmp="$(mktemp -d)"; vast_open vastback
   "${PW[@]}" -s=vastback goto "$BILL_URL" >/dev/null; sleep 4
+  "${PW[@]}" -s=vastback run-code "$ROWS_JS" | grep -q "^### Error" \
+    && echo "Transaction History not found: the video may miss the instance row" >&2
   "${PW[@]}" -s=vastback run-code "$BLUR_JS" >/dev/null; "${PW[@]}" -s=vastback run-code "$OVERLAY_JS" >/dev/null
   "${PW[@]}" -s=vastback video-start "$tmp/back.webm" --size 1280x720 >/dev/null || die "video-start failed"
   hold() { local end=$(( $(date +%s) + $1 )); while [ "$(date +%s)" -lt $end ]; do "${PW[@]}" -s=vastback run-code "$BLUR_JS" >/dev/null; sleep 1; done; }
