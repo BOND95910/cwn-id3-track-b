@@ -54,6 +54,7 @@ const md = `# BUG HUNT · ReceiptRush (ข้อ 8 · แทร็ก B) · ร�
 | BUG_MODE=1 (D5) | ${order.length} | ${n(b1, (s) => s === 'passed')} | ${n(b1, bad)} | ${n(b1, (s) => s === 'skipped')} |
 
 - ไม่ผ่านทั้ง 2 รอบ (ไม่นับเป็นบั๊กของ BUG_MODE): ${both.join(' · ') || '—'}
+- ยังไม่รัน 2 ข้อทั้ง 2 รอบคือ TC-M-1 · TC-M-2 (รอระยะ M) · รันภายหลังผ่านทั้ง 2 ข้อใน \`e2e/results-m.json\` (ตรวจไฟล์ผลระยะ M ที่ commit แล้ว ไม่ได้วัดกติกาของเว็บ) · TEST-REPORT จึงนับ D4 เป็นผ่าน 88 · ยังไม่รัน 0
 - **ไม่ผ่านเฉพาะ BUG_MODE=1: ${only1.length} ข้อ** ชี้ไปที่กติกา ${rules.join(' · ')}
 
 ## Test Case ที่ไม่ผ่านเฉพาะ BUG_MODE=1
