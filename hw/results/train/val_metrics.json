@@ -1,0 +1,24 @@
+{
+  "tag": "hw-3b-x8wala",
+  "source": "val_predictions.jsonl",
+  "baseline": {
+    "M": 100,
+    "json_valid": 100,
+    "total_exact": 93,
+    "items_exact": 74,
+    "json_valid_pct": 100.0,
+    "total_exact_pct": 93.0,
+    "items_exact_pct": 74.0,
+    "errors": 0
+  },
+  "trained": {
+    "M": 100,
+    "json_valid": 100,
+    "total_exact": 98,
+    "items_exact": 92,
+    "json_valid_pct": 100.0,
+    "total_exact_pct": 98.0,
+    "items_exact_pct": 92.0,
+    "errors": 0
+  }
+}

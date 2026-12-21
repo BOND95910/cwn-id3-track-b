@@ -105,11 +105,11 @@ export function multipart(names: string[], urgent: boolean, buf: (name: string) 
 
 export type SeedItem = { id: string; file_name: string };
 /** SEED(u, files, urgent?) — batches of <= 30 through POST /api/batches, every batch must be 201 */
-export async function seed(user: string, names: string[], urgent = false): Promise<SeedItem[]> {
+export async function seed(user: string, names: string[], urgent = false, buf?: (name: string) => Buffer): Promise<SeedItem[]> {
   const ctx = await apiAs(user);
   const items: SeedItem[] = [];
   for (let i = 0; i < names.length; i += 30) {
-    const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent) });
+    const r = await ctx.post('/api/batches', { multipart: multipart(names.slice(i, i + 30), urgent, buf) });
     expect(r.status(), `SEED ${user} batch ${i / 30 + 1}: ${await r.text()}`).toBe(201);
     items.push(...(await r.json()).items);
   }

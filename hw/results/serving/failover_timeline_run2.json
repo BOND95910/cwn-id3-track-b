@@ -1,0 +1,16 @@
+{
+  "tag": "hw-3b-x8wala",
+  "t0_utc": "2026-12-21T05:47:05.089Z",
+  "stop_utc": "2026-12-21T05:47:35.103Z",
+  "restart_utc": "2026-12-21T05:48:37.190Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 64,
+  "run": 2,
+  "duration_s": 90,
+  "stop_at_planned_s": 30,
+  "stop_at_s": 30.014,
+  "stop_cmd_rc": 0,
+  "restart_cmd_rc": 0
+}

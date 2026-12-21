@@ -1,0 +1,339 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-b\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "90-gpu-scenes.spec.ts"
+    ],
+    "configFile": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-b/hw/test/e2e/test-results-failover",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-failover",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 800
+            }
+          },
+          "trace": "off",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-gpu-failover.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "90-gpu-scenes.spec.ts",
+      "file": "90-gpu-scenes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "gpu-e2e · C1: 10 items of ORDER through the web, both GPU groups up",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 67,
+                    "column": 13
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:40:37.784Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 67,
+                        "column": 13
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-7af6607af7772c3c90b3",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 67,
+          "column": 13
+        },
+        {
+          "title": "gpu-load · /telemetry during load c3: counters of both GPU groups rise",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 115,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:40:37.785Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 115,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-f57a59d2a86cb30020c9",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 115,
+          "column": 14
+        },
+        {
+          "title": "gpu-failover · /telemetry seconds 25–45: GPU 1 group goes down, GPU 0 keeps serving",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 1200000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797831638011"
+                },
+                {
+                  "type": "t0",
+                  "description": "t0_ms=1797831658178 · picked up at t+0.8s"
+                },
+                {
+                  "type": "pre-window seed",
+                  "description": "3.1s"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797831682184"
+                },
+                {
+                  "type": "timeline",
+                  "description": "24.0s g1=d g0=d/59 | 25.1s g1=d g0=d/59 | 26.1s g1=d g0=d/59 | 27.2s g1=d g0=d/59 | 28.2s g1=d g0=d/59 | 29.2s g1=d g0=d/59 | 30.3s g1=d g0=d/59 | 31.3s g1=d g0=d/59 | 32.3s g1=d g0=d/59 | 33.4s g1=d g0=d/59 | 34.5s g1=d g0=d/59 | 35.5s g1=d g0=d/59 | 36.6s g1=d g0=d/60 | 37.7s g1=d g0=d/71 | 38.7s g1=d g0=d/76 | 39.7s g1=d g0=d/83 | 40.8s g1=d g0=d/83 | 41.9s g1=d g0=d/88 | 42.9s g1=d g0=d/95 | 44.0s g1=d g0=d/95 | 45.0s g1=d g0=d/99 | 46.2s g1=d g0=d/107 | 47.2s g1=d g0=d/111"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 68650,
+                  "error": {
+                    "message": "Error: GPU 1 group up before second 30\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: GPU 1 group up before second 30\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts:188:57",
+                    "location": {
+                      "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                      "column": 57,
+                      "line": 188
+                    },
+                    "snippet": " \u001b[90m 186 |\u001b[39m   }\n \u001b[90m 187 |\u001b[39m   note(\u001b[32m'timeline'\u001b[39m\u001b[33m,\u001b[39m seen\u001b[33m.\u001b[39mjoin(\u001b[32m' | '\u001b[39m))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 188 |\u001b[39m   expect(g1UpBefore\u001b[33m,\u001b[39m \u001b[32m'GPU 1 group up before second 30'\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 189 |\u001b[39m   expect(g1DownAfter\u001b[33m,\u001b[39m \u001b[32m'GPU 1 group down between seconds 30 and 45'\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m 190 |\u001b[39m   expect(g0After\u001b[33m,\u001b[39m \u001b[32m'GPU 0 group keeps serving'\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(g0Before)\u001b[33m;\u001b[39m\n \u001b[90m 191 |\u001b[39m })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "column": 57,
+                        "line": 188
+                      },
+                      "message": "Error: GPU 1 group up before second 30\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  186 |   }\n  187 |   note('timeline', seen.join(' | '));\n> 188 |   expect(g1UpBefore, 'GPU 1 group up before second 30').toBeTruthy();\n      |                                                         ^\n  189 |   expect(g1DownAfter, 'GPU 1 group down between seconds 30 and 45').toBeTruthy();\n  190 |   expect(g0After, 'GPU 0 group keeps serving').toBeGreaterThan(g0Before);\n  191 | });\n    at C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts:188:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:40:37.785Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797831638011"
+                    },
+                    {
+                      "type": "t0",
+                      "description": "t0_ms=1797831658178 · picked up at t+0.8s"
+                    },
+                    {
+                      "type": "pre-window seed",
+                      "description": "3.1s"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797831682184"
+                    },
+                    {
+                      "type": "timeline",
+                      "description": "24.0s g1=d g0=d/59 | 25.1s g1=d g0=d/59 | 26.1s g1=d g0=d/59 | 27.2s g1=d g0=d/59 | 28.2s g1=d g0=d/59 | 29.2s g1=d g0=d/59 | 30.3s g1=d g0=d/59 | 31.3s g1=d g0=d/59 | 32.3s g1=d g0=d/59 | 33.4s g1=d g0=d/59 | 34.5s g1=d g0=d/59 | 35.5s g1=d g0=d/59 | 36.6s g1=d g0=d/60 | 37.7s g1=d g0=d/71 | 38.7s g1=d g0=d/76 | 39.7s g1=d g0=d/83 | 40.8s g1=d g0=d/83 | 41.9s g1=d g0=d/88 | 42.9s g1=d g0=d/95 | 44.0s g1=d g0=d/95 | 45.0s g1=d g0=d/99 | 46.2s g1=d g0=d/107 | 47.2s g1=d g0=d/111"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-failover\\90-gpu-scenes-gpu-failover-79030-es-down-GPU-0-keeps-serving\\video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-failover\\90-gpu-scenes-gpu-failover-79030-es-down-GPU-0-keeps-serving\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "column": 57,
+                    "line": 188
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-21b02806ad2de597989f",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 152,
+          "column": 18
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T05:40:37.429Z",
+    "duration": 69271.215,
+    "expected": 0,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

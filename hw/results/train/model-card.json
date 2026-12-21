@@ -1,0 +1,38 @@
+{
+  "tag": "hw-3b-x8wala",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "train_seconds": 787.6,
+  "best_epoch": 3,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "b0f6122121e54bb0ac513f9792f33d3a11e47614a6e44ce5f752ae10fd1606bc",
+      "bytes": 64320455
+    }
+  ],
+  "selected_checkpoint": "epoch-3",
+  "served_model_name": "receiptrush-vlm",
+  "method": "lora",
+  "gpus": 2,
+  "val_metrics_selected": {
+    "val_loss": 0.033444,
+    "json_valid_pct": 100.0,
+    "total_exact_pct": 98.0,
+    "items_exact_pct": 91.0,
+    "M": 100
+  },
+  "adapter_contents": [
+    {
+      "name": "adapter_config.json",
+      "sha256": "86fba5c0e58ab94ddd33e2629fd1d4a96c3c2043c3fe4455813c4e4755820db2",
+      "bytes": 1224
+    },
+    {
+      "name": "adapter_model.safetensors",
+      "sha256": "631b0c222d3a717760f2de2887c9a140d36899840ba3d1cd68018ca752cfe16e",
+      "bytes": 69788264
+    }
+  ],
+  "prompt_sha256": "f8d8290e4c877af973f8482bfb4fff63b110ac18a5aa0f743497c9cfdee62f01",
+  "serve": "vllm serve Qwen/Qwen3-VL-2B-Instruct --enable-lora --max-lora-rank 16 --lora-modules receiptrush-vlm=<adapter/>"
+}

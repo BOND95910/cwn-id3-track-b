@@ -21,7 +21,10 @@
 //   GIF               node make-gifs.mjs results-gpu-<scene>.json   -> evidence/gif/gpu-<scene>.gif (title's first word)
 //
 // Every scene checks the build-stamp: STUDENT_TAG (machine label) · AI_MODE gpu · Vast instance id.
-// GPU_SCENE_MOCK=1 (rehearsal against the mock stack only) skips the AI_MODE=gpu and instance-id checks; nothing else.
+// GPU_SCENE_MOCK=1 (rehearsal against the mock stack only) skips the AI_MODE=gpu and instance-id checks and seeds the
+// 98-byte fixture (mock reads only the file name). The real VLM answers that fixture with HTTP 400 (seen 21 Dec: every
+// row went `down`), so load and failover need SEED_DIR=<real receipt JPEGs> in GPU mode: public training images, never
+// the hidden set; the fixture file names are kept, the bytes come from SEED_DIR in turn.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -32,6 +35,14 @@ const SCENE = process.env.GPU_SCENE ?? '';
 const scene = (name: string) => (SCENE === name ? test : test.skip);
 const MOCK = process.env.GPU_SCENE_MOCK === '1';
 const VAST_ID = process.env.VAST_INSTANCE_ID ?? '';
+const SEED_DIR = process.env.SEED_DIR ?? '';
+const SEED = SEED_DIR ? fs.readdirSync(SEED_DIR).filter((n) => /\.jpe?g$/i.test(n)).map((n) => path.join(SEED_DIR, n)) : [];
+let seedNext = 0;
+function real(): ((name: string) => Buffer) | undefined {
+  if (MOCK) return undefined;
+  expect(SEED.length, 'SEED_DIR has real receipt JPEGs (GPU mode)').toBeGreaterThan(0);
+  return () => fs.readFileSync(SEED[seedNext++ % SEED.length]);
+}
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
 const note = (type: string, description: string) => test.info().annotations.push({ type, description });
 
@@ -118,7 +129,7 @@ scene('load')('gpu-load · /telemetry during load c3: counters of both GPU group
   await page.goto('/telemetry'); // refreshes itself every second
   rec();
   const before = groups(await upstreamRows(page));
-  await seed('staff1', range(1, 40, (i) => B(`load${pad(i, 2)}`)));
+  await seed('staff1', range(1, 40, (i) => B(`load${pad(i, 2)}`)), false, real());
   let after = before;
   for (const end = Date.now() + 120_000; Date.now() < end; await sleep(1000)) {
     after = groups(await upstreamRows(page));
@@ -158,7 +169,7 @@ scene('failover')('gpu-failover · /telemetry seconds 25–45: GPU 1 group goes 
   expect(s(), 't0 picked up by t+10 s (fresh t0 file, scene started before failover.py)').toBeLessThan(10);
   expect(s(), 't0 not in the future (PC clock vs box clock)').toBeGreaterThan(-5);
   await sleep(t0 + 3_000 - Date.now()); // answers before ~t+4 could turn a row down (rule b) before second 30
-  await seed('staff1', range(1, 8, (i) => B(`fo0_${i}`)));
+  await seed('staff1', range(1, 8, (i) => B(`fo0_${i}`)), false, real());
   note('pre-window seed', `${s().toFixed(1)}s`);
   // the page stays blank until here: make-gifs.mjs starts the GIF at the rec() mark
   await sleep(t0 + 21_000 - Date.now());
@@ -171,7 +182,7 @@ scene('failover')('gpu-failover · /telemetry seconds 25–45: GPU 1 group goes 
   while (s() < 48) {
     if (s() >= 34 + 3 * batch) {
       const b = ++batch;
-      await seed('staff1', range(1, 4, (i) => B(`fo${b}_${i}`)));
+      await seed('staff1', range(1, 4, (i) => B(`fo${b}_${i}`)), false, real());
     }
     const g = groups(await upstreamRows(page));
     const at = s();

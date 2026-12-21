@@ -1,0 +1,310 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-b\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "90-gpu-scenes.spec.ts"
+    ],
+    "configFile": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-b/hw/test/e2e/test-results-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-e2e",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 800
+            }
+          },
+          "trace": "off",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-gpu-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "90-gpu-scenes.spec.ts",
+      "file": "90-gpu-scenes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "gpu-e2e · C1: 10 items of ORDER through the web, both GPU groups up",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797832353578"
+                },
+                {
+                  "type": "order10",
+                  "description": "5125c881 dbb0c303 1577c06c c47e751e 9a467da7 d8dbc09f f003e7c8 2d508c3e 2048db43 f540eadd"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797832353933"
+                },
+                {
+                  "type": "e2e-rows",
+                  "description": "[{\"item\":\"5125c881.jpg\",\"status\":\"OK\",\"request_id\":\"015e6de3f2f58425edef9b7ef69a559e\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"dbb0c303.jpg\",\"status\":\"OK\",\"request_id\":\"ebad9f3f49668f1850d890a7b5053e70\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"1577c06c.jpg\",\"status\":\"WARN\",\"request_id\":\"031922055275954b29495ed6b9281969\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"c47e751e.jpg\",\"status\":\"WARN\",\"request_id\":\"a981baa69968717870e96954e282f444\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"9a467da7.jpg\",\"status\":\"OK\",\"request_id\":\"2007454f2cf46a62080386dcdd80615f\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"d8dbc09f.jpg\",\"status\":\"OK\",\"request_id\":\"97fc994271a966033ae7cbfa9486fc24\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"f003e7c8.jpg\",\"status\":\"WARN\",\"request_id\":\"1576acecc30b031cfb8568669983abb5\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"2d508c3e.jpg\",\"status\":\"OK\",\"request_id\":\"f0f5664979f6853936acb0ad49b9b99b\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"2048db43.jpg\",\"status\":\"OK\",\"request_id\":\"bee744f389825cc66a2cbdc99c88bd4d\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"f540eadd.jpg\",\"status\":\"OK\",\"request_id\":\"ded3aad9e5a624796648bd9192b3c644\",\"upstream\":\"127.0.0.1:8002\"}]"
+                },
+                {
+                  "type": "upstreams",
+                  "description": "{\"g0\":[{\"upstream\":\"127.0.0.1:8001\",\"state\":\"up\",\"count\":173}],\"g1\":[{\"upstream\":\"127.0.0.1:8002\",\"state\":\"up\",\"count\":109}]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:52:33.392Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797832353578"
+                    },
+                    {
+                      "type": "order10",
+                      "description": "5125c881 dbb0c303 1577c06c c47e751e 9a467da7 d8dbc09f f003e7c8 2d508c3e 2048db43 f540eadd"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797832353933"
+                    },
+                    {
+                      "type": "e2e-rows",
+                      "description": "[{\"item\":\"5125c881.jpg\",\"status\":\"OK\",\"request_id\":\"015e6de3f2f58425edef9b7ef69a559e\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"dbb0c303.jpg\",\"status\":\"OK\",\"request_id\":\"ebad9f3f49668f1850d890a7b5053e70\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"1577c06c.jpg\",\"status\":\"WARN\",\"request_id\":\"031922055275954b29495ed6b9281969\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"c47e751e.jpg\",\"status\":\"WARN\",\"request_id\":\"a981baa69968717870e96954e282f444\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"9a467da7.jpg\",\"status\":\"OK\",\"request_id\":\"2007454f2cf46a62080386dcdd80615f\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"d8dbc09f.jpg\",\"status\":\"OK\",\"request_id\":\"97fc994271a966033ae7cbfa9486fc24\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"f003e7c8.jpg\",\"status\":\"WARN\",\"request_id\":\"1576acecc30b031cfb8568669983abb5\",\"upstream\":\"127.0.0.1:8002\"},{\"item\":\"2d508c3e.jpg\",\"status\":\"OK\",\"request_id\":\"f0f5664979f6853936acb0ad49b9b99b\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"2048db43.jpg\",\"status\":\"OK\",\"request_id\":\"bee744f389825cc66a2cbdc99c88bd4d\",\"upstream\":\"127.0.0.1:8001\"},{\"item\":\"f540eadd.jpg\",\"status\":\"OK\",\"request_id\":\"ded3aad9e5a624796648bd9192b3c644\",\"upstream\":\"127.0.0.1:8002\"}]"
+                    },
+                    {
+                      "type": "upstreams",
+                      "description": "{\"g0\":[{\"upstream\":\"127.0.0.1:8001\",\"state\":\"up\",\"count\":173}],\"g1\":[{\"upstream\":\"127.0.0.1:8002\",\"state\":\"up\",\"count\":109}]}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-e2e\\90-gpu-scenes-gpu-e2e-·-C1-ebf83--the-web-both-GPU-groups-up\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-7af6607af7772c3c90b3",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 78,
+          "column": 13
+        },
+        {
+          "title": "gpu-load · /telemetry during load c3: counters of both GPU groups rise",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 126,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:52:46.600Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 126,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-f57a59d2a86cb30020c9",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 126,
+          "column": 14
+        },
+        {
+          "title": "gpu-failover · /telemetry seconds 25–45: GPU 1 group goes down, GPU 0 keeps serving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "location": {
+                    "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                    "line": 163,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T05:52:46.601Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "location": {
+                        "file": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\90-gpu-scenes.spec.ts",
+                        "line": 163,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "33efb2f52737c4a9ae88-21b02806ad2de597989f",
+          "file": "90-gpu-scenes.spec.ts",
+          "line": 163,
+          "column": 18
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T05:52:33.042Z",
+    "duration": 13621.754,
+    "expected": 1,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

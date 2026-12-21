@@ -1,0 +1,55 @@
+[loadgen 2026-12-21T05:10:27.158Z] config=c1 model=receiptrush-vlm items=100 image_size=1024 levels=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512] target=127.0.0.1:8080 (bodies ready in 3.5s)
+[loadgen 2026-12-21T05:10:27.158Z] level n=1 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:11:37.318Z] level n=1 run=1 PASS · counted 82 (sent 95) · err 0 (0.00%) · ttft p95 150 ms · speed p5 145.30 tok/s · 1.37 req/s · 125.2 tok/s · upstreams {'127.0.0.1:8001': 95}
+[loadgen 2026-12-21T05:11:37.319Z] level n=2 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:12:48.205Z] level n=2 run=1 PASS · counted 83 (sent 97) · err 0 (0.00%) · ttft p95 1742 ms · speed p5 145.47 tok/s · 1.38 req/s · 135.2 tok/s · upstreams {'127.0.0.1:8001': 97}
+[loadgen 2026-12-21T05:12:48.205Z] level n=4 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:14:02.986Z] level n=4 run=1 FAIL · counted 92 (sent 109) · err 0 (0.00%) · ttft p95 3953 ms · speed p5 145.19 tok/s · 1.53 req/s · 137.4 tok/s · upstreams {'127.0.0.1:8001': 109}
+[loadgen 2026-12-21T05:14:02.986Z] level n=8 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:15:17.999Z] level n=8 run=1 FAIL · counted 100 (sent 121) · err 0 (0.00%) · ttft p95 6121 ms · speed p5 144.08 tok/s · 1.67 req/s · 125.2 tok/s · upstreams {'127.0.0.1:8001': 121}
+[loadgen 2026-12-21T05:15:17.999Z] stop: 2 levels in a row failed the SLO (last n=8)
+[loadgen 2026-12-21T05:15:18.005Z] c1 capacity = 2 · /root/hw/results/serving/summary.json
+[loadgen 2026-12-21T05:16:21.700Z] config=c2 model=receiptrush-vlm items=100 image_size=1024 levels=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512] target=127.0.0.1:8080 (bodies ready in 3.5s)
+[loadgen 2026-12-21T05:16:21.703Z] level n=1 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:17:32.212Z] level n=1 run=1 PASS · counted 81 (sent 96) · err 0 (0.00%) · ttft p95 149 ms · speed p5 146.09 tok/s · 1.35 req/s · 124.1 tok/s · upstreams {'127.0.0.1:8001': 96}
+[loadgen 2026-12-21T05:17:32.213Z] level n=2 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:18:42.337Z] level n=2 run=1 PASS · counted 161 (sent 190) · err 0 (0.00%) · ttft p95 98 ms · speed p5 118.31 tok/s · 2.68 req/s · 246.9 tok/s · upstreams {'127.0.0.1:8001': 190}
+[loadgen 2026-12-21T05:18:42.338Z] level n=4 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:19:52.679Z] level n=4 run=1 PASS · counted 298 (sent 352) · err 0 (0.00%) · ttft p95 95 ms · speed p5 112.90 tok/s · 4.97 req/s · 473.0 tok/s · upstreams {'127.0.0.1:8001': 352}
+[loadgen 2026-12-21T05:19:52.679Z] level n=8 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:21:03.352Z] level n=8 run=1 PASS · counted 424 (sent 500) · err 0 (0.00%) · ttft p95 163 ms · speed p5 78.43 tok/s · 7.07 req/s · 700.2 tok/s · upstreams {'127.0.0.1:8001': 500}
+[loadgen 2026-12-21T05:21:03.353Z] level n=16 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:22:14.779Z] level n=16 run=1 PASS · counted 561 (sent 668) · err 0 (0.00%) · ttft p95 188 ms · speed p5 52.76 tok/s · 9.35 req/s · 966.1 tok/s · upstreams {'127.0.0.1:8001': 668}
+[loadgen 2026-12-21T05:22:14.780Z] level n=32 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:23:26.937Z] level n=32 run=1 PASS · counted 701 (sent 835) · err 0 (0.00%) · ttft p95 277 ms · speed p5 36.84 tok/s · 11.68 req/s · 1256.8 tok/s · upstreams {'127.0.0.1:8001': 835}
+[loadgen 2026-12-21T05:23:26.938Z] level n=64 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:24:39.607Z] level n=64 run=1 PASS · counted 842 (sent 998) · err 0 (0.00%) · ttft p95 414 ms · speed p5 20.06 tok/s · 14.03 req/s · 1349.3 tok/s · upstreams {'127.0.0.1:8001': 998}
+[loadgen 2026-12-21T05:24:39.608Z] level n=128 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:25:53.309Z] level n=128 run=1 FAIL · counted 995 (sent 1185) · err 0 (0.00%) · ttft p95 1054 ms · speed p5 11.08 tok/s · 16.58 req/s · 1480.9 tok/s · upstreams {'127.0.0.1:8001': 1185}
+[loadgen 2026-12-21T05:25:53.310Z] level n=256 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:27:08.055Z] level n=256 run=1 FAIL · counted 1334 (sent 1658) · err 0 (0.00%) · ttft p95 1274 ms · speed p5 7.36 tok/s · 22.23 req/s · 1998.5 tok/s · upstreams {'127.0.0.1:8001': 1658}
+[loadgen 2026-12-21T05:27:08.055Z] stop: 2 levels in a row failed the SLO (last n=256)
+[loadgen 2026-12-21T05:27:08.144Z] c2 capacity = 64 · /root/hw/results/serving/summary.json
+[loadgen 2026-12-21T05:28:06.706Z] config=c3 model=receiptrush-vlm items=100 image_size=1024 levels=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512] target=127.0.0.1:8080 (bodies ready in 3.3s)
+[loadgen 2026-12-21T05:28:06.741Z] level n=1 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:29:17.332Z] level n=1 run=1 PASS · counted 79 (sent 94) · err 0 (0.00%) · ttft p95 179 ms · speed p5 144.05 tok/s · 1.32 req/s · 122.2 tok/s · upstreams {'127.0.0.1:8002': 46, '127.0.0.1:8001': 48}
+[loadgen 2026-12-21T05:29:17.333Z] level n=2 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:30:27.573Z] level n=2 run=1 PASS · counted 162 (sent 193) · err 0 (0.00%) · ttft p95 145 ms · speed p5 137.18 tok/s · 2.70 req/s · 246.9 tok/s · upstreams {'127.0.0.1:8002': 97, '127.0.0.1:8001': 96}
+[loadgen 2026-12-21T05:30:27.575Z] level n=4 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:31:37.677Z] level n=4 run=1 PASS · counted 315 (sent 371) · err 0 (0.00%) · ttft p95 152 ms · speed p5 117.99 tok/s · 5.25 req/s · 485.8 tok/s · upstreams {'127.0.0.1:8001': 186, '127.0.0.1:8002': 185}
+[loadgen 2026-12-21T05:31:37.687Z] level n=8 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:32:48.831Z] level n=8 run=1 PASS · counted 532 (sent 631) · err 0 (0.00%) · ttft p95 132 ms · speed p5 101.90 tok/s · 8.87 req/s · 874.1 tok/s · upstreams {'127.0.0.1:8001': 311, '127.0.0.1:8002': 320}
+[loadgen 2026-12-21T05:32:48.832Z] level n=16 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:34:01.184Z] level n=16 run=1 PASS · counted 851 (sent 1010) · err 0 (0.00%) · ttft p95 149 ms · speed p5 77.66 tok/s · 14.18 req/s · 1420.1 tok/s · upstreams {'127.0.0.1:8001': 516, '127.0.0.1:8002': 494}
+[loadgen 2026-12-21T05:34:01.187Z] level n=32 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:35:13.344Z] level n=32 run=1 PASS · counted 1128 (sent 1331) · err 0 (0.00%) · ttft p95 193 ms · speed p5 55.49 tok/s · 18.80 req/s · 1945.8 tok/s · upstreams {'127.0.0.1:8001': 677, '127.0.0.1:8002': 654}
+[loadgen 2026-12-21T05:35:13.345Z] level n=64 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:36:25.381Z] level n=64 run=1 PASS · counted 1423 (sent 1686) · err 0 (0.00%) · ttft p95 256 ms · speed p5 33.66 tok/s · 23.72 req/s · 2306.0 tok/s · upstreams {'127.0.0.1:8001': 849, '127.0.0.1:8002': 837}
+[loadgen 2026-12-21T05:36:25.383Z] level n=128 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:37:38.131Z] level n=128 run=1 PASS · counted 1762 (sent 2095) · err 0 (0.00%) · ttft p95 603 ms · speed p5 19.43 tok/s · 29.37 req/s · 2657.9 tok/s · upstreams {'127.0.0.1:8002': 1046, '127.0.0.1:8001': 1049}
+[loadgen 2026-12-21T05:37:38.133Z] level n=256 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:38:51.730Z] level n=256 run=1 FAIL · counted 1957 (sent 2426) · err 0 (0.00%) · ttft p95 1143 ms · speed p5 11.05 tok/s · 32.62 req/s · 2947.3 tok/s · upstreams {'127.0.0.1:8001': 1225, '127.0.0.1:8002': 1201}
+[loadgen 2026-12-21T05:38:51.732Z] level n=512 run=1 start (warm-up 10s + measure 60s)
+[loadgen 2026-12-21T05:40:06.645Z] level n=512 run=1 FAIL · counted 2243 (sent 2907) · err 0 (0.00%) · ttft p95 1314 ms · speed p5 6.08 tok/s · 37.38 req/s · 3256.1 tok/s · upstreams {'127.0.0.1:8001': 1487, '127.0.0.1:8002': 1420}
+[loadgen 2026-12-21T05:40:06.646Z] stop: 2 levels in a row failed the SLO (last n=512)
+[loadgen 2026-12-21T05:40:06.873Z] c3 capacity = 128 · /root/hw/results/serving/summary.json
