@@ -1,0 +1,242 @@
+{
+  "config": {
+    "argv": [
+      "C:\\nvm4w\\nodejs\\node.exe",
+      "C:\\src\\cwn-track-b\\hw\\test\\e2e\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "receiptrush.spec.ts",
+      "-g",
+      "TC-M-"
+    ],
+    "configFile": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\playwright.config.ts",
+    "rootDir": "C:/src/cwn-track-b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/src/cwn-track-b/hw/test/e2e/test-results-m",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/src/cwn-track-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/.*\\.spec\\.ts$/"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-m",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "snapshotDir": "C:\\src\\cwn-track-b\\hw\\test\\e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 300000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 800
+            }
+          },
+          "trace": "off",
+          "actionTimeout": 15000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "results-m.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "receiptrush.spec.ts",
+      "file": "receiptrush.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-M-1 train-config.json และ split.json ตามค่าประจำข้อ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797840678811"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797840678812"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T08:11:18.513Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797840678811"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797840678812"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-m\\receiptrush-TC-M-1-train-c-01235-ะ-split-json-ตามค่าประจำข้อ\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-de40629c8c69f1494fdc",
+          "file": "receiptrush.spec.ts",
+          "line": 768,
+          "column": 3
+        },
+        {
+          "title": "TC-M-2 model-card.json และเวลาเทรน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [
+                {
+                  "type": "video-t0",
+                  "description": "1797840683952"
+                },
+                {
+                  "type": "rec-start",
+                  "description": "1797840683952"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5203,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T08:11:23.834Z",
+                  "annotations": [
+                    {
+                      "type": "video-t0",
+                      "description": "1797840683952"
+                    },
+                    {
+                      "type": "rec-start",
+                      "description": "1797840683952"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "C:\\src\\cwn-track-b\\hw\\test\\e2e\\test-results-m\\receiptrush-TC-M-2-model-card-json-และเวลาเทรน\\video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a56b9abd880d177483c2-f1afcae2314c2125be89",
+          "file": "receiptrush.spec.ts",
+          "line": 768,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T08:11:17.986Z",
+    "duration": 11134.196,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

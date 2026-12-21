@@ -3,6 +3,7 @@
 // Reads: results.json + results-g5slow.json (D4 run) · results-run2.json + results-run2-g5slow.json (X5 repeat, optional)
 //        gif-meta.json (make-gifs.mjs) · env-up.json (env-up.sh) · classify.json (failure class per TC, hand-judged)
 //        report-notes.txt (free text appended) · ../TEST-PLAN.md (TC list, Must/Should, traceability)
+//        results-m.json (TC-M-1/2 run after phase M: fills only rows the D4 run skipped, marked as late)
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -52,6 +53,9 @@ function collect(files) {
 }
 const { res, meta } = collect(['results.json', 'results-g5slow.json']);
 const run2 = collect(['results-run2.json', 'results-run2-g5slow.json']).res;
+const late = collect(['results-m.json']).res;
+for (const [id, r] of Object.entries(late)) if (res[id]?.status === 'skipped' && r.status !== 'skipped') res[id] = { ...r, late: true };
+const lateIds = Object.keys(res).filter((id) => res[id].late);
 const gifs = read('gif-meta.json', {});
 const cls = read('classify.json', {});
 const envUp = read('env-up.json', null);
@@ -69,7 +73,7 @@ const rows = tcs.map((t) => {
   const g = gifs[t.id];
   const gif = r.status === 'skipped' ? '— (ยังไม่รัน)' : g ? `\`hw/${g.gif}\` (${(g.bytes / 1024).toFixed(0)} KB · ${g.seconds} s${g.speed > 1 ? ` · เร่ง ×${g.speed}` : ''})` : '**ไม่มี GIF**';
   const c = cls[t.id];
-  const why = failed(t.id) ? `${c ? `**${c.class}** · ${c.reason}` : '**ยังไม่จัดประเภท**'}<br>\`${r.err.replace(/\|/g, '\\|').slice(0, 220)}\`` : r.status === 'skipped' ? 'รอระยะ M (`test.skip`)' : '';
+  const why = failed(t.id) ? `${c ? `**${c.class}** · ${c.reason}` : '**ยังไม่จัดประเภท**'}<br>\`${r.err.replace(/\|/g, '\\|').slice(0, 220)}\`` : r.status === 'skipped' ? 'รอระยะ M (`test.skip`)' : r.late ? 'รันหลังระยะ M (`results-m.json`) จากไฟล์ที่ commit แล้ว' : '';
   return `| ${t.id} | ${t.level} | ${TH[r.status] ?? r.status} | ${(r.duration / 1000).toFixed(1)} | ${gif} | ${why} |`;
 });
 
@@ -91,7 +95,7 @@ const gifTotal = gifList.reduce((s, g) => s + g.bytes, 0);
 const gifOver = Object.entries(gifs).filter(([, g]) => g.bytes > 3 * 1024 * 1024 || g.seconds > 20.05).map(([k]) => k);
 const gifMax = gifList.reduce((m, g) => Math.max(m, g.bytes), 0);
 const run2Ids = Object.keys(run2);
-const diff = run2Ids.filter((id) => run2[id].status !== res[id]?.status);
+const diff = run2Ids.filter((id) => !res[id]?.late && run2[id].status !== res[id]?.status); // late rows were skipped in both D4 runs
 const trace = (heading, label) => {
   const tr = traceRows(heading);
   const miss = tr.filter((r) => !r.tcs.some(ok)).map((r) => `${r.key} (${r.tcs.map((id) => `${id} ${TH[res[id]?.status ?? 'missing']}`).join(', ')})`);
@@ -104,7 +108,7 @@ const met = (b) => (b ? '**ผ่าน**' : '**ไม่ผ่าน**');
 
 const exit = [
   `| X1 | Must ผ่าน 100% | ${mustOk}/${must} | ${met(mustOk === must)} |`,
-  `| X2 | Should ผ่าน ≥ 90% (≥ ${Math.ceil(should * 0.9)}/${should}) | ${shouldOk}/${should} (ยังไม่รัน ${shouldSkip}: TC-M-1 · TC-M-2 รอระยะ M) | ${shouldOk >= Math.ceil(should * 0.9) ? met(true) : shouldOk + shouldSkip >= Math.ceil(should * 0.9) ? `**ยังไม่ผ่าน** (ถ้า TC-M-1/2 ผ่านหลังระยะ M จะได้ ${shouldOk + shouldSkip}/${should})` : met(false)} |`,
+  `| X2 | Should ผ่าน ≥ 90% (≥ ${Math.ceil(should * 0.9)}/${should}) | ${shouldOk}/${should}${shouldSkip ? ` (ยังไม่รัน ${shouldSkip}: TC-M-1 · TC-M-2 รอระยะ M)` : lateIds.length ? ` (${lateIds.join(' · ')} รันหลังระยะ M)` : ''} | ${shouldOk >= Math.ceil(should * 0.9) ? met(true) : shouldOk + shouldSkip >= Math.ceil(should * 0.9) ? `**ยังไม่ผ่าน** (ถ้า TC-M-1/2 ผ่านหลังระยะ M จะได้ ${shouldOk + shouldSkip}/${should})` : met(false)} |`,
   `| X3 | ข้อบกพร่องรุนแรงสูงที่เปิด = 0 · ปานกลาง ≤ 2 | สูง ${highOpen.length}${highOpen.length ? ` (${highOpen.join(' · ')})` : ''} · ปานกลาง ${midOpen.length}${midOpen.length ? ` (${midOpen.join(' · ')})` : ''} · ต่ำ ${lowOpen.length}${lowOpen.length ? ` (${lowOpen.join(' · ')}: ไม่รั่วข้อมูล ผิดเฉพาะรหัส HTTP)` : ''} | ${met(highOpen.length === 0 && midOpen.length <= 2)} |`,
   `| X4 | ชุด 30 ใบ ≤ 60 วินาที · health ≤ 600 วินาที | TC-PERF-1 ${isNaN(perf) ? 'ไม่มีค่า' : `${perf} วินาที`} · health ${envUp ? `${envUp.seconds} วินาที` : 'ไม่มีค่า'} | ${met(perf <= 60 && envUp && envUp.seconds <= 600)} |`,
   `| X5 | รันชุดเต็ม 2 รอบ ผลตรงกัน 100% | ${run2Ids.length ? `รอบ 2 (\`results-run2*.json\` · ไม่บันทึกวิดีโอ): ${run2Ids.length - diff.length}/${run2Ids.length} ข้อได้ผลเดียวกับรอบ 1${diff.length ? ` · ต่าง: ${diff.join(' · ')}` : ''}` : 'ยังไม่ได้รันรอบที่ 2'} | ${met(run2Ids.length > 0 && diff.length === 0)} |`,

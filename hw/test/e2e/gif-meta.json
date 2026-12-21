@@ -614,5 +614,19 @@
   "seconds": 19.5,
   "speed": 9.83,
   "colors": 32
+ },
+ "TC-M-1": {
+  "gif": "evidence/gif/TC-M-1.gif",
+  "bytes": 100472,
+  "seconds": 4.7,
+  "speed": 1,
+  "colors": 128
+ },
+ "TC-M-2": {
+  "gif": "evidence/gif/TC-M-2.gif",
+  "bytes": 83542,
+  "seconds": 4.5,
+  "speed": 1,
+  "colors": 128
  }
 }
