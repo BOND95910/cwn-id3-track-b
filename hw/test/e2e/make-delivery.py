@@ -121,7 +121,7 @@ def main():
       f"รอบ D4 ผ่าน Must {d4_must_ok} จาก {len(tc_must)} (ไม่ผ่าน {', '.join(fixed)} ซึ่งแก้แล้วและรันซ้ำผ่าน)")
     w(f"- **Serving บน 2 GPU:** ความจุ c1 {s['c1']['capacity']} · c2 {s['c2']['capacity']} · c3 {s['c3']['capacity']} ผู้ใช้พร้อมกัน "
       f"(TTFT p95 ≤ {slo['ttft_p95_ms']} ms · ความเร็ว p5 ≥ {slo['speed_p5_tps']} token/s · error < {slo['error_rate_pct_lt']}%) · "
-      f"Failover {fo['n_users']} ผู้ใช้ error {fo_err} จาก {fo_req} คำขอ ({'ผ่าน' if fo['pass'] else 'ไม่ผ่าน'})")
+      f"Failover {fo['n_users']} ผู้ใช้ error ช่วง 0–30 / 30–40 / 40–90 วินาที = {fo['errors_0_30']} / {fo['errors_30_40']} / {fo['errors_40_90']} จาก {fo_req} คำขอ ({'ผ่าน' if fo['pass'] else 'ไม่ผ่าน'})")
     w(f"- **โมเดล:** `total_exact_pct` บน Validation {trained_v} เทียบ Baseline {base_v} ({gain_v:+.1f} จุด) · "
       f"บนชุดวัดผลลับ 2 โมเดลตอบ `total` ต่างกันเพียง {len(differ)} จาก {len(t)} ใบ และดูด้วยตาแล้วโมเดลที่เทรนตอบผิด {len(t_wrong)} ใบในนั้น "
       f"(Baseline ตอบถูก {len(b_right)} ใบ) → โมเดลที่เทรนดีกว่า Baseline ได้ไม่เกิน {gain_cap:+.1f} จุด ต่ำกว่าเกณฑ์ NFR-05 (+5.0)")
@@ -140,7 +140,7 @@ def main():
         if late & set(tcs):
             note.append(f"{' · '.join(sorted(late & set(tcs)))} รันหลังระยะ M (`results-m.json`)")
         if u == "US-19":
-            note.append(f"Failover บน GPU: error {fo_err} จาก {fo_req} คำขอ")
+            note.append(f"Failover บน GPU: error {fo_err} จาก {fo_req} คำขอ ทั้งหมดอยู่ในช่วง 30–40 วินาทีหลังหยุด GPU 1" if fo_err == fo["errors_30_40"] else f"Failover บน GPU: error {fo_err} จาก {fo_req} คำขอ")
         if u == "US-21":
             note.append("วัดบน GPU ในระยะ C: " + " · ".join(f"{c} TTFT p95 {lv_['ttft_p95_ms']} ms · p5 {lv_['speed_p5_tps']:.1f} token/s" for c, lv_ in cap.items()))
         if u == "US-22":
@@ -206,4 +206,5 @@ def main():
 
 
 if __name__ == "__main__":
+    assert expand("TC-G1-1–3 · TC-Q-1 · TC-G12-5") == ["TC-G1-1", "TC-G1-2", "TC-G1-3", "TC-Q-1", "TC-G12-5"]
     main()
