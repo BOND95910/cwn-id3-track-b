@@ -148,6 +148,8 @@ def cmd_run(a: argparse.Namespace) -> int:
     threads: list[threading.Thread] = []
 
     def on_start(t0: float) -> None:
+        # the gpu-failover scene's clock (FAILOVER_T0): item 10 guessed it from the launch time and missed run 1
+        print(f"failover t0_utc={lg.iso_ms(t0)} t0_ms={int(t0 * 1000)}", flush=True)
         th = threading.Thread(target=stopper, args=(t0,), daemon=True)
         th.start()
         threads.append(th)

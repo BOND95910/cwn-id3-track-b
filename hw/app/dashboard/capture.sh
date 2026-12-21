@@ -41,7 +41,7 @@ die() { echo "capture.sh: $*" >&2; exit 1; }
 # page that loads while the back-check video records is blurred from its first paint.
 BLUR_FN="(extra) => {
   const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i, KEY = /[A-Za-z0-9_-]{32,}/, MONEY = /\\\$\s?-?[\d,]+(\.\d+)?/,
-        BAL = /balance|credit/i, RATE = /\/\s*h(r|our)?\b/i;
+        BAL = /balance|credit/i, RATE = /\/\s*h(r|our)?\b/i, RUNWAY = /balance will reach|will reach \\\$/i;
   const blur = el => { if (el && el.style && el.style.filter !== 'blur(8px)') el.style.filter = 'blur(8px)'; };
   const sweep = () => {
     if (!document.body) return;
@@ -50,6 +50,7 @@ BLUR_FN="(extra) => {
       const t = n.nodeValue || '', el = n.parentElement;
       if (!el || !t.trim()) continue;
       if (EMAIL.test(t) || KEY.test(t)) { blur(el); continue; }
+      if (RUNWAY.test(t) || RUNWAY.test(el.textContent || '')) { blur(el); continue; }  // banner text is over 80 chars
       if (!MONEY.test(t) || RATE.test(t)) continue;
       for (let a = el, i = 0; a && i < 4; a = a.parentElement, i++) {
         const at = a.textContent || '';
@@ -90,14 +91,31 @@ state_outside_git() {
     && die "$VAST_STATE is inside a git repository; keep the storage state outside every repository"
   return 0
 }
+# Signed out, Vast sends /instances/ to /create/ (the GPU search page) with a Login button and a cookie banner
+# (checked 2026-12-21 with an empty storage state). On the item 10 run panel 1 showed that page for 15 frames and the
+# cookie banner for 3 more, so both are refused: the dashboard keeps its last good image and the log says what to do.
+# (The banner cannot be dismissed from here: its overlay swallows clicks and a dispatched click does not close it.)
+AUTH_JS="async page => {
+  if (await page.getByRole('button', { name: /reject non-essential/i }).first().isVisible().catch(() => false))
+    throw new Error('Vast cookie banner is open');
+  const login = page.getByRole('button', { name: /^log ?in\$/i }).or(page.getByRole('link', { name: /^log ?in\$/i }));
+  const path = new URL(page.url()).pathname;
+  if (!/^\\/(instances|billing)\\//.test(path) || await login.first().isVisible().catch(() => false))
+    throw new Error('Vast is signed out (page ' + path + ')');
+}"
 vast_open() { # $1 session
   "${PW[@]}" -s="$1" open >/dev/null && "${PW[@]}" -s="$1" resize 1280 720 >/dev/null \
     && "${PW[@]}" -s="$1" state-load "$VAST_STATE" >/dev/null \
     && "${PW[@]}" -s="$1" run-code "$BLUR_INIT_JS" >/dev/null || die "cannot open browser session $1"
 }
-vast_shot() { # $1 session · $2 url · $3 out.png
+vast_shot() { # $1 session · $2 url · $3 out.png · returns 2 when Vast is signed out
   "${PW[@]}" -s="$1" goto "$2" >/dev/null || return 1
   sleep 4
+  if "${PW[@]}" -s="$1" run-code "$AUTH_JS" | grep -q "^### Error"; then
+    echo "capture.sh: Vast is signed out or its cookie banner is open: run capture.sh login, sign in, reject the" \
+         "cookies, capture.sh login-save, then restart this" >&2
+    return 2
+  fi
   "${PW[@]}" -s="$1" run-code "$BLUR_JS" >/dev/null || return 1
   "${PW[@]}" -s="$1" screenshot --filename="$3" >/dev/null && [ -s "$3" ]
 }
@@ -159,6 +177,7 @@ run)
   tmp="$(mktemp -d)"; VPID=; UPID=
   trap 'kill $VPID $UPID 2>/dev/null; "${PW[@]}" -s=vastrun close >/dev/null 2>&1; "${PW[@]}" -s=dashrun close >/dev/null 2>&1; rm -rf "$PW_HOME" "$tmp"' EXIT
   vast_open vastrun
+  vast_shot vastrun "$INST_URL" "$tmp/vast.png" || die "panel 1 cannot show Vast Instances (signed out?): no frame taken"
   "${PW[@]}" -s=dashrun open >/dev/null && "${PW[@]}" -s=dashrun resize 1280 720 >/dev/null || die "cannot open dashboard session"
   while :; do  # panel 1: its own pace, never in the frame's path
     t=$(date +%s)
@@ -178,7 +197,10 @@ run)
     [ -n "$ph" ] || echo "phase unknown ($PHASE_URL unreachable): capturing anyway" >&2
     out="$(printf '%s/%s_%04d.jpg' "$D" "$P" $((n+1)))"
     if "${PW[@]}" -s=dashrun goto "$DASH_URL" >/dev/null && sleep 1.5 \
-       && "${PW[@]}" -s=dashrun screenshot --filename="$tmp/dash.png" >/dev/null && to_jpg "$tmp/dash.png" "$out"; then
+       && "${PW[@]}" -s=dashrun screenshot --filename="$tmp/dash.png" >/dev/null && to_jpg "$tmp/dash.png" "$tmp/frame.jpg"; then
+      ph="$(phase_now)"  # checked again after the shot: the frame must fall inside the phase (K15)
+      if [ -n "$ph" ] && [ "$ph" != "$P" ]; then echo "phase became $ph during the shot: frame dropped, $P capture done"; break; fi
+      mv "$tmp/frame.jpg" "$out"
       n=$((n+1)); took=$((took+1)); echo "$(date -u +%H:%M:%S) frame $out $(stat -c %s "$out") B"
     else echo "dashboard capture failed" >&2; fi
     s=$(( IV - ($(date +%s) - t0) )); [ $s -le 0 ] || sleep $s
