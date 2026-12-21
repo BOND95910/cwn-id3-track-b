@@ -397,3 +397,237 @@ Plan-specific notes (read before writing specs):
 ## Report back (short)
 Counts for BUG_MODE=0 (pass/fail by class) and BUG_MODE=1 (failing TC ids, your N of 3), GIF count and largest GIF size, and any plan mistakes you found. Do not commit; the caller commits.
 ~~~~
+
+## ระยะ M · C · E (เซสชันหลัก)
+
+Claude Code (Claude Opus 5.5) ทำระยะ M · C · E ในเซสชันหลักตามพรอมต์ของผู้ใช้ด้านล่าง (ข้อความเต็ม · เวลา UTC จาก transcript) · ขั้นย่อยบนเครื่องเช่าทำตามแผนใน repository นี้ ไม่ได้มีพรอมต์แยกต่อขั้น · คำตอบของ AI อยู่ใน `results/answers/M1-M4.md` · `C1-C5.md` · `E1-E3.md`
+
+### ก่อนเช่าเครื่อง (ใช้ร่วมกันทั้ง 2 ข้อ: ลงชื่อเข้า Vast · ตรวจการเบลอสำหรับวิดีโอย้อนตรวจ · ขั้นที่เหลือ · ทำไม M4 ต้องดูด้วยตา)
+
+#### 2026-12-18 06:28:43 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำข้อ 2 ก่อน ต้องทำอะไรบ้าง
+~~~~
+
+#### 2026-12-18 06:37:02 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เปิดเวปให้ผมเลย เดี๋ยว Login ให้
+~~~~
+
+#### 2026-12-18 06:38:16 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+login แล้ว ทำต่อเลย
+~~~~
+
+#### 2026-12-18 06:40:52 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำไมต้องให้ผมดูเองนะ ตรวจให่เลยไม่ได้หรอ
+~~~~
+
+#### 2026-12-18 06:47:30 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+หรือจริงๆต้องทำหลังจากเติมเครดิต และเช้า gpu แล้ว
+~~~~
+
+#### 2026-12-18 06:49:18 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เหลือ step อะไรอีกบ้าง แล้วนอกจากเติมเครดิต แล้วยังต้องรออะไรเพิ่มอีกบ้าง
+~~~~
+
+#### 2026-12-18 06:50:53 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+แปลหน่อย
+~~~~
+
+#### 2026-12-18 06:53:58 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำไม M4 ถึงดูให้ผมไม่ได้
+~~~~
+
+### M1–M4 · เทรน · วัดผล · เทียบ Baseline
+
+#### 2026-12-21 04:29:37 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เริ่มทำข้อ 8 เลย
+~~~~
+
+#### 2026-12-21 05:30:19 UTC · คำถามของ AI (AskUserQuestion) และคำตอบที่ผู้ใช้เลือก
+
+~~~~text
+Item 8: the C1 run (10 items through the web, 05:08Z, in phase serve) passed and E2E.md is on the box (10/10 request_ids, both GPUs). But the gpu-e2e video was deleted when the next Playwright run (gpu-load) cleaned the test-results folder, so gpu-e2e.gif can't be made from it. README step 6 says gpu-e2e.gif is recorded in phase serve. How do you want to re-record it?
+- Serve again after failover (Recommended): After failover finishes (c3 is up again), write serve to PHASE, re-run the C1 scene, regenerate E2E.md to match the GIF, then teardown. Phase order becomes serve → load → failover → serve → teardown. I'll note why in SERVING.md. About 3 min more of machine time.
+- Re-record now, during load: Re-run the scene now while c3 load runs. PHASE stays in order, but the GIF's build-stamp time falls in the load window, not serve. E2E.md stays from the first run. I'll note it.
+- No new GIF: Keep E2E.md from serve with no gpu-e2e.gif. C1b (1 point, eye check) is lost.
+~~~~
+
+คำตอบของผู้ใช้:
+
+~~~~text
+Your questions have been answered: "Item 8: the C1 run (10 items through the web, 05:08Z, in phase serve) passed and E2E.md is on the box (10/10 request_ids, both GPUs). But the gpu-e2e video was deleted when the next Playwright run (gpu-load) cleaned the test-results folder, so gpu-e2e.gif can't be made from it. README step 6 says gpu-e2e.gif is recorded in phase serve. How do you want to re-record it?"="Serve again after failover (Recommended)". You can now continue with these answers in mind.
+~~~~
+
+#### 2026-12-21 06:14:49 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ถึงไหนละ
+~~~~
+
+#### 2026-12-21 06:34:02 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ดูจากไหน sub total/grand total หรอ แล้ว tunai/kembalian คืออะไร default ค่าให้ผมหน่อย หรือบอกหน่อยว่าต้องดู field ไหนบ้าง
+~~~~
+
+#### 2026-12-21 06:51:49 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ดูเสร็จแล้ว นี่ผลสรุป
+
+
+<pasted_content id="e07e">
+44454bdc | 198000 | T-wrong | B-ok | เลือกบรรทัดผิด (เช่น subtotal / cash / change) | 
+1c725c41 | 156000 | T-wrong | B-ok | เลือกบรรทัดผิด (เช่น subtotal / cash / change) | 
+7dd49cb0 | 36000 | T-wrong | B-wrong | อ่านตัวเลขผิด | 
+de7d9ce6 | 51300 | T-ok | B-wrong |  | 
+288da034 | 60500 | T-wrong | B-wrong | อ่านตัวเลขผิด | 
+47a205bb | 21000 | T-ok | B-wrong |  | 
+37b7993d | 61799 | T-ok | B-wrong |  | 
+5b3f687d | 3112800 | T-ok | B-ok |  | 
+c47e751e | 24500 | T-ok | B-ok |  | 
+c3ccdd3f | 68000 | T-ok | B-ok |  | 
+50a65be9 | 95000 | T-wrong | B-wrong | รูปแบบเงิน/จุด/จุลภาค | 
+b8ad358c | 1565938 | T-ok | B-ok |  | 
+283e5ddd | 113886 | T-ok | B-ok |  | 
+0fda3745 | 23000 | T-ok | B-ok |  | 
+b334cc13 | 8999 | T-ok | B-ok |  | 
+2d508c3e | 28000 | T-ok | B-ok |  | 
+5938abae | 40150 | T-ok | B-ok |  | 
+973edab7 | 138000 | T-ok | B-ok |  | 
+7c47c9d5 | 250690 | T-ok | B-ok |  | 
+7c8e573f | 377859 | T-ok | B-ok |  | 
+</pasted_content id="e07e">
+~~~~
+
+#### 2026-12-21 06:52:42 UTC · คำถามของ AI (AskUserQuestion) และคำตอบที่ผู้ใช้เลือก
+
+~~~~text
+On receipts 44454bdc (198,000) and 1c725c41 (156,000), where the trained model answered total = null: is there a SEPARATE line labelled with a total word (Total / Grand Total / Jumlah / Total Bayar) below the item line, or is the amount only on the single item's own line (maybe followed by Tunai/Kembali)?
+- Both have a Total line: Each receipt prints a separate Total/Grand Total line with that amount. Keep all 5 ids in M4b.
+- Neither has a Total line: The amount appears only on the item line (and/or Tunai/Kembali). Drop these 2 from M4b; claim only 7dd49cb0, 288da034, 50a65be9.
+- One has, one doesn't: Tell me which one in the notes; I'll keep only the one with a Total line.
+- Not sure: Drop both to be safe and claim the other 3 (still meets the minimum of 3).
+~~~~
+
+คำตอบของผู้ใช้:
+
+~~~~text
+Your questions have been answered: "On receipts 44454bdc (198,000) and 1c725c41 (156,000), where the trained model answered total = null: is there a SEPARATE line labelled with a total word (Total / Grand Total / Jumlah / Total Bayar) below the item line, or is the amount only on the single item's own line (maybe followed by Tunai/Kembali)?"="Both have a Total line". You can now continue with these answers in mind.
+~~~~
+
+### C1–C5 · Deploy · Serving · Failover
+
+ระยะ C ทำในรอบเช่าเครื่องเดียวกับระยะ M ตามพรอมต์ 2026-12-21 04:29 (`เริ่มทำข้อ 8 เลย`) · คำตอบของรอบนั้นอยู่ใน `M1-M4.md` · ด้านล่างคือพรอมต์ที่ใช้เฉพาะระยะ C
+
+#### 2026-12-21 03:57:23 UTC · พรอมต์ที่ Claude Code ส่งให้ sub-agent (`fork` · Port GPU scenes to item 8)
+
+~~~~text
+You are the fork. Task: give item 8 (C:\src\cwn-track-b, ReceiptRush) a GPU-scene Playwright spec equivalent to item 10's `C:\src\cwn-track-a\hw\test\e2e\90-gpu-scenes.spec.ts` (gpu-e2e · gpu-load · gpu-failover, README ขั้นที่ 6), and rehearse it in mock mode, so nothing about the scenes is written on the GPU clock tomorrow.
+
+Scope and rules:
+- Write only under `C:\src\cwn-track-b\hw\test\e2e\` (new spec file, plus small additive helper changes if needed; keep existing tests' behaviour unchanged). Do NOT touch hw/app/dashboard/capture.sh or hw/app/ai/loadgen/* (I am editing those). Do NOT commit — leave changes in the working tree; I will review and commit.
+- Adapt to item 8's own web: its helpers (receiptrush.spec.ts / helpers.ts), testids, submit flow, result-row attributes, /telemetry rows, build-stamp, upstream ports per the README two-track table (track B), and its telemetry down rule (hw/app/web/lib/telemetry.ts ~:14, :88; nginx fail_timeout in hw/app/ai/serve/nginx.conf ~:40). Read item 8's problem file in C:\src\Teaching_CWN2026\05_Final_Homework\problems\ for what the scenes must show.
+- Failover clock: `failover.py run` now prints `failover t0_utc=<iso> t0_ms=<epoch ms>` from on_start (same t0 as failover_timeline.json). Make the scene take FAILOVER_T0 (epoch ms) and, so the operator need not race to launch it, also FAILOVER_T0_FILE: a local file the scene polls until it contains `t0_ms=<n>` (operator pipes `ssh box tail -f <log> | grep --line-buffered t0_ms > file`). Keep item 10's proven timing (seed at t+3 s, quiet, reload loop 24–48 s, seed again from t+34) unless item 8's rules require otherwise; say why if you change it.
+- Write the operator commands for each scene (env vars, which phase, how to make the GIFs with item 8's make-gifs.mjs, output names evidence/gif/gpu-*.gif) as a header comment, like item 10's.
+- Rehearse each of the 3 scenes against item 8's mock stack (`cd hw/app && cp .env.example .env && docker compose -p cwn-b-e2e up -d --build`); relax only what mock mode cannot satisfy (e.g. build-stamp `gpu` / instance id) via an explicit env switch such as GPU_SCENE_MOCK=1, and say exactly which assertions it relaxes. For the failover rehearsal fake the t0 (write a t0 file yourself) and stop one mock upstream group at t+30 the way the mock stack allows; if group-level failover cannot be reproduced in mock mode, rehearse the timing/polling path and say what stays unproven. Make one GIF per scene and look at its last frame.
+- Hidden set: never use or open anything under C:\src\cwn-t0\; for the gpu-e2e rehearsal point HIDDEN_DIR at repo fixture images. Never open .env contents, C:\src\cwn-final.env or C:\src\cwn-secrets\.
+- After every stack run: `docker compose -p cwn-b-e2e down -v`, delete hw/app/.env and hw/app/logs/*.log. Do not stop any container you did not start (app-web-1 / egov-eservice stays up). Do not overwrite existing results*.json files; name rehearsal outputs results-gpu-*-mock.json and put rehearsal GIFs in the scratchpad, not in hw/evidence/gif/.
+- Run item 8's existing unit/e2e checks that your helper changes could affect, and show the spec still skips cleanly without GPU_SCENE.
+
+Report back: files changed (diffstat), the operator commands, rehearsal results per scene (pass/fail, timeline note, GIF path + what the last frame shows), what mock mode could not prove, and anything in item 8's web that would make a scene fail on the GPU day.
+~~~~
+
+#### 2026-12-21 07:16:07 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+เปิด gif ให้ผมหน่อย และผมต้องดูอะไร
+~~~~
+
+#### 2026-12-21 07:21:01 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ดูครบหมดแล้ว ผ่านหมด
+~~~~
+
+### E1–E3 · ปิดงาน · ตรวจก่อนส่ง · ส่งมอบ
+
+#### 2026-12-21 08:04:20 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+export bill เลย
+~~~~
+
+#### 2026-12-21 08:08:54 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ทำเลย ให้ fable ตรวจและให้คะแนนข้อ 8 ด้วย แก้อะไรเพิ่มตามได้บ้าง
+~~~~
+
+#### 2026-12-21 08:10:05 UTC · พรอมต์ที่ Claude Code ส่งให้ sub-agent (model `fable` · Fable grades item 8 submission)
+
+~~~~text
+You are grading a student's final-homework submission, read-only, as a strict instructor would. Output a score sheet plus a prioritized list of what can still be fixed before the deadline (Wed 2026-12-23). Today is Mon 2026-12-21 ~08:10Z.
+
+## What is being graded
+- Course README with the full rubric: `C:\src\Teaching_CWN2026\05_Final_Homework\README.md`. Rubric table starts around the heading with codes like M1…M4c, C1a…C5, E1…, plus web/test/doc items; hw_checker checks K1–K15 are around line 902. Read the whole rubric yourself; do not assume which items exist.
+- Problem file for this item (item 8, "ReceiptRush", track B, Qwen3-VL-2B + LoRA, CORD-v2): `C:\src\Teaching_CWN2026\05_Final_Homework\problems\08_receiptrush.md`.
+- Student repo: `C:\src\cwn-track-b` (git). Branch `main` is LOCAL ONLY on purpose (HEAD a6d0612; origin/main is an old 3-file commit) — grade the local `main` as if it will be pushed. Work is under `hw/` (app/, docs/, plan/, test/, results/, evidence/, PROMPTS.md).
+- Evidence branch already pushed: `origin/evidence-live` (read with `git -C C:\src\cwn-track-b show origin/evidence-live:<path>` / `git ls-tree`). It holds heartbeat.jsonl (715 lines, recorder 1.0-rc1), timelapse, vast_instance_start/end.json, instances_empty.txt, vast_backcheck.mp4, vast_billing.csv.
+- The GPU rental is over and the machine is destroyed: nothing that needs the GPU can be re-run. Fixable now = docs, reports, web/mock-mode code, tests, test reports, PROMPTS.md, Release/tag steps, commit conventions.
+
+## Hard rules (must follow)
+- Read-only: do not edit, commit, push, tag, or create files anywhere except your final report text. Do not run `docker`, `vastai`, or anything that starts services. `git fetch` is fine; nothing that writes to a remote.
+- Do NOT open/view any image or video that may contain hidden-set receipts: anything under `C:\src\cwn-t0\`, `C:\src\cwn-run-b\m4\`, `C:\src\cwn-track-b\hw\evidence\gif\gpu-*.gif`, timelapse frames/mp4 on evidence-live. Text/JSON/CSV/MD files are fine. Never send repo content to any external service.
+- Do not read `C:\src\cwn-final.env` or anything in `C:\src\cwn-secrets\`, and never print key/token values.
+- The hidden-set answer key is NOT available to you or the student. You cannot compute hidden-set scores (C2b/C2c via K9); estimate their risk from what is in the repo and say it is an estimate.
+
+## Context you should verify, not trust
+The student's notes claim the following deviations; judge their score impact independently:
+- results/serving/SERVING.md section 5 lists: failover runs 2–3 only for the GIF (run 1 is the scored one); gpu-load.gif recorded while the web sent 98-byte mock images (HTTP 400, rows "down", counters still rose); a second `serve` window after failover to re-record gpu-e2e.gif (E2E_serve1.md kept); NGINX logs moved from results/train/serving/ to results/serving/ mid-run with mv + reload.
+- Validation: baseline 93.0 vs trained 98.0 (+5.0, exactly the C2b minimum on validation). Hidden set: the two models give the same total on 93/100.
+- M4b in results/train/COMPARE.md lists 5 hidden ids from the student's own eye check.
+- Release `hw-final` with `adapter.tar.gz`, tag, push of main, PROMPTS.md completion and the Google Form are not done yet (planned before the deadline). TC-M-1/2 have not been run yet and TEST-REPORT has not been regenerated after the GPU run.
+
+## What to produce
+1. Score table: every rubric code that applies to item 8 → max points · your estimate · verdict (PASS / RISK / FAIL / NOT YET DONE) · the evidence (file:line, or the command and its output) that decides it. Recompute where you can (e.g. M4a from val_predictions.jsonl, C3b/C4b from loadgen_raw.jsonl vs summary.json if the formula is in the README, cost.md vs vast_billing.csv, K-check items you can evaluate from files). Mark clearly which numbers you recomputed vs only read.
+2. Total: estimated score as a range, and the points at risk.
+3. Fix list, ordered by points recoverable per effort: what to change, in which file, why (rubric line), and how to verify. Separate "can do now" from "needs the user" (e.g. eye checks, account actions).
+4. Anything that looks like a hard fail or integrity flag (K1–K15 FAIL conditions, secrets or personal info in files, phase/timing inconsistencies) — put these first, with evidence.
+Be concrete and cite evidence for every claim; say "not verified" when you could not check something. Keep the report under ~1,500 words.
+~~~~
+
+#### 2026-12-21 08:36:16 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+ลบ token แล้ว
+~~~~
+
+#### 2026-12-21 08:55:21 UTC · พรอมต์ของผู้ใช้
+
+~~~~text
+รวม 2 ข้อได้ กี่คะแนน แล้วโดนหักตรงไหนบ้าง
+ส่วน 3 ข้อนี้ทำได้เลย
+- push main ทั้ง 2 repo, ติด tag hw-final และสร้าง Release ข้อ 8 แนบ adapter.tar.gz
+- PROMPTS.md ระยะ M/C/E และคำตอบของทั้ง 2 ข้อ
+- ยืนยันวิธีกรอก hw_final_commit (แบบเดียวกับข้อ 10)
+ข้อนี้ให้ดูอะไร
+- ดูด้วยตา: vast_backcheck.mp4 และภาพ timelapse 3 ภาพ เทียบ loss และ util กับล็อก
+~~~~
