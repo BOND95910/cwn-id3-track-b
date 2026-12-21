@@ -44,7 +44,8 @@ for (const report of process.argv.slice(2)) {
       }
       const bytes = fs.statSync(out).size;
       const seconds = probe(out);
-      meta[id] = { gif: path.relative(path.resolve(here, '../..'), out).replace(/\\/g, '/'), bytes, seconds: Number(seconds.toFixed(1)), speed: Number(speed.toFixed(2)), colors };
+      // gif-meta.json is the TC list make-report.mjs counts for X6 (GIF 90/90): GPU scenes (gpu-*.gif) stay out of it
+      if (id.startsWith('TC-')) meta[id] = { gif: path.relative(path.resolve(here, '../..'), out).replace(/\\/g, '/'), bytes, seconds: Number(seconds.toFixed(1)), speed: Number(speed.toFixed(2)), colors };
       console.log(`${id}\t${(bytes / 1024).toFixed(0)} KB\t${seconds.toFixed(1)} s\tx${speed.toFixed(2)}\tcolors ${colors}`);
     }
   }

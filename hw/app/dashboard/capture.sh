@@ -219,6 +219,10 @@ backcheck)
   OUT="${2:-vast_backcheck.mp4}"; need_state; state_outside_git
   tmp="$(mktemp -d)"; vast_open vastback
   "${PW[@]}" -s=vastback goto "$BILL_URL" >/dev/null; sleep 4
+  if "${PW[@]}" -s=vastback run-code "$AUTH_JS" | grep -q "^### Error"; then
+    "${PW[@]}" -s=vastback close >/dev/null
+    die "Vast is signed out or its cookie banner is open: nothing recorded (login, reject cookies, login-save, rerun)"
+  fi
   "${PW[@]}" -s=vastback run-code "$ROWS_JS" | grep -q "^### Error" \
     && echo "Transaction History not found: the video may miss the instance row" >&2
   "${PW[@]}" -s=vastback run-code "$BLUR_JS" >/dev/null; "${PW[@]}" -s=vastback run-code "$OVERLAY_JS" >/dev/null
